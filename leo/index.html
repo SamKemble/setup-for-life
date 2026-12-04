@@ -31,7 +31,10 @@ a{color:inherit}a:hover{color:inherit}
 .crk{position:absolute;display:block;height:2px;margin-top:-1px;background:#FFFFFF;transform-origin:0 50%;box-shadow:0 0 2px rgba(255,255,255,.8);animation:crk .1s ease-out both}
 @keyframes crk{from{scale:0 1}to{scale:1 1}}
 .shd{position:absolute;inset:0;pointer-events:none;animation:shard .85s cubic-bezier(.25,.6,.45,1) both}
-.shd>div{position:absolute;inset:0;background:rgba(134,168,255,.6);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
+.shd>div{position:absolute;inset:0;background:rgba(134,168,255,.55);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);animation:shdfade .3s ease-out both}
+@keyframes shdfade{from{background:rgba(134,168,255,.55)}to{background:rgba(255,255,255,.8)}}
+.crkout{animation:crkout .2s ease-out both}
+@keyframes crkout{to{opacity:0}}
 .stream{max-height:1400px;transition:max-height .8s cubic-bezier(.4,0,.2,1)}
 .clps{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .35s ease}
 .clps>div{overflow:hidden;min-height:0}
@@ -106,7 +109,7 @@ a{color:inherit}a:hover{color:inherit}
 <div class="{{glassCls}}" onClick="{{glassTap}}" style="position: relative; height: 188px; border: 6px solid #111216; background: #DFF53F; overflow: {{glassOv}}; cursor: pointer">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: #111216"><span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase">{{glassTag}}</span><span style="font-size: 64px; line-height: 1">$100</span><span class="sm">{{glassSub}}</span></div>
 <sc-if value="{{glassWhole}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; background: rgba(134,168,255,.55); backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px)"><svg viewBox="0 0 300 176" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20 176 L120 0 M60 176 L160 0 M210 176 L300 20" stroke="#FFFFFF" stroke-width="10" opacity=".35"></path></svg><span class="mono" style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #111216">{{glassHint}}</span></div></sc-if>
-<sc-if value="{{glassCracked}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{crk}}" as="c" hint-placeholder-count="0"><i class="crk" style="{{c.st}}"></i></sc-for></div></sc-if>
+<sc-if value="{{glassCracked}}" hint-placeholder-val="{{ false }}"><div class="{{crkCls}}" style="position: absolute; inset: 0; pointer-events: none; z-index: 2"><sc-for list="{{crk}}" as="c" hint-placeholder-count="0"><i class="crk" style="{{c.st}}"></i></sc-for></div></sc-if>
 <sc-if value="{{glassShatter}}" hint-placeholder-val="{{ false }}"><sc-for list="{{shd}}" as="d" hint-placeholder-count="0"><div class="shd" style="{{d.st}}"><div style="{{d.clip}}"></div></div></sc-for></sc-if>
 </div>
 <sc-if value="{{glassIdle}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{glassAsk}}" style="font: inherit; border: 0; background: #111216; color: #FFFFFF; min-height: 56px; font-size: 17px; cursor: pointer">Break the glass</button></sc-if>
@@ -356,7 +359,8 @@ renderVals() {
     week: week,
     cardBig: fmt(s.card + (s.glass === "open" ? 100 : 0)),
     glassWhole: s.glass === "idle" || s.glass === "confirm" || s.glass === "armed" || s.glass === "crack",
-    glassCracked: s.glass === "crack",
+    glassCracked: s.glass === "crack" || s.glass === "shatter",
+    crkCls: s.glass === "shatter" ? "crkout" : "",
     glassShatter: s.glass === "shatter",
     glassOpen: s.glass === "open",
     glassIdle: s.glass === "idle",
