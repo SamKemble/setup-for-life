@@ -28,9 +28,9 @@ a{color:inherit}a:hover{color:inherit}
 .stream .blk{padding:18px 14px}
 .lock{position:absolute;inset:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;z-index:3;padding:0 14px 0 20px;color:#111216}
 .isLocked{max-height:72px !important;overflow:hidden}
-.crk{position:absolute;display:block;height:2px;margin-top:-1px;background:#FFFFFF;transform-origin:0 50%;box-shadow:0 0 2px rgba(255,255,255,.8);animation:crk .16s ease-out both}
+.crk{position:absolute;display:block;height:2px;margin-top:-1px;background:#FFFFFF;transform-origin:0 50%;box-shadow:0 0 2px rgba(255,255,255,.8);animation:crk .1s ease-out both}
 @keyframes crk{from{scale:0 1}to{scale:1 1}}
-.shd{position:absolute;inset:0;pointer-events:none;animation:shard 1.15s cubic-bezier(.2,.7,.4,1) both}
+.shd{position:absolute;inset:0;pointer-events:none;animation:shard .85s cubic-bezier(.25,.6,.45,1) both}
 .shd>div{position:absolute;inset:0;background:rgba(134,168,255,.6);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
 .stream{max-height:1400px;transition:max-height .8s cubic-bezier(.4,0,.2,1)}
 .clps{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .35s ease}
@@ -241,8 +241,8 @@ breakAt(cx, cy, W, H) {
   const crk = [];
   for (let i = 0; i < N; i++) crk.push(seg([cx, cy], P[0][i], 0));
   for (let j = 0; j < R.length; j++) for (let i = 0; i < N; i++) {
-    crk.push(seg(P[j][i], P[j][(i + 1) % N], 0.08 + j * 0.09 + i * 0.012));
-    if (j + 1 < R.length) crk.push(seg(P[j][i], P[j + 1][i], 0.05 + j * 0.09));
+    crk.push(seg(P[j][i], P[j][(i + 1) % N], 0.04 + j * 0.045 + i * 0.006));
+    if (j + 1 < R.length) crk.push(seg(P[j][i], P[j + 1][i], 0.02 + j * 0.045));
   }
   const shd = [];
   const poly = (pts) => "clip-path: polygon(" + pts.map((p) => Math.max(0, Math.min(W, p[0])).toFixed(1) + "px " + Math.max(0, Math.min(H, p[1])).toFixed(1) + "px").join(", ") + ")";
@@ -253,8 +253,8 @@ breakAt(cx, cy, W, H) {
     const mx = c.pts.reduce((a, p) => a + p[0], 0) / c.pts.length, my = c.pts.reduce((a, p) => a + p[1], 0) / c.pts.length;
     if (mx < -40 || mx > W + 40 || my < -40 || my > H + 40) continue;
     const up = -(4 + 16 * Math.max(0, 1 - my / H)) - Math.random() * 3;
-    const dx = (mx - cx) * (0.25 + Math.random() * 0.5) + (Math.random() - 0.5) * 30;
-    shd.push({ st: "--x: " + dx.toFixed(0) + "px; --up: " + up.toFixed(0) + "px; --r: " + Math.round((Math.random() - 0.5) * 220) + "deg; transform-origin: " + mx.toFixed(0) + "px " + my.toFixed(0) + "px; animation-delay: " + (Math.max(0, c.j) * 0.035 + Math.random() * 0.05).toFixed(2) + "s", clip: poly(c.pts) });
+    const dx = (mx - cx) * (0.9 + Math.random() * 0.9) + (Math.random() - 0.5) * 120;
+    shd.push({ st: "--x: " + dx.toFixed(0) + "px; --up: " + up.toFixed(0) + "px; --r: " + Math.round((Math.random() - 0.5) * 900) + "deg; transform-origin: " + mx.toFixed(0) + "px " + my.toFixed(0) + "px; animation-delay: " + (Math.max(0, c.j) * 0.015 + Math.random() * 0.04).toFixed(2) + "s", clip: poly(c.pts) });
   }
   return { crk: crk, shd: shd };
 }
@@ -365,7 +365,7 @@ renderVals() {
     glassBg: s.glass === "shatter" || s.glass === "open" ? "#DFF53F" : "#86A8FF",
     glassCls: s.glass === "crack" ? "shake" : "",
     glassOv: s.glass === "shatter" ? "visible" : "hidden",
-    glassTap: (e) => { const g = this.cur().glass; if (g === "idle") this.setState({ glass: "confirm" }); else if (g === "armed") { const el = e.currentTarget; const b = el.getBoundingClientRect(); const W = el.clientWidth, H = el.clientHeight; const cx = Math.max(10, Math.min(W - 10, e.clientX - b.left - el.clientLeft)), cy = Math.max(10, Math.min(H - 10, e.clientY - b.top - el.clientTop)); this.setState(Object.assign({ glass: "crack" }, this.breakAt(cx, cy, W, H))); setTimeout(() => this.setState({ glass: "shatter" }), 1000); setTimeout(() => this.setState({ glass: "open" }), 2200); } },
+    glassTap: (e) => { const g = this.cur().glass; if (g === "idle") this.setState({ glass: "confirm" }); else if (g === "armed") { const el = e.currentTarget; const b = el.getBoundingClientRect(); const W = el.clientWidth, H = el.clientHeight; const cx = Math.max(10, Math.min(W - 10, e.clientX - b.left - el.clientLeft)), cy = Math.max(10, Math.min(H - 10, e.clientY - b.top - el.clientTop)); this.setState(Object.assign({ glass: "crack" }, this.breakAt(cx, cy, W, H))); setTimeout(() => this.setState({ glass: "shatter" }), 520); setTimeout(() => this.setState({ glass: "open" }), 1500); } },
     glassArm: () => this.setState({ glass: "armed" }),
     crk: s.crk || [], shd: s.shd || [],
     glassHint: s.glass === "armed" ? "Now tap the glass to break it" : "Tap the glass in an emergency",
