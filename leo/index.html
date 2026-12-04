@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Leo · 15 · Home</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0;background:#000;display:flex;justify-content:center}@media (max-width:430px){.ph{width:100vw !important}}</style>
-<script src="/dc.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#111216;display:flex;justify-content:center}</style><script src="/dc.js"></script>
 </head>
 <body>
 <x-dc>
@@ -148,9 +146,9 @@ a{color:inherit}a:hover{color:inherit}
 <sc-if value="{{splitting}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 12px"><span style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="color: #B8B8BF">Your allowance to split</span><span class="disp" style="font-size: 60px; line-height: 1">{{amtLabel}}</span></span></div>
 <div onPointerMove="{{barMove}}" onPointerUp="{{barUp}}" onPointerCancel="{{barUp}}" style="position: relative; height: 68px; display: flex; flex-direction: row; touch-action: none; user-select: none"><sc-for list="{{segs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.bg}}; box-shadow: inset 2px 0 0 #1C1C20; color: {{g.fg}}; border-radius: {{g.r}}; display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: 'Anton', sans-serif; font-size: 20px; transition: width .15s ease-out">{{g.label}}</div></sc-for><sc-for list="{{handles}}" as="h" hint-placeholder-count="2"><span onPointerDown="{{h.down}}" aria-hidden="true" style="position: absolute; top: -8px; bottom: -8px; left: {{h.left}}; width: 32px; margin-left: -16px; display: flex; align-items: center; justify-content: center; cursor: ew-resize; touch-action: none"><span style="display: block; width: 8px; height: 100%; border-radius: 3px; background: #FFFFFF; box-shadow: 0 0 0 2px #111216"></span></span></sc-for></div>
-<span class="mono" style="color: #B8B8BF; margin-top: -8px">Drag the white lines to change the split · the family pot always gets 20%</span>
+<span class="mono" style="color: #B8B8BF; margin-top: -8px">Drag the white lines to change the split · family taxes always take 20%</span>
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #2E2E33"><span style="width: 14px; height: 40px; border-radius: 4px; background: #B98BFF; flex: none"></span><span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0"><span style="font-size: 18px">Family pot</span><span class="mono" style="color: #B8B8BF">Automatically moved to family pot</span></span><span class="disp" style="font-size: 22px">{{famShare}}</span></div>
+<div style="display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #2E2E33"><span style="width: 14px; height: 40px; border-radius: 4px; background: #B98BFF; flex: none"></span><span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0"><span style="font-size: 18px">Family taxes</span><span class="mono" style="color: #B8B8BF">Automatically moved to family taxes</span></span><span class="disp" style="font-size: 22px">{{famShare}}</span></div>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4"><div style="display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #2E2E33; opacity: {{r.op}}"><span style="width: 14px; height: 40px; border-radius: 4px; background: {{r.bg}}; flex: none"></span><span style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 18px">{{r.name}}</span><span class="mono" style="color: #B8B8BF">{{r.sub}}</span></span><button type="button" role="switch" aria-checked="{{r.checked}}" aria-label="{{r.toggleAria}}" onClick="{{r.toggle}}" style="flex: none; width: 54px; height: 32px; border: 0; border-radius: 8px; padding: 4px; background: {{r.track}}; display: flex; justify-content: {{r.justify}}; cursor: pointer"><span style="display: block; width: 24px; height: 24px; border-radius: 6px; background: {{r.knob}}"></span></button></div></sc-for>
 </div>
 <button type="button" onClick="{{lockIn}}" style="font: inherit; border: 0; background: #FFFFFF; color: #111216; min-height: 56px; font-size: 17px; cursor: pointer">Lock it in</button>
@@ -163,7 +161,7 @@ a{color:inherit}a:hover{color:inherit}
 <div class="sec"><span style="display: flex; gap: 6px"><span class="lbl pill" style="background: #86A8FF; color: #111216">Your</span><span class="lbl" style="background: #FFFFFF; color: #111216">pots</span></span><a href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 999px; background: #FFFFFF; color: #111216; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New pot</a></div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin: 0 16px"><sc-for list="{{bigPots}}" as="bp" hint-placeholder-count="3"><a href="#" style="position: relative; overflow: hidden; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 96px; padding: 0 20px; background: #FFFFFF; color: #111216; text-decoration: none"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{bp.w}}; background: {{bp.bg}}; transition: width .9s ease-out"></div><span style="display: flex; flex-direction: column; gap: 4px; position: relative"><span style="font-size: 20px; line-height: 1.1">{{bp.name}}</span><span style="font-size: 12px">{{bp.sub}}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; position: relative"><span style="font-size: 30px; line-height: 1">{{bp.amt}}</span><span style="font-size: 12px">{{bp.of}}</span></span></a></sc-for></div>
 
-<sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}"><div class="sec" style="justify-content: flex-start; gap: 6px"><span class="lbl" style="background: #FFFFFF; color: #111216">Family</span><span class="lbl pill" style="background: #B98BFF; color: #111216">pot</span></div>
+<sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}"><div class="sec" style="justify-content: flex-start; gap: 6px"><span class="lbl" style="background: #FFFFFF; color: #111216">Family</span><span class="lbl pill" style="background: #B98BFF; color: #111216">taxes</span></div>
 <div class="blk" style="margin: 0 16px; background: #B98BFF; color: #111216; gap: 16px"><span class="lb">Everyone in the family puts in 20% of what they earn</span><span style="font-size: 56px; line-height: .9">{{familyBig}}</span><span class="sm">Family vote on Sunday: what should we do with it?</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px"><sc-for list="{{votes}}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{v.pick}}" style="{{v.st}}"><span style="font-size: 15px">{{v.n}}</span><span style="font-size: 12px">{{v.c}}</span></button></sc-for></div></div></sc-if>
 
 <div class="sec" style="justify-content: flex-start; gap: 6px"><span class="lbl pill" style="background: #FFFFFF; color: #111216">Money</span><span class="lbl" style="background: #86A8FF; color: #111216">moves</span></div>
@@ -199,7 +197,7 @@ put(kind, target) {
     return;
   }
   if (kind === "green") {
-    if (target !== "family") { this.setState({ picked: null, msg: "The green coin only fits in the family pot" }); return; }
+    if (target !== "family") { this.setState({ picked: null, msg: "The green coin only goes in family taxes" }); return; }
     st.family += 1;
     this.setState({ picked: null, green: s.green - 1, st: st, msg: "" });
     return;
@@ -363,7 +361,7 @@ renderVals() {
   const parts = [];
   if (gs) parts.push("saved $" + gs + " in your pots");
   if (s.plus.card) parts.push("put $" + s.plus.card * 5 + " on your card");
-  if (s.plus.family) parts.push("gave $" + s.plus.family * 5 + " to the family pot");
+  if (s.plus.family) parts.push("gave $" + s.plus.family * 5 + " to family taxes");
   const nw = s.tab === 1;
   const tabSt = (on) => "height: 40px; border: 0; border-radius: 999px; font-size: 14px; font-family: inherit; cursor: pointer; " + (on ? "background: #DFF53F; color: #111216" : "background: transparent; color: #FFFFFF");
 
@@ -456,11 +454,11 @@ renderVals() {
       track: on ? "#FFFFFF" : "#3A3A40", knob: on ? "#111216" : "#B8B8BF", justify: on ? "flex-end" : "flex-start"
     }; }),
     lockIn: () => this.lockIn(),
-    sLine: (() => { const sp = s.splus || {}; const parts = Object.keys(sp).map((k) => money(sp[k]) + " to " + SC[k].name); return "You split " + money(s.amt) + ": " + parts.join(", ") + (parts.length ? ", and " : "") + money(s.amt * 0.2) + " to the family pot."; })(),
+    sLine: (() => { const sp = s.splus || {}; const parts = Object.keys(sp).map((k) => money(sp[k]) + " to " + SC[k].name); return "You split " + money(s.amt) + ": " + parts.join(", ") + (parts.length ? ", and " : "") + money(s.amt * 0.2) + " to family taxes."; })(),
     showSave: unlocked,
     saveH: s.saveH || "auto",
     sSummary: s.sphase === "done",
-    sumChips: [{ n: "Family pot", a: money(s.amt * 0.2), bg: "#B98BFF" }].concat(this.splitIds().map((k) => ({ n: SC[k].name, a: money(s.amt * s.spct[k] / 100), bg: SC[k].bg }))),
+    sumChips: [{ n: "Family taxes", a: money(s.amt * 0.2), bg: "#B98BFF" }].concat(this.splitIds().map((k) => ({ n: SC[k].name, a: money(s.amt * s.spct[k] / 100), bg: SC[k].bg }))),
     sumEdit: () => this.setState({ sphase: "split", saveH: null }),
     showRow: unlocked && !allPlaced,
     askHappy: unlocked && allPlaced && !s.flying && !s.landed && !s.done,
@@ -470,9 +468,9 @@ renderVals() {
     goldList: goldList,
     hasGreen: s.green > 0,
     greenStart: start("green"),
-    greenPick: () => this.setState({ picked: "green", msg: "Now tap the family pot" }),
+    greenPick: () => this.setState({ picked: "green", msg: "Now tap family taxes" }),
     greenRing: s.picked === "green" ? ring : "none",
-    msg: s.msg || "Your $25 allowance is 5 coins. 1 coin is green with a house and it goes to the family pot savings.",
+    msg: s.msg || "Your $25 allowance is 5 coins. 1 coin is green with a house and it goes to family taxes.",
     cardMsg: s.msg || "Tap the tick when you're done. You can still move coins around.",
     confirm: () => this.confirm(),
     pots: pots,
