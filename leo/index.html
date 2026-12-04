@@ -30,7 +30,7 @@ a{color:inherit}a:hover{color:inherit}
 .isLocked{max-height:72px !important;overflow:hidden}
 .crk{position:absolute;display:block;height:2px;margin-top:-1px;background:#FFFFFF;transform-origin:0 50%;box-shadow:0 0 2px rgba(255,255,255,.8);animation:crk .16s ease-out both}
 @keyframes crk{from{scale:0 1}to{scale:1 1}}
-.shd{position:absolute;inset:0;pointer-events:none;animation:shard 1.9s cubic-bezier(.2,.7,.4,1) both}
+.shd{position:absolute;inset:0;pointer-events:none;animation:shard 1.15s cubic-bezier(.2,.7,.4,1) both}
 .shd>div{position:absolute;inset:0;background:rgba(134,168,255,.6);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px)}
 .stream{max-height:1400px;transition:max-height .8s cubic-bezier(.4,0,.2,1)}
 .clps{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1),opacity .35s ease}
@@ -365,7 +365,7 @@ renderVals() {
     glassBg: s.glass === "shatter" || s.glass === "open" ? "#DFF53F" : "#86A8FF",
     glassCls: s.glass === "crack" ? "shake" : "",
     glassOv: s.glass === "shatter" ? "visible" : "hidden",
-    glassTap: (e) => { const g = this.cur().glass; if (g === "idle") this.setState({ glass: "confirm" }); else if (g === "armed") { const el = e.currentTarget; const b = el.getBoundingClientRect(); const W = el.clientWidth, H = el.clientHeight; const cx = Math.max(10, Math.min(W - 10, e.clientX - b.left - el.clientLeft)), cy = Math.max(10, Math.min(H - 10, e.clientY - b.top - el.clientTop)); this.setState(Object.assign({ glass: "crack" }, this.breakAt(cx, cy, W, H))); setTimeout(() => this.setState({ glass: "shatter" }), 1000); setTimeout(() => this.setState({ glass: "open" }), 2900); } },
+    glassTap: (e) => { const g = this.cur().glass; if (g === "idle") this.setState({ glass: "confirm" }); else if (g === "armed") { const el = e.currentTarget; const b = el.getBoundingClientRect(); const W = el.clientWidth, H = el.clientHeight; const cx = Math.max(10, Math.min(W - 10, e.clientX - b.left - el.clientLeft)), cy = Math.max(10, Math.min(H - 10, e.clientY - b.top - el.clientTop)); this.setState(Object.assign({ glass: "crack" }, this.breakAt(cx, cy, W, H))); setTimeout(() => this.setState({ glass: "shatter" }), 1000); setTimeout(() => this.setState({ glass: "open" }), 2200); } },
     glassArm: () => this.setState({ glass: "armed" }),
     crk: s.crk || [], shd: s.shd || [],
     glassHint: s.glass === "armed" ? "Now tap the glass to break it" : "Tap the glass in an emergency",
