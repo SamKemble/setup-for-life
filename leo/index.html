@@ -372,9 +372,9 @@ renderVals() {
     amtDown: () => this.setState({ amt: Math.max(5, this.cur().amt - 5) }),
     amtUp: () => this.setState({ amt: Math.min(200, this.cur().amt + 5) }),
     famShare: money(s.amt * 0.2),
-    cardStickers: !s.cardPhoto,
-    cardBg: s.cardPhoto ? "linear-gradient(to bottom, rgba(0,0,0,.05) 40%, rgba(0,0,0,.6)), url(/leo/card.jpg) center 35% / cover no-repeat, #26262B" : "#2C2D33",
-    cardSwap: () => this.setState({ cardPhoto: !this.cur().cardPhoto }),
+    cardStickers: !!s.cardFrost,
+    cardBg: !s.cardFrost ? "linear-gradient(to bottom, rgba(0,0,0,.05) 40%, rgba(0,0,0,.6)), url(/leo/card.jpg) center 35% / cover no-repeat, #26262B" : "linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.08)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px)",
+    cardSwap: () => this.setState({ cardFrost: !this.cur().cardFrost }),
     segs: (() => { const ids = this.splitIds(); return [{ w: "20%", bg: "#B98BFF", fg: "#111216", label: money(s.amt * 0.2), r: "14px 0 0 14px" }].concat(ids.map((k, i) => ({ w: s.spct[k] + "%", bg: SC[k].bg, fg: "#111216", label: s.spct[k] >= 15 ? money(s.amt * s.spct[k] / 100) : "", r: i === ids.length - 1 ? "0 14px 14px 0" : "0" }))); })(),
     handles: (() => { const ids = this.splitIds(); const out = []; let acc = 20; for (let k = 0; k < ids.length - 1; k++) { acc += s.spct[ids[k]]; const kk = k; out.push({ left: acc + "%", down: (e) => { this.dragK = kk; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} } }); } return out; })(),
     barMove: (e) => {
