@@ -313,7 +313,7 @@ renderVals() {
   ];
   const bigPots = bigDef.map((b) => { const p = Math.min(100, Math.round(s[b.id] / b.goal * 100)); return { name: b.name, sub: p + "% there · " + b.by, amt: fmt(s[b.id]), of: "of " + fmt(b.goal), w: p + "%", bg: b.bg }; });
   const vb = [{ n: "Pizza night", c: 1 }, { n: "Zoo trip", c: 1 }, { n: "Keep saving", c: 0 }];
-  const votes = vb.map((v, i) => { const c = v.c + (s.vote === i ? 1 : 0); const on = s.vote === i; return { n: v.n, c: c + (c === 1 ? " vote" : " votes"), pick: () => this.setState({ vote: i }), st: "font: inherit; border: 0; min-height: 76px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: #111216; background: " + (on ? "#DFF53F; box-shadow: 0 0 0 3px #F1E6D8" : "#F1E6D8") }; });
+  const votes = vb.map((v, i) => { const c = v.c + (s.vote === i ? 1 : 0); const on = s.vote === i; return { n: v.n, c: c + (c === 1 ? " vote" : " votes"), pick: () => this.setState({ vote: i }), st: "font: inherit; border: 0; min-height: 76px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: #111216; background: " + (on ? "#DFF53F; box-shadow: 0 0 0 3px #FFFFFF" : "#FFFFFF") }; });
   const gs = (s.plus.car + s.plus.boots + s.plus.phone) * 5;
   const parts = [];
   if (gs) parts.push("saved $" + gs + " in your pots");
