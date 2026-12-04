@@ -30,8 +30,11 @@ a{color:inherit}a:hover{color:inherit}
 .isLocked{max-height:72px !important;overflow:hidden}
 .crk{position:absolute;display:block;height:2px;margin-top:-1px;background:#FFFFFF;transform-origin:0 50%;box-shadow:0 0 2px rgba(255,255,255,.8);animation:crk .1s ease-out both}
 @keyframes crk{from{scale:0 1}to{scale:1 1}}
-.shd{position:absolute;inset:0;pointer-events:none;animation:shard .85s cubic-bezier(.25,.6,.45,1) both}
-.shd>div{position:absolute;inset:0;background:rgba(134,168,255,.55);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);animation:shdfade .3s ease-out both}
+.shd{position:absolute;inset:0;pointer-events:none;opacity:0}
+.shd.run{opacity:1}
+.shd.run{animation:shard .85s cubic-bezier(.25,.6,.45,1) both}
+.shd>div{position:absolute;inset:0;background:rgba(134,168,255,.55)}
+.shd.run>div{animation:shdfade .3s ease-out both}
 @keyframes shdfade{from{background:rgba(134,168,255,.55)}to{background:rgba(255,255,255,.8)}}
 .crkout{animation:crkout .2s ease-out both}
 @keyframes crkout{to{opacity:0}}
@@ -108,9 +111,9 @@ a{color:inherit}a:hover{color:inherit}
 <div class="blk" style="margin: 0 16px; background: #FF8466; color: #111216; gap: 16px; overflow: visible">
 <div class="{{glassCls}}" onClick="{{glassTap}}" style="position: relative; height: 188px; border: 6px solid #111216; background: #DFF53F; overflow: {{glassOv}}; cursor: pointer">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: #111216"><span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase">{{glassTag}}</span><span style="font-size: 64px; line-height: 1">$100</span><span class="sm">{{glassSub}}</span></div>
-<sc-if value="{{glassWhole}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; background: rgba(134,168,255,.55); backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px)"><svg viewBox="0 0 300 176" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20 176 L120 0 M60 176 L160 0 M210 176 L300 20" stroke="#FFFFFF" stroke-width="10" opacity=".35"></path></svg><span class="mono" style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #111216">{{glassHint}}</span></div></sc-if>
+<sc-if value="{{glassWhole}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; background: rgba(134,168,255,.55)"><svg viewBox="0 0 300 176" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M20 176 L120 0 M60 176 L160 0 M210 176 L300 20" stroke="#FFFFFF" stroke-width="10" opacity=".35"></path></svg><span class="mono" style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #111216">{{glassHint}}</span></div></sc-if>
 <sc-if value="{{glassCracked}}" hint-placeholder-val="{{ false }}"><div class="{{crkCls}}" style="position: absolute; inset: 0; pointer-events: none; z-index: 2"><sc-for list="{{crk}}" as="c" hint-placeholder-count="0"><i class="crk" style="{{c.st}}"></i></sc-for></div></sc-if>
-<sc-if value="{{glassShatter}}" hint-placeholder-val="{{ false }}"><sc-for list="{{shd}}" as="d" hint-placeholder-count="0"><div class="shd" style="{{d.st}}"><div style="{{d.clip}}"></div></div></sc-for></sc-if>
+<sc-if value="{{glassPieces}}" hint-placeholder-val="{{ false }}"><sc-for list="{{shd}}" as="d" hint-placeholder-count="0"><div class="{{d.cls}}" style="{{d.st}}"><div style="{{d.clip}}"></div></div></sc-for></sc-if>
 </div>
 <sc-if value="{{glassIdle}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{glassAsk}}" style="font: inherit; border: 0; background: #111216; color: #FFFFFF; min-height: 56px; font-size: 17px; cursor: pointer">Break the glass</button></sc-if>
 <sc-if value="{{glassArmed}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px"><span class="lb">Tap the glass to break it</span><button type="button" onClick="{{glassCancel}}" style="font: inherit; border: 2px solid #111216; background: transparent; color: #111216; min-height: 44px; padding: 0 16px; font-size: 15px; cursor: pointer">Cancel</button></div></sc-if>
@@ -359,6 +362,7 @@ renderVals() {
     week: week,
     cardBig: fmt(s.card + (s.glass === "open" ? 100 : 0)),
     glassWhole: s.glass === "idle" || s.glass === "confirm" || s.glass === "armed" || s.glass === "crack",
+    glassPieces: s.glass === "crack" || s.glass === "shatter",
     glassCracked: s.glass === "crack" || s.glass === "shatter",
     crkCls: s.glass === "shatter" ? "crkout" : "",
     glassShatter: s.glass === "shatter",
@@ -371,7 +375,7 @@ renderVals() {
     glassOv: s.glass === "shatter" ? "visible" : "hidden",
     glassTap: (e) => { const g = this.cur().glass; if (g === "idle") this.setState({ glass: "confirm" }); else if (g === "armed") { const el = e.currentTarget; const b = el.getBoundingClientRect(); const W = el.clientWidth, H = el.clientHeight; const cx = Math.max(10, Math.min(W - 10, e.clientX - b.left - el.clientLeft)), cy = Math.max(10, Math.min(H - 10, e.clientY - b.top - el.clientTop)); this.setState(Object.assign({ glass: "crack" }, this.breakAt(cx, cy, W, H))); setTimeout(() => this.setState({ glass: "shatter" }), 520); setTimeout(() => this.setState({ glass: "open" }), 1500); } },
     glassArm: () => this.setState({ glass: "armed" }),
-    crk: s.crk || [], shd: s.shd || [],
+    crk: s.crk || [], shd: (s.shd || []).map((d) => ({ st: d.st, clip: d.clip, cls: s.glass === "shatter" ? "shd run" : "shd" })),
     glassHint: s.glass === "armed" ? "Now tap the glass to break it" : "Tap the glass in an emergency",
     glassArmed: s.glass === "armed",
     glassTag: s.glass === "open" ? "Unlocked" : "One-off emergency money",
