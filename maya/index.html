@@ -180,7 +180,7 @@ a.tile::after{content:"↗";position:absolute;top:20px;right:18px;font-size:18px
 </div>
 <div class="bt glass" style="grid-column: span 2; flex-direction: row; align-items: center; gap: 16px; padding: 12px 16px"><div class="bars" role="img" aria-label="64% of the month's money used"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="m">64%</span><span style="font-size: 12px; line-height: 16px; opacity: .6">used · on track</span></span></div>
 <div class="bt gb blu" style="min-height: 168px; align-items: center; text-align: center"><span class="s">Payday</span><span style="font-size: 72px; line-height: 1; margin: auto 0">5</span><span class="glass" style="align-self: stretch; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #111216">Friday · $650</span></div>
-<button type="button" class="bt gc" onClick="{{sosShow}}" style="min-height: 168px; border: 0; font: inherit; text-align: left; cursor: pointer"><span class="s">Emergency fund</span><span style="font-size: 40px; line-height: 48px; margin-top: auto">$600</span><span style="font-size: 12px; line-height: 16px">Tap if it’s urgent ↓</span></button>
+<div class="bt gc" style="min-height: 168px"><span class="s">Emergency fund</span><span style="font-size: 40px; line-height: 48px; margin-top: auto">$600</span></div>
 </div>
 
 
@@ -336,7 +336,7 @@ renderVals() {
     moneySub: nw ? "Includes $41,650 locked in investments and your college fund" : "What you can spend or move today",
     moneyRows: [
       { t: "Current account", n: "Your card", a: "$692", bg: "#C5D3EE" },
-      { t: "Emergency fund", n: "Behind the SOS button", a: "$600", bg: "#FF6A4A" },
+      { t: "Emergency fund", n: "Savings you’re building up", a: "$600", bg: "#FF6A4A" },
       { t: "Savings pots", n: "Move any time", a: "$2,100", bg: "#E5EF7F" }
     ].concat(nw ? [
       { t: "Investments", n: "Index fund · up 6% this year · locked", a: "$5,450", bg: "#E6C6EF" },
@@ -433,7 +433,7 @@ renderVals() {
     carDown: (e) => { if (e.pointerType !== "mouse") return; const el = e.currentTarget; this.cd = { el: el, x: e.clientX, s: el.scrollLeft, moved: false }; el.style.scrollSnapType = "none"; el.style.cursor = "grabbing"; },
     carMove: (e) => { const d = this.cd; if (!d || d.el !== e.currentTarget) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 3) d.moved = true; d.el.scrollLeft = d.s - dx; },
     carUp: (e) => { const d = this.cd; if (!d) return; d.el.style.cursor = ""; d.el.style.scrollSnapType = ""; this.cd = null; },
-    sosOpen: s.sos,
+    sosOpen: false,
     sosShow: () => this.setState({ sos: true }),
     sosHide: () => this.setState({ sos: false, sosStep: this.cur().sosStep === "confirm" ? "idle" : this.cur().sosStep }),
     sosAmt: used ? "$0" : "$600",
