@@ -411,7 +411,7 @@ renderVals() {
     })[s.agree] || []),
     bgOpen: !!s.bg, bgAsk: s.bg === "ask", bgShow: () => this.setState({ bg: "ask" }), bgHide: () => this.setState({ bg: false }), bgGo: () => this.setState({ bg: "sent" }), bgBreaking: s.bg === "breaking", bgHit: (e) => { const r = e.currentTarget.getBoundingClientRect(); const cx = (e.clientX || r.left + r.width / 2) - r.left, cy = (e.clientY || r.top + r.height / 2) - r.top; this.setState({ bg: "breaking", bshdRaw: this.breakAt(cx, cy, r.width, r.height), bRun: false }); setTimeout(() => this.setState({ bRun: true }), 30); setTimeout(() => { if (this.cur().bg === "breaking") this.setState({ bg: "sent" }); }, 1600); },
     bshd: (s.bshdRaw || []).map((d) => ({ st: d.st, clip: d.clip, cls: s.bRun ? "lshd run" : "lshd" })),
-    bgLine: s.bg === "sent" ? "Done. $100 is on its way and Mum and Dad know." : s.bg === "breaking" ? "" : "Real emergencies only.",
+    bgLine: (s.bg === "sent" || s.bg === "breaking") ? "Done. $100 is in your account and Mum and Dad know." : "Real emergencies only.",
     chatOpen: !!s.chat, chatShow: () => this.setState({ chat: true }), chatHide: () => this.setState({ chat: false, chatSent: false }), chatSend: () => this.setState({ chatSent: true }), chatCta: s.chatSent ? "Sent to Mum and Dad ✓" : "Send to Mum and Dad",
     carDown: (e) => { if (e.pointerType !== "mouse") return; const el = e.currentTarget; this.cd = { el: el, x: e.clientX, s: el.scrollLeft, moved: false }; el.style.scrollSnapType = "none"; el.style.cursor = "grabbing"; },
     carMove: (e) => { const d = this.cd; if (!d || d.el !== e.currentTarget) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 3) d.moved = true; d.el.scrollLeft = d.s - dx; },
