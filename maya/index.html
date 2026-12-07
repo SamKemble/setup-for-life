@@ -15,7 +15,7 @@ body{margin:0}
 .ph *{box-sizing:border-box}
 .ph a{color:inherit;text-decoration:none}
 .sc{display:flex;flex-direction:column;padding-top:28px}
-.k{font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase}
+.k{font-size:12px;line-height:16px;letter-spacing:0;text-transform:none}
 .s{font-size:16px;line-height:24px}
 .m{font-size:20px;line-height:28px}
 .l{font-size:40px;line-height:48px}
@@ -54,7 +54,7 @@ a.tile::after{content:"↗";position:absolute;top:20px;right:18px;font-size:18px
 @keyframes mpop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
 .mz .on{box-shadow:inset 0 0 0 2px #111216}.mz .on .lb::after{content:"●";font-size:12px}
 .ph button:focus-visible,.ph a:focus-visible,.ph [role="button"]:focus-visible,.ph input:focus-visible{outline:1px solid #111216;outline-offset:1px;box-shadow:0 0 0 1px #FFFFFF}
-.tag{display:flex;width:fit-content;align-items:center;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;border:0;padding:0;color:rgba(17,18,22,.6)}
+.tag{display:flex;width:fit-content;align-items:center;font-size:12px;line-height:16px;letter-spacing:0;text-transform:none;border:0;padding:0;color:rgba(17,18,22,.6)}
 .chips{display:flex;flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:none}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 20px}
 .pg>.pt:last-child:nth-child(odd){grid-column:1/-1}.pt{background:#FFFFFF;box-shadow:0 1px 2px rgba(17,18,22,.04),0 8px 24px rgba(17,18,22,.06);border-radius:24px;padding:8px 8px 16px;display:flex;flex-direction:column}
@@ -68,7 +68,7 @@ a.tile::after{content:"↗";position:absolute;top:20px;right:18px;font-size:18px
 .np .nn{position:absolute;right:0;bottom:0;width:64px;height:64px;background:#F0F0F2;border-top-left-radius:24px;display:flex;align-items:flex-end;justify-content:flex-end}
 .np .nb{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 14px rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111216}
 .np .f{position:absolute;width:16px;height:16px;background:radial-gradient(circle at 0 0,transparent 15.5px,#F0F0F2 16px)}
-.tg{display:flex;flex-wrap:wrap;gap:4px}.tg span{color:#111216;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:8px}
+.tg{display:flex;flex-wrap:wrap;gap:4px}.tg span{color:#111216;font-size:12px;line-height:16px;letter-spacing:0;text-transform:none;padding:4px 8px;border-radius:8px}
 .stp{width:200px;height:256px;border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#111216}
 .act{width:100%;font:inherit;color:inherit;border:0;border-radius:20px;padding:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px 16px;align-items:center;text-align:left;cursor:pointer}
 .ill{width:56px;height:56px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 28px rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center}
@@ -101,7 +101,7 @@ a.tile::after{content:"↗";position:absolute;top:20px;right:18px;font-size:18px
 .ph .btn{border-radius:999px!important;justify-content:space-between!important;height:56px;padding:0 6px 0 24px;background:var(--trk);color:inherit;font-weight:600;box-shadow:inset 0 0 0 1px var(--trkb),0 4px 16px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .ph .btn .knob{width:44px;height:44px;background:var(--kbg);color:var(--kfg)}
 .sw{position:relative;width:204px;height:44px;border-radius:999px;background:var(--trk);box-shadow:inset 0 0 0 1px var(--trkb);touch-action:none;user-select:none;cursor:grab;flex:none}
-.sw .swl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.sw .swl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;font-size:12px;line-height:16px;letter-spacing:0;text-transform:none;pointer-events:none}
 .sw .sk{position:absolute;top:4px;transition:left .2s}
 .sw .swf{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:radial-gradient(120% 120% at 0% 0%, #F8FFB0 0%, rgba(248,255,176,0) 60%), radial-gradient(110% 120% at 100% 100%, #39D46F 0%, rgba(57,212,111,0) 70%), #D3EB63;pointer-events:none}
 .ph .sec{padding-top:48px!important}
@@ -148,7 +148,7 @@ a.tile::after{content:"↗";position:absolute;top:20px;right:18px;font-size:18px
 .pane::before{content:"";position:absolute;left:-30%;top:-40%;width:40%;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(20deg);animation:glint 3.2s ease-in-out infinite}
 @keyframes glint{0%,55%{left:-40%}100%{left:130%}}
 .pane:active{transform:scale(.985)}
-.tap{position:relative;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px}
+.tap{position:relative;font-size:12px;line-height:16px;letter-spacing:0;text-transform:none;background:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px}
 .breaking{position:absolute;inset:0;pointer-events:none}
 .crack{position:absolute;inset:0;width:100%;height:100%}
 .crack path{stroke-dasharray:100;stroke-dashoffset:100;animation:crack .35s ease-out forwards}
