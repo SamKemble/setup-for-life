@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Set up for life · Parent · Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><style>html{overflow-y:scroll;scrollbar-gutter:stable;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}body{margin:0;background:#DCE1EA;display:flex;justify-content:center}x-dc,body>div{display:block;width:100%;max-width:390px;min-width:0}.ph{width:100%!important;max-width:390px;min-width:0!important;height:auto!important;min-height:100vh}.tbp{position:sticky;bottom:0;z-index:20}</style><script src="/dc.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;600&amp;family=Instrument+Serif&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+.ph{--paper:#F2F4F8;--ink:#202632;--ink2:#293141;--on:#F7F6F3;--stone:#FFFFFF;--mist:#DDE9FA;--amber:#FF8966;--fam:#485572;--sos:#EB6D47;--J:#E1F9A6;--L:#9BBCEF;--M:#FCAC8C;--mute:#58678B;--hair:rgba(32,38,50,.1);
+width:390px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Albert Sans',system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink)}
+.ph *{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+.eye{font-size:14px;font-weight:300;color:var(--mute)}
+.rg{position:relative;flex:none}.rg svg{display:block;transform:rotate(-90deg)}.rg .tr{fill:none;stroke:rgba(32,38,50,.1)}.rg .pv{fill:none;stroke-linecap:round;stroke-dasharray:var(--p) 100}.rg .sv{fill:none;stroke-linecap:round;stroke-dasharray:var(--s) 100}.rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:400}
+
+.num{font-weight:200;line-height:1;letter-spacing:-.02em}
+.sm{font-size:14px;line-height:1.4}
+.xs{font-size:12px;line-height:1.35}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:26px 16px 6px}
+.top h1{font-size:30px;line-height:1.05;margin:0;font-weight:400}
+.sw{width:42px;height:42px;border-radius:8px;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;border:0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:28px 16px 10px}
+.sh h2{margin:0;font-size:22px;line-height:1.2;font-weight:400}
+.sh .eye{color:var(--mute)}
+.sub{padding:0 16px 12px;margin-top:-4px}
+.cd{margin:0 16px 8px;border-radius:8px;padding:16px}
+.dk{background:var(--ink);color:var(--on)}
+.dk .mute{color:rgba(247,246,243,.62)}
+.wh{background:#FFFFFF}
+.st{background:var(--stone)}
+.mi{background:var(--mist)}
+.tiles{display:grid;gap:8px;margin:0 16px 8px}
+.t2{grid-template-columns:1fr 1fr}.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tl{border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:88px}
+.tl b{font-size:26px;font-weight:200;line-height:1}
+.tl b em{font-style:normal;font-size:13px;opacity:.6;margin-left:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.p-ink{background:var(--ink);color:#fff}.p-on{background:var(--on);color:var(--ink)}.p-ghost{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap}
+.seg{display:grid;gap:3px}
+.seg i{height:22px;border-radius:3px;background:rgba(32,38,50,.12)}
+.dk .seg i{background:rgba(247,246,243,.16)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.av{width:36px;height:36px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.dk .row{border-top-color:rgba(247,246,243,.14)}
+.car{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
+.car>*{flex:none;width:262px;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ic{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.tbp{margin-top:auto;display:flex;padding:12px 6px 26px;background:var(--ink)}
+.tbp a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:rgba(247,246,243,.55);min-height:44px}
+.tbp a.on{color:#fff}
+.tbp a.on span{box-shadow:0 3px 0 var(--amber)}
+.tbp svg{width:22px;height:22px}
+
+.tog{display:flex;background:rgba(247,246,243,.12);border-radius:999px;padding:3px}
+.tog button{border:0;border-radius:999px;font-size:12px;padding:6px 12px;cursor:pointer;min-height:30px}
+.tog.lt{background:rgba(32,38,50,.08)}
+.donut{position:relative;width:150px;height:150px;border-radius:50%;flex:none}
+.donut::after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--ink)}
+.cols{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:190px;align-items:end;margin-top:8px}
+.cols button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;background:none;border:0;padding:0;cursor:pointer;gap:6px}
+.trk{position:relative;width:26px;height:150px;border-radius:13px;background:rgba(32,38,50,.07);overflow:hidden}
+.stk{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse;border-radius:13px;overflow:hidden}
+.bl{position:absolute;left:-4px;right:-4px;border-top:1.5px dashed var(--ink);z-index:2;pointer-events:none}
+
+.num,.tl b,.sh h2,.top h1,.serif{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}
+.sh h2{font-size:32px;line-height:40px}
+.top h1{font-size:44px;line-height:48px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+.sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:16px;overflow:hidden}
+.sqt{border:0;border-radius:0;padding:16px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;color:#202632;font-family:inherit}
+.sqh{display:block;font-size:14px;line-height:18px;letter-spacing:.04em;text-transform:uppercase}
+.sqf{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;width:100%}
+.sqn{font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:32px}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border-top:1px solid rgba(247,246,243,.2)}
+.stk>div{padding:12px 8px 0 0;display:flex;flex-direction:column;gap:4px}
+.stk>div+div{padding-left:10px;border-left:1px solid rgba(247,246,243,.2)}
+.stk b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;line-height:32px}
+.hb{flex:none;width:304px;border-radius:16px;padding:24px 20px 20px;display:flex;flex-direction:column;gap:0;color:#202632}
+.hb .hl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(32,38,50,.4);font-size:16px;line-height:20px}
+.hb .go{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#202632;color:#FFFFFF;font-size:16px;border:0;cursor:pointer;align-self:flex-start}
+.sqa{flex:none}.hcar{align-items:flex-start;display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scroll-padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}.hcar>*{scroll-snap-align:start}
+.chp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-size:14px;border:0;font-family:inherit;cursor:pointer}
+.chp i{font-style:normal;font-size:16px;line-height:1}
+</style>
+</helmet>
+<div class="ph" style="height: 2610px">
+
+<div class="top"><h1>Plan</h1><a href="#" class="sw" aria-label="Switch person"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h13a4 4 0 0 1 4 4"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H8a4 4 0 0 1-4-4"></path></svg></a></div>
+
+<div class="cd dk">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="eye" style="color: #B9D0F4">Each month</span><div class="tog"><sc-for list="{{ costSeg }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style }}">{{ sg.t }}</button></sc-for></div></div>
+<div style="display: flex; align-items: center; gap: 18px; margin-top: 18px">
+<div class="rg" aria-hidden="true" style="width: 150px; height: 150px"><sc-for list="{{ donutSegs }}" as="d" hint-placeholder-count="5"><svg width="150" height="150" viewBox="0 0 150 150" style="position: absolute; inset: 0; --p: {{ d.len }}; --o: {{ d.off }}"><circle class="pv" cx="75" cy="75" r="62" stroke-width="14" pathLength="100" style="stroke: {{ d.col }}; stroke-dashoffset: calc(-1 * var(--o))"></circle></svg></sc-for></div>
+<div><span class="num" style="font-size: 40px; color: #FFFFFF; display: block">{{ costTotal }}</span><div style="margin-top: 12px"><span class="tag" style="{{ overStyle }}">{{ overText }}</span></div></div>
+</div>
+<div style="margin-top: 14px">
+<sc-for list="{{ costRows }}" as="r" hint-placeholder-count="5">
+<div class="row"><span class="sm" style="display: flex; gap: 10px; align-items: center"><span class="dot" style="background: {{ r.col }}"></span>{{ r.t }}</span><span><span class="xs mute" style="margin-right: 10px">{{ r.pct }}</span><span style="font-size: 17px; font-weight: 300; color: #FFFFFF">{{ r.amt }}</span></span></div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative">
+<div class="sh"><h2>Savings pots</h2><span class="eye">+{{ rMo }}/mo</span></div>
+<div class="sub" style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="sm mute">{{ rSaved }} of {{ rTarget }}</span><div class="tog lt"><sc-for list="{{ seg3 }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style }}">{{ sg.t }}</button></sc-for></div></div>
+<div class="cd" style="background: #EB6D47; color: #202632; display: flex; align-items: center; justify-content: space-between; gap: 12px"><div><span class="xs" style="font-weight: 600">Emergency funds · locked</span><div class="num" style="font-size: 32px; margin-top: 6px">$300</div><div class="xs" style="margin-top: 4px">$100 each for Jordan, Leo and Maya. Never cut.</div></div><div style="display: flex; gap: 4px"><span style="width: 14px; height: 44px; border-radius: 4px; background: var(--J)"></span><span style="width: 14px; height: 44px; border-radius: 4px; background: var(--L)"></span><span style="width: 14px; height: 44px; border-radius: 4px; background: var(--M)"></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 4px; margin: 0 16px">
+<sc-for list="{{ g3 }}" as="g" hint-placeholder-count="3">
+<button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="background: {{ g.tileBg }}; border: 0; border-radius: 8px 8px 0 0; padding: 12px 4px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span class="rg" style="width: 60px; height: 60px; --s: {{ g.spN }}; --p: {{ g.sppN }}"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" style="fill: {{ g.col }}"></circle><circle class="tr" cx="30" cy="30" r="26" stroke-width="7"></circle><circle class="pv" cx="30" cy="30" r="26" stroke-width="7" stroke="rgba(32,38,50,.3)" pathLength="100"></circle><circle class="sv" cx="30" cy="30" r="26" stroke-width="7" stroke="#202632" pathLength="100"></circle></svg><b style="font-size: 12px">{{ g.ring }}</b></span>
+<span style="font-size: 12px; text-align: center; line-height: 1.2">{{ g.t }}</span>
+<span class="xs" style="color: {{ g.statusCol }}">{{ g.status }}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin: 0 16px 8px; background: #FFFFFF; border-radius: 0 0 8px 8px; padding: 14px 14px 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 20px">{{ cur3.t }}</span><span class="xs mute">{{ cur3.amt }} · +{{ cur3.mo }}/mo</span></div>
+
+<sc-for list="{{ cur3.pots }}" as="p" hint-placeholder-count="3">
+<div style="padding: 10px 0; border-bottom: 1px solid var(--hair)">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ p.label }}</span><span>{{ p.a }} <span class="xs mute">/ {{ p.tgText }}</span></span></div>
+<div style="height: 8px; width: 100%; background: rgba(32,38,50,.08); display: flex; margin-top: 8px; border-radius: 4px; overflow: hidden"><span style="width: {{ p.pct }}; background: var(--ink)"></span><span style="width: {{ p.projPct }}; background: repeating-linear-gradient(-45deg, rgba(32,38,50,.5) 0 2px, transparent 2px 5px)"></span></div>
+<div class="xs mute" style="display: flex; justify-content: space-between; margin-top: 6px"><span>+{{ p.pmText }}/mo · {{ p.due }}</span><span style="color: {{ p.col2 }}; font-weight: 600">{{ p.track }}</span></div>
+</div>
+</sc-for>
+<div class="xs mute" style="display: flex; gap: 14px; padding: 10px 0 6px"><span style="display: inline-flex; gap: 6px; align-items: center"><i style="width: 14px; height: 8px; border-radius: 3px; background: var(--ink)"></i>Saved</span><span style="display: inline-flex; gap: 6px; align-items: center"><i style="width: 14px; height: 8px; border-radius: 3px; background: repeating-linear-gradient(-45deg, rgba(32,38,50,.5) 0 2px, transparent 2px 5px)"></i>Still to come</span></div>
+</div>
+
+<button onClick="{{ scenOpen }}" class="pill p-ink" style="width: calc(100% - 32px); margin: 4px 16px 8px; justify-content: center; padding: 14px; font-size: 14px">Explore different scenarios</button>
+<sc-if value="{{ scen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; min-height: 100%; background: rgba(32,38,50,.45); padding: 12px 8px 24px; z-index: 5">
+<div class="cd dk" role="dialog" aria-label="Scenarios" style="margin: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 20px; color: #FFFFFF">Scenarios</span><button onClick="{{ scenClose }}" aria-label="Close" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--ink2); color: #FFFFFF; font-size: 16px; cursor: pointer">✕</button></div>
+<div class="tog" style="margin-top: 14px; align-self: flex-start; display: inline-flex"><sc-for list="{{ unitSeg }}" as="u" hint-placeholder-count="2"><button onClick="{{ u.pick }}" aria-pressed="{{ u.on }}" style="{{ u.style }}">{{ u.t }}</button></sc-for></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px"><span class="num" style="font-size: 44px; color: #FFFFFF">{{ budgetU }}</span><span class="xs mute">{{ unitWord }}</span></div>
+<input type="range" min="1000" max="2200" step="25" value="{{ budget }}" onChange="{{ setBudget }}" aria-label="Monthly amount" style="width: 100%; margin: 12px 0 4px; accent-color: #9BBCEF; height: 28px">
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 6px; {{ o1HeadStyle }}"><div style="font-size: 16px; line-height: 1.25">{{ o1Head }}</div></div>
+<div class="xs mute" style="margin-top: 14px">Money goes to the top of the list first. Reorder or change any amount.</div>
+<div class="row"><span style="display: flex; gap: 8px; align-items: center"><span class="dot" style="background: #EB6D47"></span><span class="sm" style="color: #FFFFFF">Emergency funds · $100 each</span></span><span class="tag" style="background: #EB6D47; color: #202632">Locked</span></div>
+<sc-for list="{{ o1Rows }}" as="r" hint-placeholder-count="7">
+<div class="row" style="gap: 8px">
+<span style="display: flex; flex-direction: column; gap: 2px"><button onClick="{{ r.up }}" aria-label="Move up" style="width: 26px; height: 20px; border: 0; border-radius: 4px; background: var(--ink2); color: #FFFFFF; font-size: 10px; cursor: pointer">▲</button><button onClick="{{ r.down }}" aria-label="Move down" style="width: 26px; height: 20px; border: 0; border-radius: 4px; background: var(--ink2); color: #FFFFFF; font-size: 10px; cursor: pointer">▼</button></span>
+<span style="flex: 1 1 0; display: flex; gap: 8px; align-items: center"><span class="dot" style="background: {{ r.bg }}"></span><span><span class="sm" style="display: block; color: #FFFFFF">{{ r.kid }} · {{ r.n }}</span><span class="tag" style="margin-top: 4px; {{ r.st }}">{{ r.t }}</span></span></span>
+<span style="display: flex; align-items: center; gap: 4px"><button onClick="{{ r.minus }}" aria-label="Less" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: var(--ink2); color: #FFFFFF; cursor: pointer">−</button><span class="sm" style="min-width: 58px; text-align: center; color: #FFFFFF">{{ r.needT }}</span><button onClick="{{ r.plus }}" aria-label="More" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: var(--ink2); color: #FFFFFF; cursor: pointer">+</button></span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div class="sh"><h2>Crunch points</h2><span class="eye">Tap a year</span></div>
+<div class="cd wh">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="xs mute">Tightest year</span><div class="num" style="font-size: 34px; margin-top: 4px">{{ peakText }}</div></div><span class="tag" style="{{ peakChipStyle }}">{{ peakChip }}</span></div>
+<div class="cols">
+<div class="bl" style="bottom: calc(23px + 150px * {{ lineFrac }})"><span class="xs" style="position: absolute; right: 0; top: -20px; font-weight: 600; background: #FFFFFF; padding: 0 4px">Budget {{ budgetText }}</span></div>
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+<button onClick="{{ b.pick }}" aria-label="{{ b.yr }}">
+<span class="trk" style="{{ b.outline }}"><span class="stk" style="height: {{ b.h }}"><span style="flex: {{ b.j }}; background: var(--J)"></span><span style="flex: {{ b.l }}; background: var(--L)"></span><span style="flex: {{ b.m }}; background: var(--M)"></span><span style="flex: {{ b.x }}; background: var(--fam)"></span></span></span>
+<span class="xs" style="{{ b.labelStyle }}">{{ b.label }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 4px; text-align: center"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span class="xs" style="border-radius: 4px; padding: 2px 0; {{ b.amtStyle }}">{{ b.amt }}</span></sc-for></div>
+<div class="xs mute" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px"><span style="display: inline-flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--J)"></span>Jordan</span><span style="display: inline-flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--L)"></span>Leo</span><span style="display: inline-flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--M)"></span>Maya</span><span style="display: inline-flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--fam)"></span>Family tax</span></div>
+</div>
+<div class="cd mi">
+<div style="display: flex; align-items: center; gap: 8px"><span class="eye">{{ fwdKicker }}</span></div>
+<div style="font-size: 19px; line-height: 1.25; margin-top: 10px">{{ fwdHead }}</div>
+<div class="sm" style="margin-top: 6px">{{ fwdBody }}</div>
+
+</div>
+
+<div class="sh"><h2>Is it fair?</h2><span class="tag" style="{{ fairStyle }}">{{ fairText }}</span></div>
+<div class="cd wh">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="eye mute">Total support by 22</span><span class="xs mute">3% inflation a year</span></div>
+<sc-for list="{{ fair }}" as="f" hint-placeholder-count="3">
+<div style="margin-top: 16px"><div style="display: flex; justify-content: space-between; align-items: baseline"><span class="sm">{{ f.name }} <span class="xs mute">· paid around {{ f.when }}</span></span><span style="font-size: 20px; font-weight: 300">{{ f.v }}</span></div>
+<div style="display: flex; height: 18px; background: rgba(32,38,50,.07); border-radius: 9px; margin-top: 6px; overflow: hidden"><div style="height: 18px; width: {{ f.w }}; background: {{ f.col }}"></div><div style="height: 18px; width: {{ f.wi }}; background: repeating-linear-gradient(-45deg, {{ f.col }} 0 3px, rgba(255,255,255,.9) 3px 6px)"></div></div>
+<div class="xs mute" style="margin-top: 4px">{{ f.nomT }} when paid</div></div>
+</sc-for>
+<div class="xs mute" style="display: flex; gap: 14px; margin-top: 14px"><span style="display: inline-flex; gap: 6px; align-items: center"><i style="width: 14px; height: 8px; border-radius: 3px; background: var(--ink)"></i>In today’s money</span><span style="display: inline-flex; gap: 6px; align-items: center"><i style="width: 14px; height: 8px; border-radius: 3px; background: repeating-linear-gradient(-45deg, #202632 0 2px, transparent 2px 4px)"></i>Added by inflation</span></div>
+<div style="margin-top: 14px; padding: 12px 14px; border-radius: 6px; background: var(--mist)"><span class="sm">{{ fairNote }}</span></div>
+</div>
+<div style="height: 16px"></div>
+<nav class="tbp" aria-label="Main">
+<a href="/parent/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9H4z"></path></svg><span>Home</span></a>
+<a href="/parent/kids/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="9" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2 1-3.6 3-4"></path></svg><span>Kids</span></a>
+<a class="on" aria-current="page" href="/parent/plan/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg><span>Plan</span></a>
+<a href="/parent/hub/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg><span>Parent hub</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2610}}'>
+class Component extends DCLogic {
+renderVals() {
+const self = this;
+const st = this.state || {};
+const J = '#E1F9A6', L = '#9BBCEF', M = '#FCAC8C';
+const LIME = 'background: #F7F6F3; color: #202632', CORAL = 'background: #FF8966; color: #202632', DARK = 'background: #111216; color: #FFFFFF', WHITE = 'background: #FFFFFF; color: #111216';
+const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
+const budget = st.budget != null ? st.budget : 1400;
+const sel = st.sel != null ? st.sel : 2;
+const wi = st.wi || { maya: false, gift: false };
+const plan = st.plan || {};
+const ALLOW = 538, TAX = 100, GIFT = 150;
+const POTS0 = [
+{ id: 'jb', kid: 'Jordan', k: 'jordan', bg: J, type: 'hobby', n: 'Basketball lessons', s: 'For summer 2027', saved: 180, target: 480, pm: 40, months: 7, owner: 'Pot · no rules' },
+{ id: 'jc', kid: 'Jordan', k: 'jordan', bg: J, type: 'college', n: 'College fund', s: 'For Sept 2037', saved: 12000, target: 40000, pm: 150, months: 132, owner: 'Pot with rules' },
+{ id: 'jh', kid: 'Jordan', k: 'jordan', bg: J, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 3200, target: 20000, pm: 100, months: 204, owner: 'Trust' },
+{ id: 'je', kid: 'Jordan', k: 'jordan', bg: J, type: 'safety', n: 'Emergency pot', s: 'Break the glass, up to $100', saved: 100, target: 100, pm: 0, months: 0, owner: 'Your name · rules' },
+{ id: 'lc', kid: 'Leo', k: 'leo', bg: L, type: 'college', n: 'College fund', s: 'For Sept 2029', saved: 28400, target: 45000, pm: 200, months: 33, owner: 'Pot with rules' },
+{ id: 'lf', kid: 'Leo', k: 'leo', bg: L, type: 'rules', n: 'First car fund', s: 'For Aug 2028 · opens at 17, test passed', saved: 1500, target: 3000, pm: 50, months: 20, owner: 'Gift with rules' },
+{ id: 'lh', kid: 'Leo', k: 'leo', bg: L, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 9800, target: 20000, pm: 150, months: 120, owner: 'Trust' },
+{ id: 'le', kid: 'Leo', k: 'leo', bg: L, type: 'safety', n: 'Emergency pot', s: 'Break the glass, up to $100', saved: 250, target: 250, pm: 0, months: 0, owner: 'Your name · rules' },
+{ id: 'mc', kid: 'Maya', k: 'maya', bg: M, type: 'college', n: 'College fund · 529', s: 'Paying her tuition now', saved: 36200, target: 36200, pm: 0, months: 0, owner: 'In her name', fixed: 'Paying tuition' },
+{ id: 'mh', kid: 'Maya', k: 'maya', bg: M, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 16500, target: 20000, pm: 100, months: 49, owner: 'Trust' },
+{ id: 'mg', kid: 'Maya', k: 'maya', bg: M, type: 'rules', n: 'Graduation fund', s: 'Opens when she graduates in 2027', saved: 5000, target: 5000, pm: 0, months: 0, owner: 'Gift with rules', fixed: 'Opens soon' },
+{ id: 'me', kid: 'Maya', k: 'maya', bg: M, type: 'safety', n: 'Emergency pot', s: 'She used $400 on a car repair', saved: 600, target: 1000, pm: 0, months: 0, owner: 'Your name · rules', fixed: 'Top up $400' }
+];
+const setPlan = (id, v) => self.setState({ plan: { ...plan, [id]: Math.max(0, v) } });
+const giftFor = (id) => wi.gift && (id === 'jc' || id === 'lc') ? GIFT / 2 : 0;
+const POTS = POTS0.map((p) => ({ ...p, pm: plan[p.id] != null ? plan[p.id] : p.pm }));
+const potCard = (p) => {
+const left = p.target - p.saved;
+const need = p.months ? Math.ceil(left / p.months) : (p.fixed === 'Top up $400' ? 400 : 0);
+const eff = p.pm + giftFor(p.id);
+const add = p.months ? Math.min(left, eff * p.months) : 0;
+const proj = p.saved + add;
+let t, sty, line;
+if (p.fixed) { t = p.fixed; sty = p.fixed === 'Top up $400' ? CORAL : (p.fixed === 'Locked' ? WHITE : LIME); line = p.fixed === 'Top up $400' ? 'Bring it back to $1,000' : 'Nothing to pay in'; }
+else if (!p.months) { t = 'Full'; sty = LIME; line = 'Topped up'; }
+else if (eff >= need) { const m = Math.ceil(left / eff); const d = new Date(2026, 11 + m, 1); t = 'On track'; sty = LIME; line = 'Done ' + d.toLocaleString('en-US', { month: 'short' }) + ' ' + d.getFullYear(); }
+else { t = 'Behind'; sty = CORAL; line = 'Short ' + money(need - eff) + ' a month'; }
+const sp = Math.min(100, Math.round(p.saved / p.target * 100)), pp = Math.round(add / p.target * 100);
+return { ...p, a: money(p.saved), goal: p.target === p.saved ? 'Goal reached' : 'of ' + money(p.target), pct: sp + '%', projPct: pp + '%', gapPct: Math.max(0, 100 - sp - pp) + '%',
+projText: money(proj), needText: money(need), pmText: money(p.pm), canStep: p.months > 0, noStep: !p.months, final: proj,
+track: t, trackStyle: sty, trackLine: line + (giftFor(p.id) ? ' · incl. $75 from grandparents' : ''), behind: sty === CORAL,
+minus: () => setPlan(p.id, p.pm - 25), plus: () => setPlan(p.id, p.pm + 25) };
+};
+const cards = POTS.map(potCard);
+const pm = (id) => POTS.find((p) => p.id === id).pm;
+const OWN = { jordan: 184, leo: 1489, maya: 4142 };
+const COSTS = [
+{ kid: 'Jordan', col: J, items: [['Pocket money', 30, 'allow'], ['College fund', pm('jc'), 'college'], ['House deposit', pm('jh'), 'house'], ['Basketball lessons', pm('jb'), 'hobby']] },
+{ kid: 'Leo', col: L, items: [['Allowance', 108, 'allow'], ['College fund', pm('lc'), 'college'], ['House deposit', pm('lh'), 'house'], ['First car fund', pm('lf'), 'hobby']] },
+{ kid: 'Maya', col: M, items: [['Monthly support', 400, 'allow'], ['House deposit', pm('mh'), 'house']] },
+{ kid: 'Family pot', col: '#485572', items: [['Your family tax', TAX, 'tax']] }
+];
+const COST_TYPES = [['allow', 'Allowances and support', '#F7F6F3'], ['college', 'College saving', '#B9D0F4'], ['house', 'House deposits', '#637193'], ['hobby', 'Cars and hobbies', '#FF8966'], ['tax', 'Family tax', '#485572']];
+const SAVE_TYPES = [['college', 'College', '#9BBCEF'], ['house', 'House deposits', '#E5EF7F'], ['rules', 'Gifts with rules', '#F7C8E0'], ['safety', 'Emergency pots', '#FCAC8C'], ['hobby', 'Hobbies', '#E5EF7F'], ['own', 'In their own accounts', '#C5D3EE']];
+const costTotal = COSTS.reduce((a, c) => a + c.items.reduce((b, i) => b + i[1], 0), 0);
+const costByType = COST_TYPES.map(([id, t, col]) => ({ t, col, v: COSTS.reduce((a, c) => a + c.items.filter((i) => i[2] === id).reduce((b, i) => b + i[1], 0), 0) }));
+const costByKid = COSTS.map((c) => ({ t: c.kid, col: c.col, v: c.items.reduce((b, i) => b + i[1], 0) }));
+const ownTotal = OWN.jordan + OWN.leo + OWN.maya;
+const saveByType = SAVE_TYPES.map(([id, t, col]) => ({ t, col, v: id === 'own' ? ownTotal : POTS.filter((p) => p.type === id).reduce((a, p) => a + p.saved, 0) }));
+const saveByKid = [['Jordan', 'jordan', J], ['Leo', 'leo', L], ['Maya', 'maya', M]].map(([t, k, col]) => ({ t, col, v: POTS.filter((p) => p.k === k).reduce((a, p) => a + p.saved, 0) + OWN[k] }));
+const saveTotal = saveByType.reduce((a, s) => a + s.v, 0);
+const asRows = (list, total) => list.map((r) => ({ ...r, amt: money(r.v), pctN: r.v / total * 100, pct: Math.round(r.v / total * 100) + '%', flex: r.v }));
+// Simulator
+const planTotal = POTS.reduce((a, p) => a + p.pm, 0);
+const needTotal = cards.filter((c) => c.months).reduce((a, c) => a + Math.ceil((c.target - c.saved) / c.months), 0);
+const afford = budget - ALLOW - TAX + (wi.gift ? GIFT : 0);
+const spare = afford - planTotal;
+const behindN = cards.filter((c) => c.behind && c.months).length;
+const scale = Math.max(afford, planTotal, needTotal);
+const fill = () => {
+let left = spare; const next = { ...plan };
+cards.filter((c) => c.months).map((c) => ({ c, short: Math.ceil((c.target - c.saved) / c.months) - c.pm - giftFor(c.id) })).filter((x) => x.short > 0).sort((a, b) => a.short - b.short).forEach((x) => {
+if (left <= 0) return; const add = Math.min(left, Math.ceil(x.short / 5) * 5); next[x.c.id] = x.c.pm + add; left -= add; });
+self.setState({ plan: next });
+};
+const W = [
+{ id: 'maya', t: 'Taper Maya’s support faster', s: 'It ends at 23 instead of 24. Saves about $250 a month in 2028 and 2029.' },
+{ id: 'gift', t: 'Grandparents give $150 a month', s: 'Split between Jordan’s and Leo’s college funds.' }
+];
+const whatifs = W.map((w) => ({ ...w, on: !!wi[w.id],
+rowStyle: wi[w.id] ? 'background: rgba(229,239,127,.14); border: 1.5px solid #E5EF7F' : 'background: #2E2E33; border: 1.5px solid #2E2E33',
+checkStyle: wi[w.id] ? LIME : 'border: 1.5px solid #FFFFFF', check: wi[w.id] ? '✓' : '',
+toggle: () => self.setState({ wi: { ...wi, [w.id]: !wi[w.id] } }) }));
+// Crunch points
+const Y = [
+{ yr: '2026', label: 'Now', j: 320, l: 508, m: 500, x: 100, note: 'All three are costing you something. Maya’s support is the biggest single line.' },
+{ yr: '2028', label: '2028', j: 340, l: 690, m: 420, x: 100, note: 'Leo learns to drive and buys a first car while Maya’s support is still tapering.' },
+{ yr: '2029', label: '2029', j: 350, l: 860, m: 380, x: 100, note: 'The tight one: Leo starts college in September while you are still supporting Maya.' },
+{ yr: '2032', label: '2032', j: 420, l: 520, m: 100, x: 100, note: 'Breathing room. Maya is on her own and Leo is nearly through college.' },
+{ yr: '2035', label: '2035', j: 640, l: 150, m: 0, x: 100, note: 'Jordan is 16. First car and driving lessons, Leo just his house deposit.' },
+{ yr: '2037', label: '2037', j: 980, l: 0, m: 0, x: 100, note: 'Jordan starts college. Fine on its own if his college fund keeps growing now.' }
+];
+let peak = 0, peakYr = '';
+const yrs = Y.map((y, i) => {
+let j = y.j, l = y.l, m = y.m;
+if (i === 0) { j = costByKid[0].v; l = costByKid[1].v; m = costByKid[2].v; }
+if (wi.maya && (y.yr === '2028' || y.yr === '2029')) m = Math.max(100, m - 250);
+if (wi.gift && (y.yr === '2029' || y.yr === '2032')) { j = Math.max(0, j - 75); l = Math.max(0, l - 75); }
+const total = j + l + m + y.x;
+if (total > peak) { peak = total; peakYr = y.yr; }
+return { ...y, j, l, m, total, crunch: total > budget };
+});
+const bars = yrs.map((y, i) => ({ yr: y.yr, label: y.label, j: y.j, l: y.l, m: y.m, x: y.x,
+amt: '$' + (y.total / 1000).toFixed(1) + 'k', amtStyle: y.crunch ? 'background: #FF8966; font-weight: 600' : 'color: #58678B',
+h: Math.max(8, Math.round(y.total / 2200 * 100)) + '%', outline: i === sel ? 'outline: 2px solid #202632; outline-offset: 3px' : '',
+labelStyle: i === sel ? 'font-weight: 600' : 'color: #58678B', pick: () => self.setState({ sel: i }) }));
+const sy = yrs[sel];
+const SIM = {
+budget, budgetText: money(budget), setBudget: (e) => self.setState({ budget: Number(e.target.value) }),
+allowText: money(ALLOW + TAX), planText: money(planTotal), needText: money(needTotal), affordText: money(afford),
+planW: Math.round(planTotal / scale * 100) + '%', needW: Math.round(needTotal / scale * 100) + '%', affordW: Math.round(afford / scale * 100) + '%',
+headline: spare < 0 ? 'Your plan is ' + money(-spare) + ' a month more than you can afford' : (behindN ? money(spare) + ' a month spare, and ' + behindN + ' pots behind' : 'Every pot is on track, with ' + money(spare) + ' a month spare'),
+headStyle: spare < 0 ? CORAL : LIME, canFill: spare >= 25 && behindN > 0, fill,
+gapLine: needTotal > afford ? 'To get every pot on track you would need ' + money(needTotal + ALLOW + TAX) + ' a month in total, ' + money(needTotal - afford) + ' more than now.' : 'You can afford to get every pot on track.',
+whatifs, reset: () => self.setState({ plan: {}, budget: 1400, wi: { maya: false, gift: false } }),
+bars, linePct: Math.min(95, Math.round(budget / 2200 * 100)) + '%',
+peakText: money(peak), peakChip: peak > budget ? peakYr + ' · ' + money(peak - budget) + ' over' : peakYr + ' · covered', peakChipStyle: peak > budget ? CORAL : LIME,
+detailHead: sy.yr + ' · ' + money(sy.total) + ' a month', detailBar: sy.crunch ? '#FF6A4A' : '#111216',
+detailChip: sy.crunch ? money(sy.total - budget) + ' over budget' : 'Within budget', detailChipStyle: sy.crunch ? CORAL : LIME, detailNote: sy.note,
+overText: costTotal > budget ? money(costTotal - budget) + ' over budget' : money(budget - costTotal) + ' under budget', overStyle: costTotal > budget ? CORAL : LIME
+};
+
+const cv = st.cv || 'type', sv = st.sv || 'type', open = st.open || null;
+const segs = (cur, key) => [['type', 'By type'], ['kid', 'By kid']].map(([id, t]) => ({ t, on: cur === id, pick: () => this.setState({ [key]: id }), style: cur === id ? 'background: #F7F6F3; color: #202632' : 'background: transparent; color: rgba(247,246,243,.7)', style2: cur === id ? 'background: #111216; color: #FFFFFF' : 'background: transparent; color: #111216' }));
+const TYPE_COL = { college: '#9BBCEF', house: '#E5EF7F', rules: '#FFFFFF', safety: '#FCAC8C', hobby: '#111216' };
+const folders = [['Jordan', 'jordan', J], ['Leo', 'leo', L], ['Maya', 'maya', M]].map(([name, k, col]) => {
+const ps = cards.filter((p) => p.k === k);
+const behind = ps.filter((p) => p.behind).length;
+return { name, col, count: ps.length, total: money(ps.reduce((a, p) => a + p.saved, 0)), pm: money(ps.reduce((a, p) => a + p.pm, 0)),
+chip: behind ? behind + ' need you' : 'All on track', chipStyle: behind ? CORAL : DARK,
+segs: ps.map((p) => ({ v: p.saved, col: TYPE_COL[p.type] })), names: ps.map((p) => ({ n: p.n })), pots: ps,
+open: () => this.setState({ open: k }) };
+});
+const cur = folders.find((f) => f.name.toLowerCase() === open) || folders[0];
+const fin = (id) => { const c = cards.find((x) => x.id === id); return c.months ? c.final : c.saved; };
+const jT = fin('jc') + fin('jh') + 4800, lT = fin('lc') + fin('lh') + fin('lf') + 1440, mT = 36200 + 5000 + fin('mh') + 3000 + 899;
+const fHi = Math.max(jT, lT, mT), fLo = Math.min(jT, lT, mT), spread = Math.round((fHi - fLo) / fHi * 100);
+const INF = 1.03; const YRS = { Jordan: [13, '2039'], Leo: [5, '2031'], Maya: [1, '2027'] };
+const nomMax = Math.max(...[['Jordan', jT], ['Leo', lT], ['Maya', mT]].map(([n, v]) => v * Math.pow(INF, YRS[n][0])));
+const fair = [['Jordan', jT, J], ['Leo', lT, L], ['Maya', mT, M]].map(([name, v, col]) => { const nom = v * Math.pow(INF, YRS[name][0]); return { name, col, when: YRS[name][1], w: (v / nomMax * 100).toFixed(1) + '%', wi: ((nom - v) / nomMax * 100).toFixed(1) + '%', v: '$' + (v / 1000).toFixed(1) + 'k', nomT: '$' + (nom / 1000).toFixed(1) + 'k' }; });
+const fairNote = 'Jordan’s support lands around 2039, so the same help will cost about ' + Math.round((Math.pow(INF, 13) - 1) * 100) + '% more than it does for Maya today.';
+const nd = st.nd || {}; const U = st.unit === 'year' ? 12 : 1; const mU = (v) => money(v * U);
+const o1Base = cards.filter((c) => c.months).map((c) => ({ ...c, need: nd[c.id] != null ? nd[c.id] : Math.ceil((c.target - c.saved) / c.months) })).sort((a, b) => a.months - b.months);
+const ord = st.ord || o1Base.map((p) => p.id);
+const o1Pots = ord.map((id) => o1Base.find((p) => p.id === id)).filter(Boolean);
+const mv = (i, d) => { const o = ord.slice(); const j = i + d; if (j < 0 || j >= o.length) return; const t = o[i]; o[i] = o[j]; o[j] = t; self.setState({ ord: o }); };
+const setNd = (p, d) => self.setState({ nd: { ...nd, [p.id]: Math.max(0, p.need + d) } });
+let o1L = budget - 638; const o1Start = o1L; let o1B = 0;
+const o1Rows = o1Pots.map((p) => { const give = Math.max(0, Math.min(p.need, o1L)); o1L -= give; let t, sty; if (give >= p.need) { t = 'On track'; sty = LIME; } else if (give > 0) { t = 'Short ' + mU(p.need - give); sty = CORAL; o1B++; } else { t = 'Paused'; sty = 'background: #485572; color: #FFFFFF'; o1B++; } const ix = o1Pots.indexOf(p); return { kid: p.kid, n: p.n, s: p.s, bg: p.bg, needT: mU(p.need), up: () => mv(ix, -1), down: () => mv(ix, 1), minus: () => setNd(p, -25), plus: () => setNd(p, 25), t, st: sty, segSt: sty === LIME ? 'background: #F7F6F3' : (sty === CORAL ? 'background: #FF8966' : '') }; });
+const o1Vals = { scen: !!st.scen, scenOpen: () => self.setState({ scen: true }), scenClose: () => self.setState({ scen: false }), budgetU: mU(budget), unitWord: U === 12 ? 'a year in total' : 'a month in total', unitSeg: [['month', 'Per month'], ['year', 'Per year']].map(([id, t]) => ({ t, on: (st.unit || 'month') === id, pick: () => self.setState({ unit: id }), style: (st.unit || 'month') === id ? 'background: #F7F6F3; color: #202632' : 'background: transparent; color: rgba(247,246,243,.7)' })), o1Rows, o1All: money(638 + o1Pots.reduce((a, p) => a + p.need, 0)), o1Left: money(Math.max(0, o1Start)), o1Head: o1B ? o1B + ' of ' + o1Pots.length + ' pots fall behind at this amount' : 'Every pot is on track' + (o1L > 0 ? ', with ' + money(o1L) + ' spare' : ''), o1HeadStyle: o1B ? 'background: #293141; color: #F7F6F3; box-shadow: inset 4px 0 0 #FF8966' : 'background: #DDE9FA; color: #202632' };
+const DUE = { jb: 'by Jun 2027', jc: 'by Sept 2037', jh: 'opens 2044 to 2049', je: 'always on', lc: 'by Sept 2029', lf: 'by Aug 2028', lh: 'opens 2036 to 2041', le: 'always on', mc: 'paying tuition now', mh: 'opens 2030 to 2035', mg: 'at graduation, 2027', me: 'always on' };
+const DUEN = { jb: 202706, jc: 203709, jh: 204401, lc: 202909, lf: 202808, lh: 203601, mh: 203001, mg: 202706 };
+const m3 = st.m3 || 'type';
+const RK = [['jordan', 'Jordan', J], ['leo', 'Leo', L], ['maya', 'Maya', M]], RT = [['college', 'College', '#DDE9FA'], ['house', 'House deposits', '#637193'], ['rules', 'Cars, gifts & hobbies', '#F7F6F3'], ['safety', 'Emergency pots', '#EFECE7']];
+const g3raw = (m3 === 'kid' ? RK : RT).map(([id, t, col]) => { const ps = cards.filter((c) => m3 === 'kid' ? c.k === id : (c.type === id || (id === 'rules' && c.type === 'hobby'))); const tg = ps.reduce((a, p) => a + p.target, 0), sd = ps.reduce((a, p) => a + p.saved, 0), pj = ps.reduce((a, p) => a + (p.months ? p.final : p.saved), 0), mo = ps.reduce((a, p) => a + p.pm, 0), bh = ps.filter((p) => p.behind).length; const sp = Math.round(sd / tg * 100), pp = Math.round((pj - sd) / tg * 100); const nx = ps.filter((c) => DUEN[c.id]).sort((a, b) => DUEN[a.id] - DUEN[b.id])[0]; return { id, t, col, amt: money(sd), mo: money(mo), sp: sp + '%', spp: (sp + pp) + '%', spN: sp, sppN: Math.min(100, sp + pp), ring: sp + '%', status: bh ? bh + ' behind' : 'On track', statusCol: bh ? '#DD613C' : '#58678B', next: nx ? (m3 === 'kid' ? nx.n : nx.kid + ' · ' + nx.n) + ', ' + DUE[nx.id] : 'Nothing with a date', pots: ps.map((c) => ({ ...c, label: m3 === 'kid' ? c.n : c.kid + ' · ' + c.n, due: DUE[c.id], tgText: money(c.target), col2: c.behind ? '#DD613C' : '#202632' })) }; });
+const pick3 = st.m3o && g3raw.find((g) => g.id === st.m3o) ? st.m3o : g3raw[0].id;
+const g3 = g3raw.map((g) => ({ ...g, on: g.id === pick3, tileBg: g.id === pick3 ? '#FFFFFF' : 'rgba(32,38,50,.05)', pick: () => self.setState({ m3o: g.id }) }));
+const ringVals = { seg3: [['type', 'By type'], ['kid', 'By kid']].map(([id, t]) => ({ t, on: m3 === id, pick: () => self.setState({ m3: id, m3o: null }), style: m3 === id ? 'background: #202632; color: #FFFFFF' : 'background: transparent; color: #58678B' })), g3, cur3: g3.find((g) => g.id === pick3), rSaved: money(cards.reduce((a, p) => a + p.saved, 0)), rTarget: money(cards.reduce((a, p) => a + p.target, 0)), rMo: money(planTotal), oldSavings: false };
+const fwd = (() => { const ahead = yrs.slice(1); const crunch = ahead.filter((y) => y.total > budget); if (!crunch.length) return { fwdBg: '#E5EF7F', fwdKicker: 'Insight', fwdHead: 'No crunch ahead at ' + money(budget) + ' a month', fwdBody: 'Every year from here fits your budget, so there is nothing to save up for in advance.' }; const buffer = crunch.reduce((a, y) => a + (y.total - budget) * 12, 0); const monthsTo = 13; const per = Math.ceil(buffer / monthsTo / 5) * 5; const last = crunch[crunch.length - 1]; const after = ahead[ahead.indexOf(last) + 1]; const yrsT = crunch.length > 1 ? crunch[0].yr + ' to ' + last.yr : last.yr; return { fwdBg: '#E5EF7F', fwdKicker: 'Insight · save ahead', fwdHead: yrsT + ' is the tight stretch. After that, costs drop' + (after ? ' to ' + money(after.total) + ' a month by ' + after.yr : '') + '.', fwdBody: 'It is a bump, not a new normal. Put an extra ' + money(per) + ' a month aside from now until the end of 2027 and the ' + money(buffer) + ' shortfall is covered, with no pot cut. After ' + last.yr + ' you can drop back.' }; })();
+const _rows = asRows(cv === 'type' ? costByType : costByKid, costTotal); let _a = 0; const donut = 'conic-gradient(' + _rows.map((r) => { const s0 = _a; _a += r.pctN; return r.col + ' ' + s0.toFixed(2) + '% ' + _a.toFixed(2) + '%'; }).join(', ') + ')';
+return {
+donutSegs: (() => { let o = 0; return _rows.map((r) => { const seg = { col: r.col, len: Math.max(0.5, r.pctN - 4).toFixed(2), off: (o + 2).toFixed(2) }; o += r.pctN; return seg; }); })(), donut, lineFrac: (Math.min(2200, budget) / 2200).toFixed(3),
+...SIM,
+...ringVals,
+...fwd,
+...o1Vals,
+fair, fairNote, fairText: spread <= 15 ? 'Within ' + spread + '%' : spread + '% apart', fairStyle: spread <= 15 ? LIME : CORAL,
+costSeg: segs(cv, 'cv'), saveSeg: segs(sv, 'sv'),
+costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal),
+saveTotal: money(saveTotal), saveRows: [],
+folders, closed: !open, isOpen: !!open, cur, close: () => this.setState({ open: null })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Set up for life · Parent · Parent hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><style>html{overflow-y:scroll;scrollbar-gutter:stable;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}body{margin:0;background:#DCE1EA;display:flex;justify-content:center}x-dc,body>div{display:block;width:100%;max-width:390px;min-width:0}.ph{width:100%!important;max-width:390px;min-width:0!important;height:auto!important;min-height:100vh}.tbp{position:sticky;bottom:0;z-index:20}</style><script src="/dc.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;600&amp;family=Instrument+Serif&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+.ph{--paper:#F2F4F8;--ink:#202632;--ink2:#293141;--on:#F7F6F3;--stone:#FFFFFF;--mist:#DDE9FA;--amber:#FF8966;--fam:#485572;--sos:#EB6D47;--J:#E1F9A6;--L:#9BBCEF;--M:#FCAC8C;--mute:#58678B;--hair:rgba(32,38,50,.1);
+width:390px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Albert Sans',system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink)}
+.ph *{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+.eye{font-size:14px;font-weight:300;color:var(--mute)}
+.rg{position:relative;flex:none}.rg svg{display:block;transform:rotate(-90deg)}.rg .tr{fill:none;stroke:rgba(32,38,50,.1)}.rg .pv{fill:none;stroke-linecap:round;stroke-dasharray:var(--p) 100}.rg .sv{fill:none;stroke-linecap:round;stroke-dasharray:var(--s) 100}.rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:400}
+
+.num{font-weight:200;line-height:1;letter-spacing:-.02em}
+.sm{font-size:14px;line-height:1.4}
+.xs{font-size:12px;line-height:1.35}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:26px 16px 6px}
+.top h1{font-size:30px;line-height:1.05;margin:0;font-weight:400}
+.sw{width:42px;height:42px;border-radius:8px;background:var(--ink);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;border:0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:28px 16px 10px}
+.sh h2{margin:0;font-size:22px;line-height:1.2;font-weight:400}
+.sh .eye{color:var(--mute)}
+.sub{padding:0 16px 12px;margin-top:-4px}
+.cd{margin:0 16px 8px;border-radius:8px;padding:16px}
+.dk{background:var(--ink);color:var(--on)}
+.dk .mute{color:rgba(247,246,243,.62)}
+.wh{background:#FFFFFF}
+.st{background:var(--stone)}
+.mi{background:var(--mist)}
+.tiles{display:grid;gap:8px;margin:0 16px 8px}
+.t2{grid-template-columns:1fr 1fr}.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tl{border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:88px}
+.tl b{font-size:26px;font-weight:200;line-height:1}
+.tl b em{font-style:normal;font-size:13px;opacity:.6;margin-left:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.p-ink{background:var(--ink);color:#fff}.p-on{background:var(--on);color:var(--ink)}.p-ghost{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap}
+.seg{display:grid;gap:3px}
+.seg i{height:22px;border-radius:3px;background:rgba(32,38,50,.12)}
+.dk .seg i{background:rgba(247,246,243,.16)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.av{width:36px;height:36px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.dk .row{border-top-color:rgba(247,246,243,.14)}
+.car{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
+.car>*{flex:none;width:262px;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ic{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.tbp{margin-top:auto;display:flex;padding:12px 6px 26px;background:var(--ink)}
+.tbp a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:rgba(247,246,243,.55);min-height:44px}
+.tbp a.on{color:#fff}
+.tbp a.on span{box-shadow:0 3px 0 var(--amber)}
+.tbp svg{width:22px;height:22px}
+
+.val{border-radius:8px;padding:14px;min-height:164px;display:flex;flex-direction:column;gap:8px}
+.val .num{font-size:40px}
+.pr{background:#FFFFFF;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pr .ic{background:var(--paper);width:36px;height:36px}
+.rings{display:flex;justify-content:space-between;margin-top:14px}
+.rings span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.atab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 16px}
+.atab button{min-height:44px;border:0;border-radius:8px 8px 0 0;font-size:13px;cursor:pointer}
+
+.num,.tl b,.sh h2,.top h1,.serif{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}
+.sh h2{font-size:32px;line-height:40px}
+.top h1{font-size:44px;line-height:48px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+.sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:16px;overflow:hidden}
+.sqt{border:0;border-radius:0;padding:16px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;color:#202632;font-family:inherit}
+.sqh{display:block;font-size:14px;line-height:18px;letter-spacing:.04em;text-transform:uppercase}
+.sqf{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;width:100%}
+.sqn{font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:32px}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border-top:1px solid rgba(247,246,243,.2)}
+.stk>div{padding:12px 8px 0 0;display:flex;flex-direction:column;gap:4px}
+.stk>div+div{padding-left:10px;border-left:1px solid rgba(247,246,243,.2)}
+.stk b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;line-height:32px}
+.hb{flex:none;width:304px;border-radius:16px;padding:24px 20px 20px;display:flex;flex-direction:column;gap:0;color:#202632}
+.hb .hl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(32,38,50,.4);font-size:16px;line-height:20px}
+.hb .go{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#202632;color:#FFFFFF;font-size:16px;border:0;cursor:pointer;align-self:flex-start}
+.sqa{flex:none}.hcar{align-items:flex-start;display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scroll-padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}.hcar>*{scroll-snap-align:start}
+.chp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-size:14px;border:0;font-family:inherit;cursor:pointer}
+.chp i{font-style:normal;font-size:16px;line-height:1}
+</style>
+</helmet>
+<div class="ph" style="height: 3720px">
+
+<div class="top"><h1>Parent hub</h1><a href="#" class="sw" aria-label="Switch person"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h13a4 4 0 0 1 4 4"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H8a4 4 0 0 1-4-4"></path></svg></a></div>
+
+<div class="sh"><h2>Our values</h2><span class="sm" style="text-decoration: underline; text-underline-offset: 4px">Edit</span></div>
+<div class="cd dk">
+<span class="eye" style="color: rgba(247,246,243,.6)">What matters to our family</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px"><span class="chp" style="background: #F7F6F3; color: #202632">Fairness<i aria-hidden="true">×</i></span><span class="chp" style="background: #F7F6F3; color: #202632">Independence<i aria-hidden="true">×</i></span><span class="chp" style="background: #F7F6F3; color: #202632">Generosity<i aria-hidden="true">×</i></span><span class="chp" style="background: #F7F6F3; color: #202632">Security<i aria-hidden="true">×</i></span><span class="chp" style="background: transparent; color: #F7F6F3; box-shadow: inset 0 0 0 1px rgba(247,246,243,.4)"><i aria-hidden="true">+</i>Patience</span><span class="chp" style="background: transparent; color: #F7F6F3; box-shadow: inset 0 0 0 1px rgba(247,246,243,.4)"><i aria-hidden="true">+</i>Thrift</span></div>
+<div style="height: 1px; background: rgba(247,246,243,.14); margin: 18px 0 4px"></div>
+<span class="eye" style="color: rgba(247,246,243,.6)">Our money habits now</span>
+<div style="margin-top: 10px"><div style="display: flex; justify-content: space-between" class="xs"><span>We save of what we earn</span><span style="color: #FFFFFF">18%</span></div><div style="height: 8px; border-radius: 4px; background: rgba(247,246,243,.14); margin-top: 6px; overflow: hidden"><div style="height: 8px; border-radius: 4px; width: 60%; background: #9BBCEF"></div></div></div><div style="margin-top: 10px"><div style="display: flex; justify-content: space-between" class="xs"><span>Money talks at home</span><span style="color: #FFFFFF">2 of 4 weeks</span></div><div style="height: 8px; border-radius: 4px; background: rgba(247,246,243,.14); margin-top: 6px; overflow: hidden"><div style="height: 8px; border-radius: 4px; width: 50%; background: #9BBCEF"></div></div></div><div style="margin-top: 10px"><div style="display: flex; justify-content: space-between" class="xs"><span>Budget checked</span><span style="color: #FFFFFF">Every month</span></div><div style="height: 8px; border-radius: 4px; background: rgba(247,246,243,.14); margin-top: 6px; overflow: hidden"><div style="height: 8px; border-radius: 4px; width: 100%; background: #9BBCEF"></div></div></div>
+<div style="height: 1px; background: rgba(247,246,243,.14); margin: 18px 0 4px"></div>
+<span class="eye" style="color: rgba(247,246,243,.6)">What we want them to learn</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px"><span class="chp" style="background: #9BBCEF; color: #202632">Save before you spend<i aria-hidden="true">×</i></span><span class="chp" style="background: #9BBCEF; color: #202632">Give back<i aria-hidden="true">×</i></span><span class="chp" style="background: #9BBCEF; color: #202632">Start investing early<i aria-hidden="true">×</i></span><span class="chp" style="background: #9BBCEF; color: #202632">Ask before big buys<i aria-hidden="true">×</i></span><span class="chp" style="background: transparent; color: #F7F6F3; box-shadow: inset 0 0 0 1px rgba(247,246,243,.4)"><i aria-hidden="true">+</i>Spot a scam</span></div>
+</div>
+
+<div class="sh"><h2>Our rules</h2><span class="sm" style="text-decoration: underline; text-underline-offset: 4px">Edit</span></div>
+<div class="tiles t2">
+<div class="val" style="background: var(--stone)"><span class="num">01</span><span style="font-size: 19px; line-height: 1.15; margin-top: auto">Fair, not identical</span><span class="xs">The same big gifts for everyone. Extras fit each kid.</span></div>
+<div class="val" style="background: var(--mist)"><span class="num">02</span><span style="font-size: 19px; line-height: 1.15; margin-top: auto">Earn some, get some</span><span class="xs">Allowance covers the basics. Jobs pay for the extras.</span></div>
+<div class="val" style="background: #FFFFFF"><span class="num">03</span><span style="font-size: 19px; line-height: 1.15; margin-top: auto">Talk about money often</span><span class="xs">Little and often, at the till and on payday.</span></div>
+<div class="val" style="background: var(--ink); color: var(--on)"><span class="num" style="color: #FFFFFF">04</span><span style="font-size: 19px; line-height: 1.15; margin-top: auto; color: #FFFFFF">Hand over bit by bit</span><span class="xs">Rules ease at 16 and end at 18. Support steps down to 24.</span></div>
+</div>
+
+<div class="sh"><h2>Our plan</h2><span class="eye">4 promises</span></div>
+<div class="sq" style="grid-template-columns: 1fr 1fr; margin: 0 16px 8px"><div class="sqt" style="cursor: default; background: #DDE9FA; color: #202632; min-height: 140px"><span class="sqh" style="font-size: 14px; line-height: 18px">Allowance until 18</span><span class="sqn" style="font-size: 40px; line-height: 40px">$25<span style="font-size: 20px"> a week</span></span></div><div class="sqt" style="cursor: default; background: #FF8966; color: #202632; min-height: 140px"><span class="sqh" style="font-size: 14px; line-height: 18px">Help with college</span><span class="sqn" style="font-size: 40px; line-height: 40px">529</span></div><div class="sqt" style="cursor: default; background: #485572; color: #FFFFFF; min-height: 140px"><span class="sqh" style="font-size: 14px; line-height: 18px">A house deposit</span><span class="sqn" style="font-size: 40px; line-height: 40px">$20k</span></div><div class="sqt" style="cursor: default; background: #FFFFFF; color: #202632; min-height: 140px"><span class="sqh" style="font-size: 14px; line-height: 18px">Support with a hobby</span><span class="sqn" style="font-size: 40px; line-height: 40px">1 each</span></div></div>
+<div class="cd wh" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px">
+<span class="sm" style="display: flex; justify-content: space-between"><span style="display: inline-flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--J); display: inline-flex; align-items: center; justify-content: center" class="serif">J</span><span class="mono" style="font-size: 12px">Jordan</span></span><span class="mute">Summer basketball</span></span>
+<span class="sm" style="display: flex; justify-content: space-between; border-top: 1px solid var(--hair); padding-top: 6px"><span style="display: inline-flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--L); display: inline-flex; align-items: center; justify-content: center" class="serif">L</span><span class="mono" style="font-size: 12px">Leo</span></span><span class="mute">Football club</span></span>
+<span class="sm" style="display: flex; justify-content: space-between; border-top: 1px solid var(--hair); padding-top: 6px"><span style="display: inline-flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--M); display: inline-flex; align-items: center; justify-content: center" class="serif">M</span><span class="mono" style="font-size: 12px">Maya</span></span><span class="mute">Term abroad</span></span>
+</div>
+
+<div class="sh"><h2>Our routines</h2><span class="eye">Habits</span></div>
+<div class="cd dk">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span class="eye" style="color: #B9D0F4">Every dollar the kids get</span><button onClick="{{ splitToggle }}" aria-pressed="{{ splitOn }}" class="pill" style="{{ splitChipStyle }}">{{ splitChip }}</button></div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 12px"><span class="num" style="font-size: 40px; color: #FFFFFF">$25.00</span></div>
+<div class="seg" style="grid-template-columns: repeat(20, 1fr); margin-top: 14px">
+<i style="height: 40px; background: #FF8966"></i><i style="height: 40px; background: #FF8966"></i>
+<i style="height: 40px; background: var(--L)"></i><i style="height: 40px; background: var(--L)"></i><i style="height: 40px; background: var(--L)"></i><i style="height: 40px; background: var(--L)"></i>
+<i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i><i style="height: 40px; background: #D6D1C2"></i>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px">
+<div style="background: var(--ink2); border-radius: 6px; padding: 10px"><span class="dot" style="background: #FF8966"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$2.50</div><div class="xs mute">10% family tax</div></div>
+<div style="background: var(--ink2); border-radius: 6px; padding: 10px"><span class="dot" style="background: var(--L)"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$5.00</div><div class="xs mute">20% saved to goals</div></div>
+<div style="background: var(--ink2); border-radius: 6px; padding: 10px"><span class="dot" style="background: #D6D1C2"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$17.50</div><div class="xs mute">70% theirs to spend</div></div>
+</div>
+</div>
+<sc-for list="{{ routines }}" as="rt" hint-placeholder-count="1">
+<button onClick="{{ rt.toggle }}" aria-pressed="{{ rt.on }}" style="display: flex; gap: 14px; align-items: flex-start; width: calc(100% - 32px); margin: 0 16px 8px; padding: 16px; border: 0; border-radius: 8px; background: {{ rt.bg }}; text-align: left; cursor: pointer; opacity: {{ rt.fade }}">
+<span style="width: 46px; height: 46px; border-radius: 8px; background: var(--ink); color: #FFFFFF; flex: none; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ rt.badge }}</span>
+<span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 19px; line-height: 1.1">{{ rt.t }}</span><span class="tag" style="{{ rt.chipStyle }}">{{ rt.chip }}</span></span><span class="num" style="font-size: 28px; margin-top: 4px">Up to $100</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ glassOn }}" hint-placeholder-val="{{ true }}">
+
+</sc-if>
+
+
+
+
+<div class="sh"><h2>Next smart moves</h2><span class="eye">3 for you</span></div>
+<div class="car" style="align-items: flex-start">
+<sc-for list="{{ moves }}" as="mv" hint-placeholder-count="3">
+<div style="background: {{ mv.bg }}; width: 290px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="display: inline-flex; align-items: center; gap: 8px"><span class="dot" style="background: {{ mv.acc }}; box-shadow: 0 0 0 1px rgba(32,38,50,.2)"></span><span class="xs" style="font-weight: 600">{{ mv.tag }}</span></span><span class="tag" style="{{ mv.flagStyle }}">{{ mv.flag }}</span></div>
+<span class="num" style="font-size: 30px; margin-top: 6px">{{ mv.big }}</span>
+<div style="font-size: 17px; line-height: 1.2">{{ mv.t }}</div>
+
+<sc-if value="{{ mv.open }}" hint-placeholder-val="{{ false }}">
+<ol class="xs" style="margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ mv.steps }}" as="sp" hint-placeholder-count="3"><li>{{ sp }}</li></sc-for></ol>
+<button class="pill p-ink" style="align-self: flex-start; margin-top: 6px">{{ mv.cta }}</button>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--hair); padding-top: 8px; margin-top: 4px"><span class="xs">{{ mv.foot }}</span><button onClick="{{ mv.toggle }}" aria-expanded="{{ mv.open }}" class="pill p-ghost">{{ mv.linkText }}</button></div>
+</div>
+</sc-for>
+</div>
+
+<div class="sh"><h2>Learn as a parent</h2><span class="eye">{{ doneText }}</span></div>
+<div class="cd mi">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="sm">Your guides</span><span class="eye">Rings close as you read</span></div>
+<div class="rings">
+<sc-for list="{{ lessons }}" as="ls" hint-placeholder-count="6">
+<span><span style="width: 26px; height: 26px; border-radius: 50%; display: block; {{ ls.ringSt }}"></span>{{ ls.no }}</span>
+</sc-for>
+</div>
+<div style="height: 8px"></div>
+<sc-for list="{{ lessons }}" as="ls" hint-placeholder-count="6">
+<button onClick="{{ ls.toggle }}" aria-pressed="{{ ls.done }}" class="row" style="width: 100%; background: none; border: 0; border-top: 1px solid var(--hair); text-align: left; cursor: pointer">
+<span style="display: flex; gap: 12px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 6px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; {{ ls.dotStyle }}">{{ ls.dot }}</span><span><span style="display: block; font-size: 15px; line-height: 1.25">{{ ls.t }}</span></span></span>
+<span class="xs mute" style="flex: none">{{ ls.min }}</span>
+</button>
+</sc-for>
+</div>
+<div class="sh" style="padding-top: 18px"><span class="eye mute">Accounts and tax by age</span><span class="xs mute">Which account fits when</span></div>
+<div class="atab">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3"><button onClick="{{ tb.pick }}" aria-pressed="{{ tb.on }}" style="{{ tb.style }}">{{ tb.t }}</button></sc-for>
+</div>
+<div style="margin: 0 16px 8px; background: #FFFFFF; border-radius: 0 0 8px 8px; padding: 4px 14px">
+<sc-for list="{{ guide }}" as="g" hint-placeholder-count="3">
+<div class="row" style="align-items: flex-start; border-top: {{ g.border }}"><div><div style="font-size: 16px">{{ g.title }}</div></div><span class="tag" style="background: var(--paper); flex: none">{{ g.tag }}</span></div>
+</sc-for>
+</div>
+
+<div class="sh"><h2>Talk it through</h2><span class="eye">Coach</span></div>
+<div class="cd dk">
+<div style="display: flex; gap: 10px; align-items: center"></div>
+<sc-if value="{{ chatAsked }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; display: flex; justify-content: flex-end"><div style="background: var(--on); color: var(--ink); padding: 10px 12px; max-width: 85%; font-size: 14px; line-height: 1.35; border-radius: 8px 8px 2px 8px">{{ chatQ }}</div></div>
+<div style="margin-top: 8px; background: var(--ink2); padding: 12px 14px; font-size: 14px; line-height: 1.45; max-width: 92%; border-radius: 8px 8px 8px 2px">{{ chatA }}</div>
+<div class="xs mute" style="margin-top: 8px">{{ chatSource }}</div>
+</sc-if>
+<span class="eye mute" style="display: block; margin-top: 18px">Try asking</span>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px">
+<sc-for list="{{ chatPrompts }}" as="cp" hint-placeholder-count="4"><button onClick="{{ cp.ask }}" style="text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; {{ cp.style }}">{{ cp.q }}</button></sc-for>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 14px"><input aria-label="Ask the money coach" placeholder="Ask about anything…" style="flex: 1 1 0; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; font-family: inherit; font-size: 15px; background: var(--on); color: var(--ink)"><button aria-label="Send" style="width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--mist); color: var(--ink); font-size: 18px; cursor: pointer">↑</button></div>
+</div>
+<div style="height: 16px"></div>
+<nav class="tbp" aria-label="Main">
+<a href="/parent/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9H4z"></path></svg><span>Home</span></a>
+<a href="/parent/kids/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="9" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2 1-3.6 3-4"></path></svg><span>Kids</span></a>
+<a href="/parent/plan/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg><span>Plan</span></a>
+<a class="on" aria-current="page" href="/parent/hub/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg><span>Parent hub</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3720}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const on = (st.routines) || { glass: true };
+const R = [
+{ id: 'glass', badge: 'SOS', t: 'Break the glass', s: 'In an emergency the kids can pull up to $100 from the emergency pot for an Uber or food. You get an alert straight away.', bg: '#EB6D47' }
+];
+const routines = R.map((r) => ({ ...r, on: !!on[r.id], chip: on[r.id] ? 'Signed up' : 'Not yet', chipStyle: on[r.id] ? 'background: #202632; color: #FFFFFF' : 'background: #FFFFFF; color: #202632', fade: on[r.id] ? '1' : '0.55', toggle: () => this.setState({ routines: { ...on, [r.id]: !on[r.id] } }) }));
+const open = st.open || {};
+const M = [
+{ id: 'm1', acc: '#E1F9A6', bg: '#FFFFFF', big: '~$4,800', tag: 'Jordan · college', flag: 'Do first', flagStyle: 'background: #FF8966; color: #202632', t: 'Move Jordan’s college fund into a 529', d: 'His $12,000 sits in a normal savings pot. In a 529 the next 11 years of growth would be tax free.', steps: ['Pick your state’s 529 plan for any extra state tax break.', 'Move the $12,000 across and keep the $150 a month going in.', 'Send grandparents the gifting link for birthdays.'], cta: 'Start the checklist', foot: 'Could save about $4,800 in tax' },
+{ id: 'm2', acc: '#9BBCEF', bg: '#DDE9FA', big: '2 options', tag: 'Leo · investing request', flag: 'Before you approve', flagStyle: 'background: #FFFFFF; color: #202632', t: 'Choose Leo’s first investing account', d: 'Pick between a teen account you control, or a custodial account that becomes his at 18 or 21.', steps: ['Teen account: best for learning with $200 to $1,000. Simple tax rules.', 'Custodial account: the first $1,350 a year of gains is tax free, but it counts more against college aid.', 'Then approve his request on Home.'], cta: 'Compare the two', foot: 'Linked to his request on Home' },
+{ id: 'm3', acc: '#FCAC8C', bg: '#F7F6F3', big: '$50/mo', tag: 'Maya · tax win', flag: 'Big impact', flagStyle: 'background: #202632; color: #FFFFFF', t: 'Turn Maya’s part time pay into a Roth IRA', d: 'Because she earns wages, she can put up to what she earns into a Roth IRA. You can gift her the money, and it grows tax free for life.', steps: ['Check what she expects to earn this tax year.', 'Offer to match, say $50 a month, into her Roth IRA.', 'She can always take out what she put in if she needs it.'], cta: 'Read the 2 minute guide', foot: 'Tax free for life' }
+];
+const moves = M.map((m) => ({ ...m, open: !!open[m.id], linkText: open[m.id] ? 'Hide steps' : 'See steps', toggle: () => this.setState({ open: { ...open, [m.id]: !open[m.id] } }) }));
+const doneMap = st.done || { l1: true, l2: true };
+const L = [
+{ id: 'l1', t: 'Talking about money with a 7 year old', s: 'For Jordan · wants vs needs at the till', min: '3 min' },
+{ id: 'l2', t: 'Setting an allowance that teaches', s: 'For all three · how much, and what it covers', min: '4 min' },
+{ id: 'l3', t: 'When to say yes to a teen investing', s: 'For Leo · ties to his request', min: '5 min' },
+{ id: 'l4', t: 'Helping a young adult build credit', s: 'For Maya · first card, first score', min: '4 min' },
+{ id: 'l5', t: 'How 529 plans really work', s: 'For Jordan and Leo · fees, limits, rollovers', min: '6 min' },
+{ id: 'l6', t: 'Handing over money control at 18', s: 'For Leo next · what to let go of first', min: '5 min' }
+];
+const lessons = L.map((l, i) => ({ ...l, no: 'G' + (i + 1), done: !!doneMap[l.id], dot: doneMap[l.id] ? '✓' : '', dotStyle: doneMap[l.id] ? 'background: #202632; color: #FFFFFF; border-radius: 0; clip-path: polygon(50.0% 0.0%, 60.4% 11.4%, 75.0% 6.7%, 78.3% 21.7%, 93.3% 25.0%, 88.6% 39.6%, 100.0% 50.0%, 88.6% 60.4%, 93.3% 75.0%, 78.3% 78.3%, 75.0% 93.3%, 60.4% 88.6%, 50.0% 100.0%, 39.6% 88.6%, 25.0% 93.3%, 21.7% 78.3%, 6.7% 75.0%, 11.4% 60.4%, 0.0% 50.0%, 11.4% 39.6%, 6.7% 25.0%, 21.7% 21.7%, 25.0% 6.7%, 39.6% 11.4%); width: 28px; height: 28px' : 'box-shadow: inset 0 0 0 1.5px rgba(32,38,50,.35)', ringSt: doneMap[l.id] ? 'box-shadow: inset 0 0 0 5px #202632' : 'box-shadow: inset 0 0 0 5px rgba(32,38,50,.15)', toggle: () => this.setState({ done: { ...doneMap, [l.id]: !doneMap[l.id] } }) }));
+const doneN = lessons.filter((l) => l.done).length;
+const age = st.age || 'young';
+const G = {
+young: [
+{ title: 'College account (529)', tag: 'Best tax break', desc: 'Grows tax free for college or trade school. Up to $35k can later roll into their retirement.' },
+{ title: 'High interest kid savings', tag: 'Short goals', desc: 'Keep pocket money and toy goals earning 4% or more instead of next to nothing.' },
+{ title: 'Gifts without paperwork', tag: '$19k a year', desc: 'You and grandparents can each give up to the yearly limit without gift tax forms.' }],
+teen: [
+{ title: 'Teen card and emergency pot', tag: 'Ages 13 to 15', desc: 'Build a $250 to $500 buffer before investing, so they never sell in a panic.' },
+{ title: 'Teen account or custodial', tag: 'Watch college aid', desc: 'Money in the child’s name cuts college aid more than money in yours.' },
+{ title: 'First job opens a Roth IRA', tag: 'Head start', desc: 'Once a teen has taxed pay, from babysitting or a summer job, they can open one.' }],
+adult: [
+{ title: 'Roth IRA match', tag: 'Tax free for life', desc: 'Matching a young adult early is worth far more than the same money at 35.' },
+{ title: 'High yield emergency fund', tag: '3 months costs', desc: 'Keep a $1,000 or bigger buffer in an easy access account, apart from everyday spending.' },
+{ title: 'Leftover college money', tag: 'No penalty', desc: 'Unused 529 money can move into their retirement account once the 529 is 15 years old.' }]
+};
+const T = [['young', 'Ages 5 to 12'], ['teen', 'Ages 13 to 17'], ['adult', '18 and over']];
+const tabs = T.map(([id, t]) => ({ t, on: age === id, pick: () => this.setState({ age: id }), style: age === id ? 'background: #FFFFFF; color: #202632' : 'background: #FFFFFF; color: #58678B' }));
+const guide = G[age].map((g, i) => ({ ...g, border: i ? '1px solid rgba(32,38,50,.1)' : '0' }));
+return {
+routines, glassOn: !!on.glass, splitOn: on.split !== false, splitChip: on.split !== false ? 'Signed up' : 'Not yet', splitChipStyle: on.split !== false ? 'background: #DDE9FA; color: #202632' : 'background: transparent; color: #F7F6F3; box-shadow: inset 0 0 0 1px currentColor', splitToggle: () => this.setState({ routines: { ...on, split: on.split === false } }),
+...(() => { const QA = [
+{ q: 'Leo wants a $900 gaming PC. Should we help?', a: 'He has $1,489 of his own. You could match what he saves above his 20% rule, so he pays most of it and learns to wait. Or make it a job goal: mowing pays $15, so 20 jobs gets him there by spring.', s: 'Based on Leo’s balance, his jobs and your Earn some, get some value.' },
+{ q: 'Is it fair that Maya gets more support than Jordan?', a: 'On today’s plan Maya gets about $65k by 22 and Jordan about $57k. The gap is mostly college. Adding $65 a month to Jordan’s college fund would even it out by the time he is 18.', s: 'Based on your Fair, not identical value and the pots on Budget.' },
+{ q: 'How do I talk to Jordan about the money he lost?', a: 'Keep it short and kind. Ask what happened, then what he would do next time. At 7 the lesson sticks better if he earns some of it back with a small job rather than you replacing it.', s: 'From the guide Talking about money with a 7 year old.' },
+{ q: 'Maya used her emergency pot. Top up or talk first?', a: 'Talk first. The car repair was a real emergency, so this is the pot working. Agree how she will top it up herself, and offer to match her $1 for $1 so it is back to $1,000 sooner.', s: 'Based on Maya’s emergency pot rules and Hand over bit by bit.' }
+]; const qi = (this.state || {}).chat; return { chatAsked: qi != null, chatQ: qi != null ? QA[qi].q : '', chatA: qi != null ? QA[qi].a : '', chatSource: qi != null ? QA[qi].s : '', chatPrompts: QA.map((x, i) => ({ q: x.q, ask: () => this.setState({ chat: i }), style: qi === i ? 'background: #DDE9FA; color: #202632; border: 0' : 'background: transparent; color: #F7F6F3; border: 0; box-shadow: inset 0 0 0 1px rgba(247,246,243,.3)' })) }; })(),
+moves, lessons, doneN, doneText: doneN + ' of ' + L.length + ' read', tabs, guide
+};
+}
+}
+</script>
+</body>
+</html>
