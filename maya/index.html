@@ -256,13 +256,10 @@ mToggle(id) {
   this.setState({ mson: on, mspct: p });
 }
 mLockIn() {
-  this.setState({ mph: "landed" });
-  setTimeout(() => {
-    const el = document.querySelector("[data-msave]"); const h = el ? el.offsetHeight : 600;
-    this.setState({ mph: "done", msaveH: h + "px" });
-    setTimeout(() => { const inner = document.querySelector("[data-minner]"); this.setState({ msaveH: (inner ? inner.offsetHeight : 260) + "px" }); }, 40);
-    setTimeout(() => this.setState({ msaveH: null }), 900);
-  }, 2600);
+  const el = document.querySelector("[data-msave]"); const hh = el ? el.offsetHeight : 600;
+  this.setState({ mph: "done", msaveH: hh + "px" });
+  setTimeout(() => { const inner = document.querySelector("[data-minner]"); this.setState({ msaveH: (inner ? inner.offsetHeight : 260) + "px" }); }, 40);
+  setTimeout(() => this.setState({ msaveH: null }), 900);
 }
 breakAt(cx, cy, W, H) {
   const N = 11, R = [10, 26, 48, 78, 118, 170, 240, 330];
