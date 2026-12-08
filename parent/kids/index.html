@@ -160,7 +160,7 @@ button{font-family:inherit;color:inherit}
 .kst4b,.kst5{align-items:flex-start!important;text-align:left!important;padding:20px 16px!important;gap:4px}
 .kst4b{background:#EEE6DB!important;color:#451314}
 .kedit{margin-top:8px;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.jadd{flex:0 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(69,19,20,.4);border-radius:16px;background:transparent;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:center;padding:12px}
+.jadd{flex:0 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2.5px dashed rgba(69,19,20,.5);border-radius:16px;background:#EAE8E5;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:center;padding:12px}
 .ksheet{position:absolute;top:0;left:0;right:0;height:844px;z-index:40;background:rgba(49,10,11,.55);display:flex;flex-direction:column;justify-content:flex-end}
 .ksc{background:#F5F3EE;color:#451314;border-radius:24px 24px 0 0;padding:20px 16px 32px;display:flex;flex-direction:column;gap:16px;max-height:800px;overflow-y:auto}
 </style>
@@ -260,7 +260,7 @@ button{font-family:inherit;color:inherit}
 </div>
 </sc-for>
 </div>
-<button class="cd" style="width: calc(100% - 32px); display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1.5px dashed rgba(69,19,20,.3); font-size: 15px; cursor: pointer; color: var(--ink); font-family: inherit">+ New saving for {{ kid.name }}</button>
+<button class="cd" style="width: calc(100% - 32px); display: flex; align-items: center; justify-content: center; gap: 8px; background: #EAE8E5; border: 2.5px dashed rgba(69,19,20,.5); font-size: 15px; cursor: pointer; color: var(--ink); font-family: inherit">+ New saving for {{ kid.name }}</button>
 <div class="cd mi" style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span class="sm">Grandparents and family can add to any of these savings</span><button class="pill p-ink">Share link</button>
 </div>
@@ -344,6 +344,7 @@ jordan: { now: 0, extra: [[{ t: 'Summer basketball lessons', a: '$480 / yr', s: 
 leo: { now: 1, extra: [[], [{ t: 'Football club and boots', a: '$40 / mo', s: 'Now, to 18' }, { t: 'Driving lessons', a: '$1,200', s: 'At 17' }], [], []] },
 maya: { now: 2, extra: [[], [], [{ t: 'Term abroad', a: '$3,000', s: 'Given at 20' }, { t: 'Laptop from the 529', a: '$899', s: 'Asked for' }], []] }
 };
+const RINGS = "url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2212%2010%20136%20130%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M57%2054c-22%201-40%2019-39%2041%201%2023%2020%2039%2042%2038%2022-1%2039-20%2038-42-1-21-19-38-41-37z%22/%3E%3Cpath%20d=%22M103%2056c-21-1-40%2016-41%2038-1%2022%2016%2040%2038%2041%2022%201%2040-16%2041-38%201-21-16-40-38-41z%22/%3E%3Cpath%20d=%22M90%2030l13-14%2013%2014-13%2016z%22/%3E%3Cpath%20d=%22M95%2022h16%22/%3E%3Cpath%20d=%22M103%2046v10%22/%3E%3C/svg%3E')";
 const stagesFor = (id) => {
 const pl = plans[id];
 const base = [
@@ -355,7 +356,7 @@ const base = [
 return base.map((st, i) => ({
 age: st.age, label: st.label, now: i === pl.now, x: ([0, 12, 18, 25][i] / 30 * 100) + '%', sel: i === pl.now,
 dot: i < pl.now ? 'background: var(--ink)' : (i === pl.now ? 'background: var(--amber); box-shadow: 0 0 0 4px rgba(248,133,102,.3)' : 'box-shadow: inset 0 0 0 2px rgba(69,19,20,.3)'),
-items: st.items.map((x) => ({ ...x, who: 'Everyone', bg: x.dotted ? '#FFFFFF' : SAME, ol: x.dotted ? '1.5px dashed rgba(69,19,20,.4)' : '0', ic: x.dotted ? ICN.Gift : GIVIC(x.t) }))
+items: st.items.map((x) => ({ ...x, who: 'Everyone', bg: x.dotted ? '#EAE8E5' : SAME, ol: x.dotted ? '2.5px dashed rgba(69,19,20,.5)' : '0', ic: x.dotted ? RINGS : GIVIC(x.t) }))
 .concat(pl.extra[i].map((x) => ({ ...x, ol: '0', who: 'Just ' + id.charAt(0).toUpperCase() + id.slice(1), bg: OWN, ic: GIVIC(x.t) })))
 }));
 };
@@ -425,7 +426,7 @@ const jobs = kid.jobs.map((j, i) => { const key = picked + i; const done = !!pai
 const fpots = future[picked].fpots.map((p, fpi) => { const ty = TYPES[p.n] || ['Saving', 0.04]; const key = picked + p.n; const on = hide[key] === undefined ? p.see !== 'Not revealed yet' : !hide[key]; const int = num(p.a) * ty[1] / 12;
 const ro = !!((st1.ro || {})[key]); const goalT = String(p.goal || '').replace(/^of /, '');
 const po = (st1.kpo || {})[picked]; const isOpen = po === p.n; return { ...p, goalT, open: isOpen, rot: isOpen ? '180deg' : '0deg', tog: () => this.setState({ kpo: { ...(st1.kpo || {}), [picked]: isOpen ? null : p.n } }), icon: ICN[PIC(p.n)], tbg: '#FFFFFF', ruleN: p.rules.length, rulesOpen: ro, cols: p.rules.length ? '1fr 1fr 1fr' : '1fr 1fr', agSt: ro ? 'background: #451314; color: #FFFFFF' : 'background: rgba(69,19,20,.06); color: #451314', rulesRot: ro ? '180deg' : '0deg', toggleRules: () => this.setState({ ro: { ...(st1.ro || {}), [key]: !ro } }), type: ty[0], rate: (ty[1] * 100).toFixed(1) + '%', interest: '+$' + int.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), seeOn: on, seeT: on ? kid.name + ' can see' : 'Hidden from ' + kid.name, trackSt: on ? 'background: #451314' : 'background: rgba(69,19,20,.2)', knob: on ? '19px' : '3px', toggleSee: () => this.setState({ hide: { ...hide, [key]: on } }) }; });
-const AGE = { jordan: 7, leo: 15, maya: 21 }; const gst = st1.gst || {}; const GPAL = ['#EEE6DB', '#E5CBE4', '#CAD8FD', '#E3E896', '#DEE9F9']; const stages = stagesFor(picked).map((x0, si) => { const x = { ...x0, sel: gst[picked] === undefined ? x0.now : si === gst[picked] }; return x; }).map((x, si) => ({ ...x, pick: () => this.setState({ gst: { ...gst, [picked]: si } }), items: x.items.map((it, j) => ({ ...it, bg: GPAL[j % GPAL.length] })), dot: (x.sel ? 'box-shadow: inset 0 0 0 3px #451314, 0 0 0 3px #FFFFFF; background: #FFFFFF' : 'background: #FFFFFF; box-shadow: inset 0 0 0 2px rgba(69,19,20,.35)'), lab: x.sel ? 'font-weight: 600' : 'color: #7C2838' })); const cur = stages.find((x) => x.sel);
+const AGE = { jordan: 7, leo: 15, maya: 21 }; const gst = st1.gst || {}; const GPAL = ['#EEE6DB', '#E5CBE4', '#CAD8FD', '#E3E896', '#DEE9F9']; const stages = stagesFor(picked).map((x0, si) => { const x = { ...x0, sel: gst[picked] === undefined ? x0.now : si === gst[picked] }; return x; }).map((x, si) => ({ ...x, pick: () => this.setState({ gst: { ...gst, [picked]: si } }), items: x.items.map((it, j) => ({ ...it, bg: it.dotted ? it.bg : GPAL[j % GPAL.length] })), dot: (x.sel ? 'box-shadow: inset 0 0 0 3px #451314, 0 0 0 3px #FFFFFF; background: #FFFFFF' : 'background: #FFFFFF; box-shadow: inset 0 0 0 2px rgba(69,19,20,.35)'), lab: x.sel ? 'font-weight: 600' : 'color: #7C2838' })); const cur = stages.find((x) => x.sel);
 const onl = st1.onl || {}; const onlineOn = onl[picked] === undefined ? !!k0.onlineDef : onl[picked];
 const toggleOnline = () => this.setState({ onl: { ...onl, [picked]: !onlineOn } });
 const jobs1 = jobs.map((j, i) => ({ ...j, done: !!paid[picked + i], icon: ICN[JIC[picked][i]], bg: JBG[i % 3] }));
