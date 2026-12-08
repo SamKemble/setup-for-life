@@ -156,13 +156,14 @@ button{font-family:inherit;color:inherit}
 .ptile{position:relative;min-width:0;min-height:0;border:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;cursor:pointer;overflow:hidden}
 .pic{display:block;width:56px;height:56px;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .jdone{position:absolute;top:16px;right:16px;transform:rotate(8deg);background:#451314;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:0 2px 0 rgba(69,19,20,.2)}
+.ktabs{position:sticky;top:0;z-index:15;background:var(--paper);margin:0!important;padding:8px 16px 0}
 </style>
 </helmet>
-<div class="ph" style="height: 4180px">
+<div class="ph" style="height: 4560px">
 
 <div class="top"><h1>Kids</h1></div>
 
-<div class="tabs" role="tablist" aria-label="Your kids">
+<div class="tabs ktabs" role="tablist" aria-label="Your kids">
 <sc-for list="{{ kids }}" as="k" hint-placeholder-count="3">
 <button class="tab" role="tab" aria-selected="{{ k.selected }}" onClick="{{ k.pick }}" style="background: {{ k.bg }}; color: {{ k.fg }}">{{ k.name }}</button>
 </sc-for>
@@ -189,7 +190,8 @@ button{font-family:inherit;color:inherit}
 <div class="setr"><span style="font-size: 16px">Spending limit</span><span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600">{{ kid.limit }}</span><span aria-hidden="true">›</span></span></div>
 <button class="setr" onClick="{{ toggleOnline }}" role="switch" aria-checked="{{ onlineOn }}" style="width: 100%; background: none; border: 0; border-radius: 0; padding: 16px 0; cursor: pointer; font: inherit; text-align: left"><span style="font-size: 16px">Online buying</span><span class="sw2" style="{{ onlineTrack }}"><span style="left: {{ onlineKnob }}"></span></span></button>
 </div>
-<div class="sh" style="padding-top: 24px!important"><span class="sm" style="font-weight: 600">{{ kid.jobsLabel }}</span><button class="lnk">{{ kid.jobsCta }}</button></div>
+<div class="sh" style="padding-top: 24px!important"><span class="sm" style="font-weight: 600">{{ kid.jobsLabel }}</span><button class="lnk" onClick="{{ kjToggle }}" aria-expanded="{{ kjOpen }}">{{ kjCta }}</button></div>
+<sc-if value="{{ kjOpen }}" hint-placeholder-val="{{ false }}"><div class="cd" style="background: {{ kid.acc }}; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px"><span style="font-size: 20px; line-height: 28px">Post a job for {{ kid.name }}</span><span class="xs">Pick one or type your own.</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ kjIdeas }}" as="i" hint-placeholder-count="4"><button onClick="{{ i.pick }}" aria-pressed="{{ i.on }}" style="height: 40px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; color: #451314; cursor: pointer; {{ i.st }}">{{ i.t }}</button></sc-for></div><label style="display: flex; flex-direction: column; gap: 6px"><span class="xs">The job</span><input value="{{ kjT }}" aria-label="The job" style="height: 52px; border: 0; border-radius: 12px; padding: 0 16px; font: inherit; font-size: 16px; color: #451314; background: #FFFFFF"></label><label style="display: flex; flex-direction: column; gap: 6px"><span class="xs">They earn</span><input value="{{ kjA }}" aria-label="They earn" style="height: 52px; border: 0; border-radius: 12px; padding: 0 16px; font: inherit; font-size: 16px; color: #451314; background: #FFFFFF"></label><button onClick="{{ kjPost }}" class="btn bt-ink" style="width: 100%">Post the job</button></div></sc-if>
 <div class="jcar" role="list">
 <sc-for list="{{ kid.jobs }}" as="j" hint-placeholder-count="3">
 <div class="jcard" role="listitem" style="background: {{ j.bg }}">
@@ -205,13 +207,14 @@ button{font-family:inherit;color:inherit}
 </section>
 
 <section id="learning">
-<div class="sh"><h2>Financial education</h2><span class="eye">2 of 3</span></div>
+<div class="sh"><h2>Financial education</h2></div>
 <div class="cd lcard">
-<div class="lhd"><span class="sm">This month’s picks</span><span class="sm">{{ kid.learnDone }} done</span></div>
-<sc-for list="{{ kid.lessons }}" as="l" hint-placeholder-count="3">
+<div class="lhd"><span class="sm">This month’s picks</span><span class="sm">{{ tpPicksDone }} done</span></div>
+<sc-for list="{{ tpRows }}" as="l" hint-placeholder-count="3">
 <div class="lrow2"><span class="ltick" style="{{ l.st }}">{{ l.ic }}</span><span class="ltxt" style="flex: 1 1 auto">{{ l.t }}</span><span class="xs" style="opacity: .75">{{ l.s }}</span></div>
 </sc-for>
-<button class="btn bt-ink" style="width: 100%; margin-top: 16px">Change topics</button>
+<sc-if value="{{ tpOpen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(69,19,20,.25)"><span class="sm">Pick up to 3 topics for {{ kid.name }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ tpChips }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="height: 40px; padding: 0 14px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{ c.st }}">{{ c.t }}</button></sc-for></div></div></sc-if>
+<button onClick="{{ tpToggle }}" class="btn bt-ink" style="width: 100%; margin-top: 16px">{{ tpCta }}</button>
 </div>
 <div id="plan">
 <div class="sh" style="padding-top: 24px!important"><span class="sm" style="font-weight: 600">What we give {{ kid.name }}</span><span class="eye">The plan</span></div>
@@ -252,42 +255,36 @@ button{font-family:inherit;color:inherit}
 </section>
 
 <section id="future">
-<div class="sh"><h2>Future savings pots</h2><span class="eye">3 of 3</span></div>
+<div class="sh"><h2>Savings for them</h2></div>
 <div class="sub" style="display: flex; justify-content: space-between; align-items: baseline"><span class="sm">Saved by you for {{ kid.name }}</span><span class="num" style="font-size: 32px; line-height: 40px">{{ kid.fTotal }}</span></div>
-<div class="pgal" style="{{ kid.galGrid }}">
-<sc-for list="{{ kid.gal }}" as="g" hint-placeholder-count="3">
-<button class="ptile" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="{{ g.box }}; background: {{ g.bg }}; color: {{ g.fg }}; box-shadow: {{ g.ring }}">
-<span class="pic" aria-hidden="true" style="-webkit-mask-image: {{ g.icon }}; mask-image: {{ g.icon }}; {{ g.iconSt }}"></span>
-<span style="margin-top: auto; font-size: 16px; line-height: 24px">{{ g.n }}</span>
-<span class="num" style="font-size: {{ g.fs }}; line-height: 1.2">{{ g.amt }}</span>
-<span class="xs" style="opacity: .8; margin-bottom: 4px">{{ g.pct }}</span>
-<span class="tag" style="align-self: flex-start; {{ g.trackStyle }}">{{ g.track }}</span>
-</button>
-</sc-for>
-</div>
-<div class="xs mute" style="padding: 8px 16px 12px">Tile size shows how much is in each pot. Tap one to see it.</div>
-<sc-for list="{{ kid.selPot }}" as="p" hint-placeholder-count="1">
-<div class="cd" style="background: {{ p.bg }}">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><div style="font-size: 20px; line-height: 1.1">{{ p.n }}</div><div class="xs mute" style="margin-top: 4px">{{ p.type }} · {{ p.rate }} a year</div></div><button onClick="{{ p.toggleSee }}" role="switch" aria-checked="{{ p.seeOn }}" style="display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; flex: none"><span class="xs">{{ p.seeT }}</span><span style="position: relative; width: 40px; height: 24px; border-radius: 12px; transition: background .2s; {{ p.trackSt }}"><span style="position: absolute; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: left .2s; left: {{ p.knob }}"></span></span></button></div>
-<div class="gauge" aria-hidden="true" style="--p: {{ p.pctN }}"><svg width="220" height="112" viewBox="0 0 220 112"><path d="M 14 104 A 96 96 0 0 1 206 104" fill="none" stroke="rgba(69,19,20,.12)" stroke-width="12" stroke-linecap="round"></path><path class="gp" d="M 14 104 A 96 96 0 0 1 206 104" fill="none" stroke="#451314" stroke-width="12" stroke-linecap="round" pathLength="100"></path></svg><b>{{ p.a }}</b></div>
-<div class="xs mute" style="text-align: center; margin-top: 6px">{{ p.pct }} of target</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px"><div style="background: var(--paper); border-radius: 6px; padding: 10px 12px"><div class="xs mute">You pay in</div><div style="font-size: 18px; font-weight: 300; margin-top: 4px">{{ p.pm }}</div></div><div style="background: var(--paper); border-radius: 6px; padding: 10px 12px"><div class="xs mute">Interest this month</div><div style="font-size: 18px; font-weight: 300; margin-top: 4px">{{ p.interest }}</div></div></div>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><span class="xs mute">Target {{ p.goal }}</span><span class="tag" style="{{ p.trackStyle }}">{{ p.track }}</span></div>
-<sc-if value="{{ p.hasRules }}" hint-placeholder-val="{{ true }}">
-<div style="background: var(--paper); border-radius: 6px; padding: 4px 12px; margin-top: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center"><button onClick="{{ p.toggleRules }}" aria-expanded="{{ p.rulesOpen }}" style="flex: 1 1 0; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 0; cursor: pointer; font-size: 14px; text-align: left">Agreement · {{ p.ruleN }} rules <span style="display: inline-block; transition: transform .2s; transform: rotate({{ p.rulesRot }})">⌄</span></button><span class="sm" style="text-decoration: underline; text-underline-offset: 4px">Edit</span></div>
-<sc-if value="{{ p.rulesOpen }}" hint-placeholder-val="{{ false }}"><div style="padding-bottom: 8px">
-<sc-for list="{{ p.rules }}" as="r" hint-placeholder-count="2">
-<div class="sm" style="padding: 8px 0 0; display: flex; gap: 8px"><span style="opacity: .5">—</span>{{ r.t }}</div>
-</sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 0 16px">
+<sc-for list="{{ kid.fpots }}" as="p" hint-placeholder-count="3">
+<div style="border-radius: 16px; background: {{ p.tbg }}; color: #451314; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(69,19,20,.12)">
+<button onClick="{{ p.tog }}" aria-expanded="{{ p.open }}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer"><span aria-hidden="true" style="width: 56px; height: 56px; flex: none; background: currentColor; -webkit-mask: {{ p.icon }} center / contain no-repeat; mask: {{ p.icon }} center / contain no-repeat"></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto"><span style="font-size: 16px; line-height: 24px">{{ p.n }}</span><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="xs" style="opacity: .75">{{ p.pct }} of goal</span><span class="tag" style="{{ p.trackStyle }}">{{ p.track }}</span></span></span><span style="font-size: 20px; line-height: 28px; flex: none">{{ p.a }}</span><span aria-hidden="true" style="flex: none; display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(69,19,20,.08); font-size: 14px; transition: transform .2s; transform: rotate({{ p.rot }})">⌄</span></button>
+<sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(69,19,20,.2)"><span class="xs" style="opacity: .75">{{ p.type }} · {{ p.rate }} a year</span><span class="xs" style="opacity: .75; text-align: right">Target {{ p.goalT }}</span></div>
+<div style="height: 8px; border-radius: 4px; background: rgba(69,19,20,.12); overflow: hidden"><span style="display: block; height: 100%; width: {{ p.pct }}; background: #451314; border-radius: 4px"></span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><div style="background: rgba(69,19,20,.06); border-radius: 12px; padding: 10px 12px"><div class="xs" style="opacity: .7">You pay in</div><div style="font-size: 16px; margin-top: 2px">{{ p.pm }}</div></div><div style="background: rgba(69,19,20,.06); border-radius: 12px; padding: 10px 12px"><div class="xs" style="opacity: .7">Interest this month</div><div style="font-size: 16px; margin-top: 2px">{{ p.interest }}</div></div></div>
+<sc-if value="{{ p.hasRules }}" hint-placeholder-val="{{ true }}"><div><button onClick="{{ p.toggleRules }}" aria-expanded="{{ p.rulesOpen }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; padding: 8px 0; cursor: pointer; font: inherit; font-size: 14px; color: inherit; text-align: left"><span>Agreement · {{ p.ruleN }} rules</span><span style="display: inline-block; transition: transform .2s; transform: rotate({{ p.rulesRot }})">⌄</span></button><sc-if value="{{ p.rulesOpen }}" hint-placeholder-val="{{ false }}"><div><sc-for list="{{ p.rules }}" as="r" hint-placeholder-count="2"><div class="sm" style="padding: 6px 0 0; display: flex; gap: 8px"><span style="opacity: .5">—</span>{{ r.t }}</div></sc-for></div></sc-if></div></sc-if>
 </div></sc-if>
 </div>
-</sc-if>
-</div>
 </sc-for>
-<button class="cd" style="width: calc(100% - 32px); display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1.5px dashed rgba(69,19,20,.3); font-size: 15px; cursor: pointer; color: var(--ink)">+ Add a pot for {{ kid.name }}</button>
+</div>
+<button class="cd" style="width: calc(100% - 32px); display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1.5px dashed rgba(69,19,20,.3); font-size: 15px; cursor: pointer; color: var(--ink); font-family: inherit">+ Add a pot for {{ kid.name }}</button>
 <div class="cd mi" style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span class="sm">Grandparents and family can add to any of these pots</span><button class="pill p-ink">Share link</button>
+</div>
+</section>
+<section id="theirs">
+<div class="sh"><h2>Their savings</h2></div>
+<div class="sub" style="display: flex; justify-content: space-between; align-items: baseline"><span class="sm">Saved by {{ kid.name }}</span><span class="num" style="font-size: 32px; line-height: 40px">{{ ownTotal }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 0 16px 8px">
+<sc-for list="{{ ownPots }}" as="p" hint-placeholder-count="2">
+<div style="border-radius: 16px; background: {{ kid.acc }}; color: #451314; overflow: hidden">
+<button onClick="{{ p.tog }}" aria-expanded="{{ p.open }}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer"><span aria-hidden="true" style="width: 56px; height: 56px; flex: none; background: currentColor; -webkit-mask: {{ p.icon }} center / contain no-repeat; mask: {{ p.icon }} center / contain no-repeat"></span><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto"><span style="font-size: 16px; line-height: 24px">{{ p.n }}</span><span class="xs" style="opacity: .75">{{ p.pct }} of goal</span></span><span style="font-size: 20px; line-height: 28px; flex: none">{{ p.a }}</span><span aria-hidden="true" style="flex: none; display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255,255,255,.6); font-size: 14px; transition: transform .2s; transform: rotate({{ p.rot }})">⌄</span></button>
+<sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(69,19,20,.2)"><span class="xs" style="opacity: .75">Their own pot</span><span class="xs" style="opacity: .75">Target {{ p.goal }}</span></div><div style="height: 8px; border-radius: 4px; background: rgba(69,19,20,.12); overflow: hidden"><span style="display: block; height: 100%; width: {{ p.pct }}; background: #451314; border-radius: 4px"></span></div><div style="background: rgba(255,255,255,.6); border-radius: 12px; padding: 10px 12px"><div class="xs" style="opacity: .7">They put in</div><div style="font-size: 16px; margin-top: 2px">{{ p.pm }}</div></div></div></sc-if>
+</div>
+</sc-for>
 </div>
 </section>
 <div style="height: 16px"></div>
@@ -299,7 +296,7 @@ button{font-family:inherit;color:inherit}
 </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4560}}'>
 class Component extends DCLogic {
 renderVals() {
 const data = [
@@ -332,7 +329,7 @@ accts: [{ l: 'Spending account', v: '$3,392' }, { l: 'Savings account', v: '$750
 allowLabel: 'Monthly support', allow: '$400 a month', allowLine: 'To June 2027, then it tapers until she is 24. You only see what she chooses to share.',
 jobsLabel: 'Support and requests',
 jobs: [{ t: 'Matched saving · she saved $65', r: '$65', cta: 'Send her $65' }, { t: 'Laptop from the 529', r: '$899', cta: 'Approve' }, { t: 'Spring tuition, paid to the school', r: '$7,000', cta: 'Pay by 20 Jan' }],
-jobsCta: 'Review requests',
+jobsCta: 'Post a job',
 learnLabel: 'Money moves', learnDone: '6 of 10', learnSide: 'lessons she shared', learnPct: 60,
 lessons: [{ t: 'Credit scores', s: 'Done' }, { t: 'First paycheck and taxes', s: 'This week' }, { t: 'Renting a first place', s: 'Up next' }],
 learnNote: 'Maya picks her own topics now. She shares her progress with you.' }
@@ -411,7 +408,7 @@ const on = Math.round(k0.learnPct / 100 * 24);
 const LS = { 'Done': ['✓', 'background: #451314; color: #FFFFFF'], 'Up next': ['', 'box-shadow: inset 0 0 0 1.5px rgba(69,19,20,.45)'], 'This week': ['', 'background: radial-gradient(circle, #451314 0 5px, #FFFFFF 6px)'] };
 const kid = { ...k0,
 learnSegs: Array.from({ length: 24 }, (_, i) => i < on ? 'background: ' + k0.acc : ''),
-lessons: k0.lessons.map((l) => ({ ...l, ic: (LS[l.s] || ['◐'])[0], st: (LS[l.s] || [0, 'background: ' + k0.acc])[1] }))
+picksDone: k0.lessons.filter((l) => l.s === 'Done').length + ' of ' + k0.lessons.length, lessons: k0.lessons.map((l) => ({ ...l, ic: (LS[l.s] || ['◐'])[0], st: (LS[l.s] || [0, 'background: ' + k0.acc])[1] }))
 };
 const sent = (this.state && this.state.sent) || {};
 const sendSuggest = () => this.setState({ sent: { ...sent, [picked]: !sent[picked] } });
@@ -421,12 +418,28 @@ const st1 = this.state || {}; const paid = st1.paid || {}; const hide = st1.hide
 const TYPES = { 'Basketball lessons': ['Savings pot', 0.04], 'College fund': ['529 college plan', 0.052], 'College fund · 529': ['529 college plan', 0.052], 'House deposit': ['Trust account', 0.045], 'First car fund': ['Custodial savings', 0.04], 'Graduation fund': ['Savings pot', 0.04] };
 const num = (v) => Number(String(v).replace(/[^0-9.]/g, ''));
 const jobs = kid.jobs.map((j, i) => { const key = picked + i; const done = !!paid[key]; return { ...j, hasCta: !!j.cta, noCta: !j.cta, ctaT: done ? 'Sent ✓' : j.cta, ctaSt: done ? 'background: #E5CBE4; color: #451314' : 'background: var(--ink); color: #FFFFFF', act: () => this.setState({ paid: { ...paid, [key]: !done } }) }; });
-const fpots = future[picked].fpots.map((p) => { const ty = TYPES[p.n] || ['Savings pot', 0.04]; const key = picked + p.n; const on = hide[key] === undefined ? p.see !== 'Not revealed yet' : !hide[key]; const int = num(p.a) * ty[1] / 12;
-const ro = !!((st1.ro || {})[key]); return { ...p, ruleN: p.rules.length, rulesOpen: ro, rulesRot: ro ? '180deg' : '0deg', toggleRules: () => this.setState({ ro: { ...(st1.ro || {}), [key]: !ro } }), type: ty[0], rate: (ty[1] * 100).toFixed(1) + '%', interest: '+$' + int.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), seeOn: on, seeT: on ? kid.name + ' can see' : 'Hidden from ' + kid.name, trackSt: on ? 'background: #451314' : 'background: rgba(69,19,20,.2)', knob: on ? '19px' : '3px', toggleSee: () => this.setState({ hide: { ...hide, [key]: on } }) }; });
+const fpots = future[picked].fpots.map((p, fpi) => { const ty = TYPES[p.n] || ['Savings pot', 0.04]; const key = picked + p.n; const on = hide[key] === undefined ? p.see !== 'Not revealed yet' : !hide[key]; const int = num(p.a) * ty[1] / 12;
+const ro = !!((st1.ro || {})[key]); const goalT = String(p.goal || '').replace(/^of /, '');
+const po = (st1.kpo || {})[picked]; const isOpen = po === p.n; return { ...p, goalT, open: isOpen, rot: isOpen ? '180deg' : '0deg', tog: () => this.setState({ kpo: { ...(st1.kpo || {}), [picked]: isOpen ? null : p.n } }), icon: ICN[PIC(p.n)], tbg: '#FFFFFF', ruleN: p.rules.length, rulesOpen: ro, rulesRot: ro ? '180deg' : '0deg', toggleRules: () => this.setState({ ro: { ...(st1.ro || {}), [key]: !ro } }), type: ty[0], rate: (ty[1] * 100).toFixed(1) + '%', interest: '+$' + int.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), seeOn: on, seeT: on ? kid.name + ' can see' : 'Hidden from ' + kid.name, trackSt: on ? 'background: #451314' : 'background: rgba(69,19,20,.2)', knob: on ? '19px' : '3px', toggleSee: () => this.setState({ hide: { ...hide, [key]: on } }) }; });
 const AGE = { jordan: 7, leo: 15, maya: 21 }; const gst = st1.gst || {}; const GPAL = ['#EEE6DB', '#E5CBE4', '#CAD8FD', '#E3E896', '#DEE9F9']; const stages = stagesFor(picked).map((x0, si) => { const x = { ...x0, sel: gst[picked] === undefined ? x0.now : si === gst[picked] }; return x; }).map((x, si) => ({ ...x, pick: () => this.setState({ gst: { ...gst, [picked]: si } }), items: x.items.map((it, j) => ({ ...it, bg: GPAL[j % GPAL.length] })), dot: (x.sel ? 'box-shadow: inset 0 0 0 3px #451314, 0 0 0 3px #FFFFFF; background: #FFFFFF' : 'background: #FFFFFF; box-shadow: inset 0 0 0 2px rgba(69,19,20,.35)'), lab: x.sel ? 'font-weight: 600' : 'color: #7C2838' })); const cur = stages.find((x) => x.sel);
 const onl = st1.onl || {}; const onlineOn = onl[picked] === undefined ? !!k0.onlineDef : onl[picked];
 const toggleOnline = () => this.setState({ onl: { ...onl, [picked]: !onlineOn } });
-const jobs2 = jobs.map((j, i) => ({ ...j, done: !!paid[picked + i], icon: ICN[JIC[picked][i]], bg: JBG[i % 3] }));
+const jobs1 = jobs.map((j, i) => ({ ...j, done: !!paid[picked + i], icon: ICN[JIC[picked][i]], bg: JBG[i % 3] }));
+const kjS = st1.kj || {}; const kjOpen = kjS.open === picked; const KJI = { jordan: [['Wash the car', '$5', 'Car'], ['Rake the leaves', '$3', 'Star'], ['Set the table', '$1', 'Dish']], leo: [['Mow the lawn', '$8', 'Star'], ['Walk the dog', '$4', 'Star'], ['Clean the car', '$10', 'Car']], maya: [['Babysit Jordan', '$30', 'Star'], ['Drive Leo to practice', '$10', 'Car'], ['Help with the garden', '$15', 'Star']] }[picked];
+const kjSel = kjS.sel == null ? 0 : kjS.sel; const posted = (st1.kjPosted || {})[picked] || [];
+const jobs2 = posted.map((p) => ({ r: p[1], t: p[0], done: false, hasCta: false, noCta: true, note: 'Just posted', icon: ICN[p[2]] || ICN.Star, bg: '#FFFFFF' })).concat(jobs1);
+const tpS = st1.tp || {}; const tpOpen = tpS.open === picked; const TPALL = ['Needs vs wants', 'Saving up', 'Counting coins', 'Giving', 'Investing basics', 'Scams', 'Paychecks', 'Credit scores', 'Budgeting', 'Taxes', 'Renting a first place'];
+const tpSel = (tpS.sel || {})[picked] || k0.lessons.map((l) => l.t);
+const tpLessons = tpSel.map((t) => k0.lessons.find((l) => l.t === t) || { t, s: 'Up next' });
+const tpVals = { tpOpen, tpPicksDone: tpLessons.filter((l) => l.s === 'Done').length + ' of ' + tpLessons.length, tpRows: tpLessons.map((l) => ({ ...l, ic: (LS[l.s] || ['◐'])[0], st: (LS[l.s] || [0, 'background: ' + k0.acc])[1] })), tpCta: tpOpen ? 'Save' : 'Edit', tpToggle: () => this.setState({ tp: { ...tpS, open: tpOpen ? null : picked } }),
+tpChips: TPALL.map((t) => { const on = tpSel.indexOf(t) >= 0; return { t, on, pick: () => { const s = on ? tpSel.filter((x) => x !== t) : (tpSel.length >= 3 ? tpSel : tpSel.concat([t])); this.setState({ tp: { ...tpS, sel: { ...(tpS.sel || {}), [picked]: s } } }); }, st: on ? 'background: #451314; color: #FFFFFF' : 'background: rgba(255,255,255,.7); color: #451314' }; }) };
+const OWNP = { jordan: [['Lego set', 60, 90, '$2 a week', 'Puzzle'], ['Birthday present for Leo', 12, 20, '$1 a week', 'Gift']], leo: [['New headphones', 180, 250, '$15 a week', 'Star'], ['Festival ticket', 95, 160, '$10 a week', 'Star']], maya: [['Road trip', 600, 900, '$65 a payday', 'Car'], ['First car', 1500, 5000, '$130 a payday', 'Car']] }[picked];
+const opo = (st1.opo || {})[picked];
+const ownPots = OWNP.map((o) => { const op = opo === o[0]; return { n: o[0], a: '$' + o[1].toLocaleString('en-US'), goal: '$' + o[2].toLocaleString('en-US'), pct: Math.round(o[1] / o[2] * 100) + '%', pm: o[3], icon: ICN[o[4]] || ICN.Star, open: op, rot: op ? '180deg' : '0deg', tog: () => this.setState({ opo: { ...(st1.opo || {}), [picked]: op ? null : o[0] } }) }; });
+const ownVals = { ownPots, ownTotal: '$' + OWNP.reduce((s, o) => s + o[1], 0).toLocaleString('en-US') };
+const kjVals = { kjOpen, kjCta: kjOpen ? 'Close' : 'Post a job', kjToggle: () => this.setState({ kj: { open: kjOpen ? null : picked, sel: 0 } }), kjT: KJI[kjSel][0], kjA: KJI[kjSel][1],
+kjIdeas: KJI.map((x, i) => ({ t: x[0], on: i === kjSel, pick: () => this.setState({ kj: { ...kjS, sel: i } }), st: i === kjSel ? 'background: #451314; color: #FFFFFF' : 'background: rgba(255,255,255,.7)' })),
+kjPost: () => this.setState({ kj: { open: null, sel: 0 }, kjPosted: { ...(st1.kjPosted || {}), [picked]: [KJI[kjSel]].concat(posted) } }) };
 const nOpen = st1.nOpen || {}; const nSent = st1.nSent || {};
 const notes = NOTES[picked].map((n, i) => { const key = picked + i; const op = !!nOpen[key]; const sn = !!nSent[key]; return { ...n, open: op, rot: op ? '180deg' : '0deg', toggle: () => this.setState({ nOpen: { ...nOpen, [key]: !op } }), send: () => this.setState({ nSent: { ...nSent, [key]: !sn } }), cta: sn ? 'Sent ✓' : n.cta, sendSt: sn ? 'background: #FFFFFF; color: #451314' : 'background: #451314; color: #FFFFFF' }; });
 const sorted = fpots.map((p, i) => ({ p, i })).sort((a, b) => b.p.raw - a.p.raw);
@@ -444,7 +457,7 @@ trackStyle: ok ? 'background: #FFFFFF; color: #451314; box-shadow: inset 0 0 0 1
 pick: () => this.setState({ gsel: { ...(st1.gsel || {}), [picked]: p.n } }) }; });
 const selPot = fpots.filter((p) => p.n === selName);
 const CARD = { jordan: 'background: #E6C6EF; color: #111216', leo: 'background: #1D2A4D url(/parent/cards/leo.jpg) center / cover no-repeat; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,.5)', maya: 'background: radial-gradient(90% 70% at 70% 0%, #FF2E9A 0%, rgba(255,46,154,0) 70%), radial-gradient(100% 70% at 30% 100%, #FFE46B 0%, rgba(255,228,107,0) 70%), #FF9BD6; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 0 14px 3px rgba(255,255,255,.38), 0 2px 6px rgba(255,90,170,.25); color: #111216' };
-return { sendSuggest, sendLabel, sendStyle, kids, toggleOnline, onlineOn, onlineTrack: onlineOn ? 'background: #451314' : 'background: rgba(69,19,20,.25)', onlineKnob: onlineOn ? '23px' : '3px', kid: { ...kid, cardSt: CARD[picked], isJ: picked === 'jordan', ...future[picked], ...insights[picked], jobs: jobs2, notes, gal, galGrid, selPot, fpots, stages, cur, ageN: AGE[picked], agePct: (AGE[picked] / 30 * 100).toFixed(1) + '%' } };
+return { ...kjVals, ...tpVals, ...ownVals, sendSuggest, sendLabel, sendStyle, kids, toggleOnline, onlineOn, onlineTrack: onlineOn ? 'background: #451314' : 'background: rgba(69,19,20,.25)', onlineKnob: onlineOn ? '23px' : '3px', kid: { ...kid, cardSt: CARD[picked], isJ: picked === 'jordan', ...future[picked], ...insights[picked], jobs: jobs2, notes, gal, galGrid, selPot, fpots, stages, cur, ageN: AGE[picked], agePct: (AGE[picked] / 30 * 100).toFixed(1) + '%' } };
 }
 }
 </script>
