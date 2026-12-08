@@ -137,7 +137,7 @@ a.sqt{text-decoration:none}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#FFFFFF}
 </style>
 </helmet>
-<div class="ph" style="height: 2640px">
+<div class="ph" style="height: 3040px">
 
 <div class="hero hfull" style="border-bottom-left-radius: 32px; border-bottom-right-radius: 32px">
 <div class="top" style="padding: 26px 0 18px"><div><span class="eye" style="color: rgba(255,247,238,.6)">Friday 4 December</span><h1 style="margin-top: 6px; color: #FFFFFF">Hi Sarah</h1></div></div>
@@ -212,6 +212,21 @@ a.sqt{text-decoration:none}
 </div>
 </sc-for></div>
 
+<div class="sh"><h2>Next smart moves</h2><span class="eye">3 for you</span></div>
+<div class="car" style="align-items: stretch">
+<sc-for list="{{ moves }}" as="mv" hint-placeholder-count="3">
+<div style="padding: 0; gap: 0; color: var(--ink); width: 300px; background: transparent">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; height: 36px; padding: 0 18px; border-radius: 12px 12px 0 0; background: {{ mv.acc }}; font-size: 16px">{{ mv.kid }}</span>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 24px; min-height: 280px; border-radius: 0 16px 16px 16px; background: #FFFFFF">
+<span style="font-size: 20px; line-height: 28px">{{ mv.t }}</span>
+<span class="sm mute">{{ mv.foot }}</span>
+<sc-if value="{{ mv.open }}" hint-placeholder-val="{{ false }}"><ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px"><sc-for list="{{ mv.steps }}" as="sp" hint-placeholder-count="3"><li>{{ sp }}</li></sc-for></ol></sc-if>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 16px"><button class="pill p-ink" style="min-height: 40px; padding: 8px 16px; font-size: 14px">{{ mv.cta }}</button><button onClick="{{ mv.toggle }}" aria-expanded="{{ mv.open }}" style="background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; color: #451314; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; white-space: nowrap">{{ mv.linkText }}</button></div>
+</div>
+</div>
+</sc-for>
+</div>
+
 <div class="sh"><h2>Family tax</h2><span class="eye">Vote 3 Jan</span></div>
 <div class="cd" style="background: var(--ink); color: var(--on)">
 <span class="eye" style="color: rgba(255,247,238,.7)">Family pot this month</span>
@@ -237,11 +252,11 @@ a.sqt{text-decoration:none}
 <a class="on" aria-current="page" href="/parent/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9H4z"></path></svg><span>Home</span></a>
 <a href="/parent/kids/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="9" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 20c0-2 1-3.6 3-4"></path></svg><span>Kids</span></a>
 <a href="/parent/plan/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg><span>Plan</span></a>
-<a href="/parent/hub/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg><span>Parent hub</span></a>
+<a href="/parent/hub/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg><span>Vision</span></a>
 </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2640}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3040}}'>
 class Component extends DCLogic {
 renderVals() {
 const OK = 'background: var(--ink); color: #FFFFFF', BAD = 'background: var(--amber); color: var(--ink)';
@@ -290,7 +305,14 @@ jobIdeas: ['Wash the car', 'Rake the leaves', 'Walk the dog'],
 topEditing, topEditL: topEditing ? 'Done' : 'Edit', topEditT: () => this.setState({ topEdit: !topEditing }), topRows: TOPS.map((t) => ({ n: t[1], s: t[2], c: t[4], a: '$' + topA[t[0]], minus: () => this.setState({ topA: { ...topA, [t[0]]: Math.max(0, topA[t[0]] - 10) } }), plus: () => this.setState({ topA: { ...topA, [t[0]]: topA[t[0]] + 10 } }) })),
 open_job: () => this.setState({ sheet: 'job', sStep: 'form' }), open_jobs: () => this.setState({ sheet: 'jobs', sStep: 'form' }), open_pots: () => this.setState({ sheet: 'pots', sStep: 'form' }), open_top: () => this.setState({ sheet: 'top', sStep: 'form' }), open_goal: () => this.setState({ sheet: 'goal', sStep: 'form' }),
 sheetClose: () => this.setState({ sheet: null, sStep: 'form' }), sheetBg: () => this.setState({ sheet: null, sStep: 'form' }), sheetStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, sheetGo: () => this.setState({ sStep: 'done' }) };
-return { ...sheetVals, famOpen, famToggle: () => this.setState({ fam: !famOpen }), famRot: famOpen ? '180deg' : '0deg', kidTabs, hk, kidCards, options, famSegs, famWho };
+const mvOpen = (this.state || {}).mvOpen || {};
+const MV = [
+{ id: 'm1', acc: '#E5CBE4', bg: '#FFFFFF', big: '~$4,800', tag: 'Jordan · college', flag: 'Do first', flagStyle: 'background: #F88566; color: #451314', t: 'Move Jordan’s college fund into a 529', d: 'His $12,000 sits in a normal savings pot. In a 529 the next 11 years of growth would be tax free.', steps: ['Pick your state’s 529 plan for any extra state tax break.', 'Move the $12,000 across and keep the $150 a month going in.', 'Send grandparents the gifting link for birthdays.'], cta: 'Start the checklist', foot: 'Could save about $4,800 in tax' },
+{ id: 'm2', acc: '#CAD8FD', bg: '#E5CBE4', big: '2 options', tag: 'Leo · investing request', flag: 'Before you approve', flagStyle: 'background: #FFFFFF; color: #451314', t: 'Choose Leo’s first investing account', d: 'Pick between a teen account you control, or a custodial account that becomes his at 18 or 21.', steps: ['Teen account: best for learning with $200 to $1,000. Simple tax rules.', 'Custodial account: the first $1,350 a year of gains is tax free, but it counts more against college aid.', 'Then approve his request on Home.'], cta: 'Compare the two', foot: 'Linked to his request on Home' },
+{ id: 'm3', acc: '#E3E896', bg: '#FFF7EE', big: '$50/mo', tag: 'Maya · tax win', flag: 'Big impact', flagStyle: 'background: #451314; color: #FFFFFF', t: 'Turn Maya’s part time pay into a Roth IRA', d: 'Because she earns wages, she can put up to what she earns into a Roth IRA. You can gift her the money, and it grows tax free for life.', steps: ['Check what she expects to earn this tax year.', 'Offer to match, say $50 a month, into her Roth IRA.', 'She can always take out what she put in if she needs it.'], cta: 'Read the 2 minute guide', foot: 'Tax free for life' }
+];
+const moves = MV.map((m) => ({ ...m, kid: m.tag.split(' · ')[0], open: !!mvOpen[m.id], linkText: mvOpen[m.id] ? 'Hide the steps' : 'See the steps', toggle: () => this.setState({ mvOpen: { ...mvOpen, [m.id]: !mvOpen[m.id] } }) }));
+return { ...sheetVals, moves, famOpen, famToggle: () => this.setState({ fam: !famOpen }), famRot: famOpen ? '180deg' : '0deg', kidTabs, hk, kidCards, options, famSegs, famWho };
 }
 }
 </script>
