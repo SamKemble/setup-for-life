@@ -154,7 +154,7 @@ button{font-family:inherit;color:inherit}
 </div>
 
 <div style="position: relative">
-<div class="sh"><h2>Savings pots</h2><span class="eye">+{{ rMo }}/mo</span></div>
+<div class="sh" id="pots"><h2>Savings pots</h2><span class="eye">+{{ rMo }}/mo</span></div>
 <div class="sub" style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="sm mute">{{ rSaved }} of {{ rTarget }}</span><div class="tog lt"><sc-for list="{{ seg3 }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style }}">{{ sg.t }}</button></sc-for></div></div>
 
 <div class="g3list">
