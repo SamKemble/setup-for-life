@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap">
 <style>
 body{margin:0}
-.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E3E896;--L:#CAD8FD;--M:#E5CBE4;--mute:#7C2838;--hair:rgba(69,19,20,.1);
+.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E5CBE4;--L:#CAD8FD;--M:#E3E896;--mute:#7C2838;--hair:rgba(69,19,20,.1);
 width:390px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink)}
 .ph *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
@@ -303,7 +303,7 @@ button{font-family:inherit;color:inherit}
 class Component extends DCLogic {
 renderVals() {
 const data = [
-{ id: 'jordan', allowWhen: 'Every Sunday', cardHead: 'Jordan’s card', cardType: 'Kids card', cardNo: '4821', limit: '$5 a day', onlineDef: false, sos: 'SOS fund not touched', sosDot: 'background: #451314; opacity: .35', name: 'Jordan', acc: '#E3E896', title: 'Jordan · 7', line: 'Kids app · pocket money and first pots',
+{ id: 'jordan', allowWhen: 'Every Sunday', cardHead: 'Jordan’s card', cardType: 'Kids card', cardNo: '4821', limit: '$5 a day', onlineDef: false, sos: 'SOS fund not touched', sosDot: 'background: #451314; opacity: .35', name: 'Jordan', acc: '#E5CBE4', title: 'Jordan · 7', line: 'Kids app · pocket money and first pots',
 s1l: 'All money', s1: '$184', s2l: 'Spend', s2: '$124', s3l: 'Pots', s3: '$60',
 moneyHead: 'His finances',
 accts: [{ l: 'Spending account', v: '$124' }, { l: 'Savings account', v: '$60' }], presets: [{ l: 'Spending limit', v: '$5 a day' }, { l: 'Online buying', v: 'Off' }, { l: 'Card', v: 'Active' }],
@@ -325,7 +325,7 @@ jobsCta: 'Post a job',
 learnLabel: 'Money moves', learnDone: '4 of 6', learnSide: 'credit practice', learnPct: 67,
 lessons: [{ t: 'Investing basics', s: 'Done' }, { t: 'Scams', s: 'This week' }, { t: 'Paychecks', s: 'Up next' }],
 learnNote: 'He finished Intro to investing and has asked to start investing. That one is waiting for you.' },
-{ id: 'maya', allowWhen: 'Monthly, tapers to 24', cardHead: 'Maya’s card', cardType: 'Her own card', cardNo: '2259', limit: 'None', onlineDef: true, sos: 'SOS fund used on 2 Dec · $100 to refill', sosDot: 'background: #E86F52', name: 'Maya', acc: '#E5CBE4', title: 'Maya · 21', line: 'At college · you support, she decides',
+{ id: 'maya', allowWhen: 'Monthly, tapers to 24', cardHead: 'Maya’s card', cardType: 'Her own card', cardNo: '2259', limit: 'None', onlineDef: true, sos: 'SOS fund used on 2 Dec · $100 to refill', sosDot: 'background: #E86F52', name: 'Maya', acc: '#E3E896', title: 'Maya · 21', line: 'At college · you support, she decides',
 s1l: 'Available', s1: '$3,392', s2l: 'Emergency', s2: '$600', s3l: 'She holds', s3: '$45.6k',
 moneyHead: 'Her finances',
 accts: [{ l: 'Spending account', v: '$3,392' }, { l: 'Savings account', v: '$750' }], presets: [{ l: 'Spending limit', v: 'None' }, { l: 'Online buying', v: 'On' }, { l: 'Card', v: 'Hers' }],
@@ -443,7 +443,7 @@ const hh = r === 0 ? 400 : (r === 1 ? h1 : 1 - h1) * 400; return { iconSt: hh < 
 trackStyle: ok ? 'background: #FFFFFF; color: #451314; box-shadow: inset 0 0 0 1px rgba(69,19,20,.3)' : 'background: #451314; color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5)',
 pick: () => this.setState({ gsel: { ...(st1.gsel || {}), [picked]: p.n } }) }; });
 const selPot = fpots.filter((p) => p.n === selName);
-const CARD = { jordan: 'background: #E6C6EF; color: #111216', leo: 'background: #1D2A4D url(/parent/cards/leo.jpg) center / cover no-repeat; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,.5)', maya: 'background: radial-gradient(60% 70% at 20% 20%, #FFD3E4 0%, rgba(255,211,228,0) 100%), radial-gradient(60% 70% at 90% 80%, #FF8FB6 0%, rgba(255,143,182,0) 100%), linear-gradient(135deg, #F9B8D2, #F28CB2); color: #111216' };
+const CARD = { jordan: 'background: #E6C6EF; color: #111216', leo: 'background: #1D2A4D url(/parent/cards/leo.jpg) center / cover no-repeat; color: #FFFFFF; text-shadow: 0 1px 6px rgba(0,0,0,.5)', maya: 'background: radial-gradient(90% 70% at 70% 0%, #FF2E9A 0%, rgba(255,46,154,0) 70%), radial-gradient(100% 70% at 30% 100%, #FFE46B 0%, rgba(255,228,107,0) 70%), #FF9BD6; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 0 14px 3px rgba(255,255,255,.38), 0 2px 6px rgba(255,90,170,.25); color: #111216' };
 return { sendSuggest, sendLabel, sendStyle, kids, toggleOnline, onlineOn, onlineTrack: onlineOn ? 'background: #451314' : 'background: rgba(69,19,20,.25)', onlineKnob: onlineOn ? '23px' : '3px', kid: { ...kid, cardSt: CARD[picked], isJ: picked === 'jordan', ...future[picked], ...insights[picked], jobs: jobs2, notes, gal, galGrid, selPot, fpots, stages, cur, ageN: AGE[picked], agePct: (AGE[picked] / 30 * 100).toFixed(1) + '%' } };
 }
 }

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap">
 <style>
 body{margin:0}
-.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E3E896;--L:#CAD8FD;--M:#EEE6DB;--mute:#7C2838;--hair:rgba(69,19,20,.1);
+.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E5CBE4;--L:#CAD8FD;--M:#E3E896;--mute:#7C2838;--hair:rgba(69,19,20,.1);
 width:390px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink)}
 .ph *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
@@ -256,7 +256,7 @@ class Component extends DCLogic {
 renderVals() {
 const self = this;
 const st = this.state || {};
-const J = '#E3E896', L = '#CAD8FD', M = '#EEE6DB';
+const J = '#E5CBE4', L = '#CAD8FD', M = '#E3E896';
 const LIME = 'background: #F5F3EE; color: #451314', CORAL = 'background: #F88566; color: #451314', DARK = 'background: #451314; color: #FFFFFF', WHITE = 'background: #FFFFFF; color: #451314';
 const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
 const budget = st.budget != null ? st.budget : 1400;
@@ -361,7 +361,7 @@ const bars = yrs.map((y, i) => ({ yr: y.yr, label: y.label, j: y.j, l: y.l, m: y
 amt: '$' + (y.total / 1000).toFixed(1) + 'k', amtStyle: y.crunch ? 'background: #F88566; font-weight: 600' : 'color: #7C2838',
 h: Math.max(8, Math.round(y.total / 2200 * 100)) + '%', outline: i === sel ? 'outline: 2px solid #451314; outline-offset: 3px' : '',
 labelStyle: i === sel ? 'font-weight: 600' : 'color: #7C2838', on: i === sel, lblSt: i === sel ? 'font-weight: 600; color: #451314' : 'color: #7C2838', yrSt: i === sel ? 'background: #451314; color: #FFFFFF' : (y.crunch ? 'background: #F88566; color: #451314' : 'background: rgba(69,19,20,.06); color: #451314'), pick: () => self.setState({ sel: i }) }));
-const CH = (() => { const W = 310, H = 160, top = 10, mx = 2200; const X = (i) => 8 + i * ((W - 16) / (yrs.length - 1)); const Yv = (v) => top + H - Math.min(v, mx) / mx * H; const pts = yrs.map((y, i) => ({ x: X(i).toFixed(1), y: Yv(y.total).toFixed(1), r: i === sel ? 7 : 5, f: i === sel ? '#451314' : (y.crunch ? '#F88566' : '#FFFFFF') })); const line = 'M' + pts.map((p) => p.x + ' ' + p.y).join(' L'); const area = line + ' L' + pts[pts.length - 1].x + ' ' + (top + H) + ' L' + pts[0].x + ' ' + (top + H) + ' Z'; const by = Yv(budget).toFixed(1); const sy0 = yrs[sel]; return { pts, line, area, by, bty: (Yv(budget) - 6).toFixed(1), kids: [['Jordan', sy0.j, J], ['Leo', sy0.l, L], ['Maya', sy0.m, '#E5CBE4'], ['Family tax', sy0.x, '#451314']].map(([n, v, c]) => ({ n, v: money(v), c, fg: c === '#451314' ? '#F5F3EE' : '#451314' })) }; })();
+const CH = (() => { const W = 310, H = 160, top = 10, mx = 2200; const X = (i) => 8 + i * ((W - 16) / (yrs.length - 1)); const Yv = (v) => top + H - Math.min(v, mx) / mx * H; const pts = yrs.map((y, i) => ({ x: X(i).toFixed(1), y: Yv(y.total).toFixed(1), r: i === sel ? 7 : 5, f: i === sel ? '#451314' : (y.crunch ? '#F88566' : '#FFFFFF') })); const line = 'M' + pts.map((p) => p.x + ' ' + p.y).join(' L'); const area = line + ' L' + pts[pts.length - 1].x + ' ' + (top + H) + ' L' + pts[0].x + ' ' + (top + H) + ' Z'; const by = Yv(budget).toFixed(1); const sy0 = yrs[sel]; return { pts, line, area, by, bty: (Yv(budget) - 6).toFixed(1), kids: [['Jordan', sy0.j, J], ['Leo', sy0.l, L], ['Maya', sy0.m, M], ['Family tax', sy0.x, '#451314']].map(([n, v, c]) => ({ n, v: money(v), c, fg: c === '#451314' ? '#F5F3EE' : '#451314' })) }; })();
 const sy = yrs[sel];
 const SIM = {
 budget, budgetText: money(budget), setBudget: (e) => self.setState({ budget: Number(e.target.value) }),
@@ -395,7 +395,7 @@ const jT = fin('jc') + fin('jh') + 4800, lT = fin('lc') + fin('lh') + fin('lf') 
 const fHi = Math.max(jT, lT, mT), fLo = Math.min(jT, lT, mT), spread = Math.round((fHi - fLo) / fHi * 100);
 const INF = 1.03; const YRS = { Jordan: [13, '2039'], Leo: [5, '2031'], Maya: [1, '2027'] };
 const nomMax = Math.max(...[['Jordan', jT], ['Leo', lT], ['Maya', mT]].map(([n, v]) => v * Math.pow(INF, YRS[n][0])));
-const fair = [['Jordan', jT, J], ['Leo', lT, L], ['Maya', mT, M]].map(([name, v, col]) => { const nom = v * Math.pow(INF, YRS[name][0]); return { name, col: name === 'Maya' ? '#E5CBE4' : col, when: YRS[name][1], hb: (v / nomMax * 200).toFixed(0) + 'px', hi: ((nom - v) / nomMax * 200).toFixed(0) + 'px', w2: (v / Math.max(jT, lT, mT) * 100).toFixed(1) + '%', w: (v / nomMax * 100).toFixed(1) + '%', wi: ((nom - v) / nomMax * 100).toFixed(1) + '%', v: '$' + (v / 1000).toFixed(1) + 'k', nomT: '$' + (nom / 1000).toFixed(1) + 'k' }; });
+const fair = [['Jordan', jT, J], ['Leo', lT, L], ['Maya', mT, M]].map(([name, v, col]) => { const nom = v * Math.pow(INF, YRS[name][0]); return { name, col: name === 'Maya' ? M : col, when: YRS[name][1], hb: (v / nomMax * 200).toFixed(0) + 'px', hi: ((nom - v) / nomMax * 200).toFixed(0) + 'px', w2: (v / Math.max(jT, lT, mT) * 100).toFixed(1) + '%', w: (v / nomMax * 100).toFixed(1) + '%', wi: ((nom - v) / nomMax * 100).toFixed(1) + '%', v: '$' + (v / 1000).toFixed(1) + 'k', nomT: '$' + (nom / 1000).toFixed(1) + 'k' }; });
 const fairNote = 'Same plan, but Jordan’s help lands in 2039, so it costs about ' + Math.round((Math.pow(INF, 13) - 1) * 100) + '% more with inflation.';
 const nd = st.nd || {}; const U = st.unit === 'year' ? 12 : 1; const mU = (v) => money(v * U);
 const o1Base = cards.filter((c) => c.months).map((c) => ({ ...c, need: nd[c.id] != null ? nd[c.id] : Math.ceil((c.target - c.saved) / c.months) })).sort((a, b) => a.months - b.months);
