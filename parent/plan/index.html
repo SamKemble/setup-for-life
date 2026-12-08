@@ -134,23 +134,33 @@ button{font-family:inherit;color:inherit}
 .fcol{display:flex;flex-direction:column;align-items:center;text-align:center}
 .fstk{width:64px;display:flex;flex-direction:column;margin-top:8px}
 .g3list{display:flex;flex-direction:column;gap:8px;margin:0 16px}.g3r{border-radius:16px;color:#451314;overflow:hidden}.g3h{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:20px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.g3ic{display:block;width:64px;height:64px;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}.g3chev{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:rgba(69,19,20,.08);font-size:16px;transition:transform .2s}
+.mbars{display:flex;align-items:flex-end;gap:8px;height:236px;margin-top:20px}
+.mcol{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.mcol>.xs{animation:mfade .4s ease-out both}
+.mbar{width:100%;display:flex;flex-direction:column-reverse;gap:2px;border-radius:8px;overflow:hidden;transform-origin:bottom;animation:mgrow .7s cubic-bezier(.2,.7,.2,1) both}
+.mbar i{display:block;min-height:3px;box-shadow:inset 0 0 0 1px rgba(69,19,20,.2)}
+.mrow{animation:mline .6s ease-out both}
+@keyframes mgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+@keyframes mline{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.mbar,.mrow,.mcol>.xs{animation:none}}
 </style>
 </helmet>
 <div class="ph" style="height: 4720px">
 
 <div class="top"><h1>Plan</h1></div>
 
-<div class="cd dk" style="background: #313131">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="eye" style="color: #DEE9F9">Each month</span><div class="tog"><sc-for list="{{ costSeg }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style }}">{{ sg.t }}</button></sc-for></div></div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px"><span class="num" style="font-size: 40px; line-height: 48px; color: #FFFFFF">{{ costTotal }}</span><span class="tag" style="{{ overStyle }}">{{ overText }}</span></div>
-<div aria-hidden="true" style="display: flex; gap: 4px; height: 56px; margin-top: 16px"><sc-for list="{{ costRows }}" as="r" hint-placeholder-count="5"><span style="flex: {{ r.flex }} 1 0; min-width: 28px; border-radius: 8px; background: {{ r.col }}; color: {{ r.fg }}; display: flex; align-items: flex-end; padding: 6px 8px; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(245,243,238,.35)">{{ r.no }}</span></sc-for></div>
-<div style="margin-top: 14px">
+<div class="cd" style="background: #DEE9F9; color: #451314">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="eye" style="color: #451314">Each month</span><div class="tog lt"><sc-for list="{{ costSeg }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style2 }}">{{ sg.t }}</button></sc-for></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px"><span class="num" style="font-size: 40px; line-height: 48px">{{ costTotal }}</span><span class="tag" style="{{ overStyle }}">{{ overText }}</span></div>
+<div class="mbars" aria-hidden="true"><sc-for list="{{ mBars }}" as="b" hint-placeholder-count="5"><div class="mcol"><span class="xs" style="font-weight: 600; animation-delay: {{ b.dl }}">{{ b.amt }}</span><div class="mbar" style="height: {{ b.h }}; animation-delay: {{ b.d }}"><sc-for list="{{ b.segs }}" as="sg" hint-placeholder-count="3"><i style="flex: {{ sg.v }} 1 0; background: {{ sg.col }}"></i></sc-for></div><span class="nbad" style="background: #451314; color: #FFFFFF">{{ b.no }}</span></div></sc-for></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px"><sc-for list="{{ mKey }}" as="k" hint-placeholder-count="4"><span class="xs" style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{ k.col }}; box-shadow: inset 0 0 0 1px rgba(69,19,20,.3)"></span>{{ k.t }}</span></sc-for></div>
+<div style="margin-top: 12px">
 <sc-for list="{{ costRows }}" as="r" hint-placeholder-count="5">
-<div class="row" style="border-top: 1px solid rgba(255,247,238,.35); border-bottom: 0; padding: 12px 0"><span style="display: flex; gap: 10px; align-items: center; font-family: 'Inter',system-ui,sans-serif; font-size: 20px; line-height: 28px; font-weight: 300"><span class="nbad" style="background: {{ r.col }}; color: {{ r.fg }}; box-shadow: inset 0 0 0 1px rgba(245,243,238,.5)">{{ r.no }}</span>{{ r.t }}</span><span><span class="xs mute" style="margin-right: 10px">{{ r.pct }}</span><span style="font-size: 17px; font-weight: 300; color: #FFFFFF">{{ r.amt }}</span></span></div>
+<div class="row mrow" style="border-top: 1px solid rgba(69,19,20,.25); border-bottom: 0; padding: 12px 0; animation-delay: {{ r.d }}"><span style="display: flex; gap: 10px; align-items: center; font-size: 20px; line-height: 28px; font-weight: 300"><span class="nbad" style="background: #451314; color: #FFFFFF">{{ r.no }}</span>{{ r.t }}</span><span><span class="xs" style="margin-right: 10px; opacity: .7">{{ r.pct }}</span><span style="font-size: 17px; font-weight: 300">{{ r.amt }}</span></span></div>
 </sc-for>
 </div>
 </div>
-
 <div style="position: relative">
 <div class="sh" id="pots"><h2>Savings</h2><span class="eye">+{{ rMo }}/mo</span></div>
 <div class="sub" style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="sm mute">{{ rSaved }} of {{ rTarget }}</span><div class="tog lt"><sc-for list="{{ seg3 }}" as="sg" hint-placeholder-count="2"><button onClick="{{ sg.pick }}" aria-pressed="{{ sg.on }}" style="{{ sg.style }}">{{ sg.t }}</button></sc-for></div></div>
@@ -306,7 +316,7 @@ const COSTS = [
 { kid: 'Maya', col: M, items: [['Monthly support', 400, 'allow'], ['House deposit', pm('mh'), 'house']] },
 { kid: 'Family pot', col: '#451314', items: [['Your family tax', TAX, 'tax']] }
 ];
-const COST_TYPES = [['allow', 'Allowances and support', '#EEE6DB'], ['college', 'College saving', '#E5CBE4'], ['house', 'House deposits', '#FFFFFF'], ['hobby', 'Cars and hobbies', '#DEE9F9'], ['tax', 'Family tax', '#451314']];
+const COST_TYPES = [['allow', 'Allowances and support', '#EEE6DB'], ['college', 'College saving', '#E5CBE4'], ['house', 'House deposits', '#FFFFFF'], ['hobby', 'Cars and hobbies', '#CAD8FD'], ['tax', 'Family tax', '#451314']];
 const SAVE_TYPES = [['college', 'College', '#CAD8FD'], ['house', 'House deposits', '#E3E896'], ['rules', 'Gifts with rules', '#E5CBE4'], ['hobby', 'Hobbies', '#E3E896'], ['own', 'In their own accounts', '#CAD8FD']];
 const costTotal = COSTS.reduce((a, c) => a + c.items.reduce((b, i) => b + i[1], 0), 0);
 const costByType = COST_TYPES.map(([id, t, col]) => ({ t, col, v: COSTS.reduce((a, c) => a + c.items.filter((i) => i[2] === id).reduce((b, i) => b + i[1], 0), 0) }));
@@ -442,7 +452,13 @@ donutSegs: (() => { let o = 0; return _rows.map((r) => { const mid = (o + r.pctN
 ...o1Vals,
 fair, fairNote, fairText: spread <= 15 ? 'Within ' + spread + '%' : spread + '% apart', fairStyle: spread <= 15 ? LIME : CORAL,
 costSeg: segs(cv, 'cv'), saveSeg: segs(sv, 'sv'),
-costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal),
+costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal).map((r, i) => ({ ...r, d: (0.35 + i * 0.3) + 's' })),
+...(() => { const bars = cv === 'type'
+? COST_TYPES.map(([id, t]) => ({ t, segs: COSTS.map((c) => ({ col: c.col, v: c.items.filter((x) => x[2] === id).reduce((a, x) => a + x[1], 0) })).filter((s) => s.v > 0) }))
+: COSTS.map((c) => ({ t: c.kid, segs: COST_TYPES.map(([id, t, col]) => ({ col, v: c.items.filter((x) => x[2] === id).reduce((a, x) => a + x[1], 0) })).filter((s) => s.v > 0) }));
+const tot = bars.map((b) => b.segs.reduce((a, s) => a + s.v, 0)); const mx = Math.max(...tot);
+return { mBars: bars.map((b, i) => ({ ...b, no: String(i + 1), amt: money(tot[i]), h: Math.max(16, Math.round(tot[i] / mx * 168)) + 'px', d: (i * 0.3) + 's', dl: (i * 0.3 + 0.3) + 's' })),
+mKey: cv === 'type' ? COSTS.map((c) => ({ t: c.kid === 'Family pot' ? 'Family' : c.kid, col: c.col })) : COST_TYPES.map(([id, t, col]) => ({ t, col })) }; })(),
 saveTotal: money(saveTotal), saveRows: [],
 folders, closed: !open, isOpen: !!open, cur, close: () => this.setState({ open: null })
 };
