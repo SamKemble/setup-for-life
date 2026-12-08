@@ -207,7 +207,7 @@ a.sqt{text-decoration:none}
 <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="serif" style="font-size: 48px; line-height: 48px">{{ k.name }}</span><span class="mono" style="font-size: 12px">Age {{ k.age }}</span></div>
 <span style="font-size: 16px; line-height: 24px; margin: 24px 0 16px; min-height: 48px">{{ k.desc }}</span>
 <sc-for list="{{ k.stats }}" as="s" hint-placeholder-count="4"><div class="hl"><span style="display: flex; align-items: center; gap: 8px">{{ s.l }}<sc-if value="{{ s.bad }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #451314; color: #FFFFFF">{{ s.word }}</span></sc-if></span><span>{{ s.v }}</span></div></sc-for>
-<div style="display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap"><a href="/parent/kids/" class="go">Open {{ k.name }}</a><sc-if value="{{ k.used }}" hint-placeholder-val="{{ false }}"><button onClick="{{ k.doRefill }}" class="go" style="{{ k.refillSt }}">{{ k.refillT }}</button></sc-if></div>
+<div style="display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap"><a href="/parent/kids/" class="go">Open&nbsp; {{ k.name }}</a><sc-if value="{{ k.used }}" hint-placeholder-val="{{ false }}"><button onClick="{{ k.doRefill }}" class="go" style="{{ k.refillSt }}">{{ k.refillT }}</button></sc-if></div>
 </div>
 </sc-for></div>
 
@@ -244,10 +244,10 @@ a.sqt{text-decoration:none}
 class Component extends DCLogic {
 renderVals() {
 const OK = 'background: var(--ink); color: #FFFFFF', BAD = 'background: var(--amber); color: var(--ink)';
-const stat = (s) => ({ bad: !s[2], l: s[0], v: s[1], word: s[3], ic: s[2] ? '✓' : '!', icStyle: s[2] ? OK : BAD, bg: s[2] ? 'background: var(--paper)' : 'background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #F88566' });
+const stat = (s) => ({ bad: !s[2] && !!s[3], l: s[0], v: s[1], word: s[3], ic: s[2] ? '✓' : '!', icStyle: s[2] ? OK : BAD, bg: s[2] ? 'background: var(--paper)' : 'background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #F88566' });
 const raw = [
-{ name: 'Jordan', age: 7, app: 'Kids app', acc: 'var(--J)', ringCol: '#451314', money: '$184', alert: '2 jobs to approve.', alertDetail: 'Washed the car, tidied his room.', goal: 'Lego set', goalAmt: '$38 of $60', goalPct: '63%', stats: [['Emergency', '$100', true, 'Full'], ['Lessons', '5 of 12', true, 'On track'], ['Long term', '$15,380', false, '2 of 3 behind']] },
-{ name: 'Leo', age: 15, app: 'Teens app', acc: 'var(--L)', ringCol: '#451314', money: '$1,489', alert: '2 to check.', alertDetail: 'New Twitch subscription, and he wants to start investing.', goal: 'First car', goalAmt: '$1,240 of $3,000', goalPct: '41%', stats: [['Emergency', '$250', true, 'Full'], ['Lessons', '4 of 6', true, 'On track'], ['Long term', '$39,700', false, '2 of 3 behind']] },
+{ name: 'Jordan', age: 7, app: 'Kids app', acc: 'var(--J)', ringCol: '#451314', money: '$184', alert: '2 jobs to approve.', alertDetail: 'Washed the car, tidied his room.', goal: 'Lego set', goalAmt: '$38 of $60', goalPct: '63%', stats: [['Emergency', '$100', true, 'Full'], ['Lessons', '5 of 12', true, 'On track'], ['Long term', '$15,380', false, '']] },
+{ name: 'Leo', age: 15, app: 'Teens app', acc: 'var(--L)', ringCol: '#451314', money: '$1,489', alert: '2 to check.', alertDetail: 'New Twitch subscription, and he wants to start investing.', goal: 'First car', goalAmt: '$1,240 of $3,000', goalPct: '41%', stats: [['Emergency', '$250', true, 'Full'], ['Lessons', '4 of 6', true, 'On track'], ['Long term', '$39,700', false, '']] },
 { name: 'Maya', age: 21, app: 'Young adults app', acc: 'var(--M)', ringCol: '#451314', money: '$4,142', alert: '2 to approve.', alertDetail: 'Emergency top up and a laptop from her 529.', goal: 'Spring break', goalAmt: '$750 of $1,200', goalPct: '63%', stats: [['Emergency', '$600 of $1,000', false, 'Used'], ['Lessons', '6 of 10', true, 'On track'], ['Long term', '$57,700', true, 'On track']] }
 ];
 const st0 = this.state || {}; const open = st0.open || {}; const refill = st0.refill || {};
