@@ -394,7 +394,7 @@ jordan: [{ k: 'Spending', h: 'Pocket money is gone by Monday', rec: 'Set his nex
 leo: [{ k: 'Spending', h: 'Three new subscriptions this term', rec: 'Go through them together and let him keep one.', cta: 'Send him a lesson' }, { k: 'Saving', h: 'He saves most of his job money', rec: 'Tell him you noticed. It keeps the habit going.', cta: 'Send a well done' }],
 maya: [{ k: 'Habits', h: 'Five months on track in a row', rec: 'A quick well done keeps her sharing with you.', cta: 'Send a well done' }, { k: 'Next up', h: 'Renting is next on her list', rec: 'Share the lesson before she starts looking for a place.', cta: 'Send her the lesson' }]
 };
-const picked = (this.state && this.state.picked) || 'jordan';
+const hashKid = (() => { try { const x = (window.location.hash || '').replace('#', ''); return ['jordan', 'leo', 'maya'].indexOf(x) >= 0 ? x : null; } catch (e) { return null; } })(); const picked = (this.state && this.state.picked) || hashKid || 'jordan';
 const kids = data.map((k) => ({
 name: k.name, selected: k.id === picked,
 bg: k.id === picked ? k.acc : '#FFFFFF', fg: k.id === picked ? '#451314' : '#7C2838',
