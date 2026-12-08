@@ -134,10 +134,10 @@ button{font-family:inherit;color:inherit}
 .fcol{display:flex;flex-direction:column;align-items:center;text-align:center}
 .fstk{width:64px;display:flex;flex-direction:column;margin-top:8px}
 .g3list{display:flex;flex-direction:column;gap:8px;margin:0 16px}.g3r{border-radius:16px;color:#451314;overflow:hidden}.g3h{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:20px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.g3ic{display:block;width:64px;height:64px;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}.g3chev{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:rgba(69,19,20,.08);font-size:16px;transition:transform .2s}
-.mbars{display:flex;align-items:flex-end;gap:8px;height:216px;margin-top:20px}
+.mbars{display:flex;align-items:flex-end;gap:6px;height:216px;margin-top:20px}
 .mcol{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 .mcol>.xs{animation:mfade .4s ease-out both}
-.mbar{width:100%;max-width:52px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(69,19,20,.2);transform-origin:bottom;animation:mgrow .7s cubic-bezier(.2,.7,.2,1) both}
+.mbar{width:100%;max-width:40px;border-radius:999px 999px 0 0;transform-origin:bottom;animation:mgrow .7s cubic-bezier(.2,.7,.2,1) both}
 .mic{display:block;width:32px;height:32px;flex:none;background:#451314;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 .mrow{animation:mline .6s ease-out both}
 @keyframes mgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -456,7 +456,7 @@ fair, fairNote, fairText: spread <= 15 ? 'Within ' + spread + '%' : spread + '% 
 costSeg: segs(cv, 'cv'), saveSeg: segs(sv, 'sv'),
 costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal).map((r, i) => ({ ...r, d: (0.35 + i * 0.3) + 's', icon: MICF()[i] })),
 ...(() => { const rows = cv === 'type' ? costByType : costByKid; const mx = Math.max(...rows.map((r) => r.v));
-return { mBars: rows.map((r, i) => ({ t: r.t, icon: MICF()[i], col: r.col, amt: money(r.v), h: Math.max(16, Math.round(r.v / mx * 168)) + 'px', d: (i * 0.3) + 's', dl: (i * 0.3 + 0.3) + 's' })) }; })(),
+return { mBars: rows.map((r, i) => ({ t: r.t, icon: MICF()[i], col: r.col, amt: money(r.v), h: Math.max(56, Math.round(r.v / mx * 176)) + 'px', d: (i * 0.3) + 's', dl: (i * 0.3 + 0.3) + 's' })) }; })(),
 saveTotal: money(saveTotal), saveRows: [],
 folders, closed: !open, isOpen: !!open, cur, close: () => this.setState({ open: null })
 };
