@@ -239,9 +239,9 @@ button{font-family:inherit;color:inherit}
 <i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i><i style="height: 40px; background: #EEE6DB"></i>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px">
-<div style="border-radius: 6px; padding: 10px; background-color: #7c2838"><span class="dot" style="background: #F88566"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$2.50</div><div class="xs mute">10% family tax</div></div>
+<div style="border-radius: 6px; padding: 10px; background-color: #7c2838"><span class="dot" style="background: #F88566"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$5.00</div><div class="xs mute">20% family tax</div></div>
 <div style="border-radius: 6px; padding: 10px; background-color: #7c2838"><span class="dot" style="background: var(--L)"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$5.00</div><div class="xs mute">20% saved to goals</div></div>
-<div style="border-radius: 6px; padding: 10px; background-color: #7c2838"><span class="dot" style="background: #EEE6DB"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$17.50</div><div class="xs mute">70% theirs to spend</div></div>
+<div style="border-radius: 6px; padding: 10px; background-color: #7c2838"><span class="dot" style="background: #EEE6DB"></span><div style="font-size: 20px; font-weight: 300; color: #FFFFFF; margin-top: 8px">$15.00</div><div class="xs mute">60% theirs to spend</div></div>
 </div>
 </div>
 <sc-for list="{{ routines }}" as="rt" hint-placeholder-count="1">
@@ -302,7 +302,7 @@ const ICN = {"Safe": "url(\"data:image/svg+xml,%3Csvg fill=%22none%22 viewBox=%2
 const st = this.state || {};
 const on = (st.routines) || { glass: true };
 const EX = [
-{ id: 'split', t: 'Split every dollar', s: '10% family, 20% goals, 70% theirs', icon: 'Coin', bg: '#E3E896', d: 'Every dollar the kids get is split the moment it lands.', steps: ['10% goes to the family pot.', '20% goes to their savings.', '70% is theirs to spend.'], always: true },
+{ id: 'split', t: 'Split every dollar', s: '20% family, 20% goals, 60% theirs', icon: 'Coin', bg: '#E3E896', d: 'Every dollar the kids get is split the moment it lands.', steps: ['20% goes to the family pot.', '20% goes to their savings.', '60% is theirs to spend.'], always: true },
 { id: 'glass', t: 'Break the glass', s: 'Up to $100 in an emergency', icon: 'Safe', bg: '#E86F52', big: 'Up to $100', d: 'In an emergency the kids can pull up to $100 from the SOS fund for an Uber or food.', steps: ['They tap Break the glass in their app.', 'The money lands on their card straight away.', 'You get an alert and can call them.'] },
 { id: 'payday', t: 'Payday check-in', s: 'Ten minutes on payday', icon: 'Message2', bg: '#CAD8FD', big: 'Every payday', d: 'A short chat each payday about what came in and what is planned.', steps: ['We remind you both on payday.', 'Three questions to talk through.', 'Tick it off when you are done.'] },
 { id: 'match', t: 'Match their saving', s: 'You add $1 for every $2 they save', icon: 'TrendUp', bg: '#E5CBE4', big: '$1 for every $2', d: 'When they save towards a goal, you top it up so saving feels worth it.', steps: ['Pick which savings you match.', 'Set a monthly cap.', 'Matches go in on Sunday.'] },

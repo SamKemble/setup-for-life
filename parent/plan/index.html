@@ -283,7 +283,7 @@ const POTS0 = [
 { id: 'lc', kid: 'Leo', k: 'leo', bg: L, type: 'college', n: 'College fund', s: 'For Sept 2029', saved: 28400, target: 35000, pm: 200, months: 33, owner: 'Saving with rules' },
 { id: 'lf', kid: 'Leo', k: 'leo', bg: L, type: 'rules', n: 'First car fund', s: 'For Aug 2028 · opens at 17, test passed', saved: 1500, target: 3000, pm: 50, months: 20, owner: 'Gift with rules' },
 { id: 'lh', kid: 'Leo', k: 'leo', bg: L, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 9800, target: 20000, pm: 150, months: 120, owner: 'Trust' },
-{ id: 'mc', kid: 'Maya', k: 'maya', bg: M, type: 'college', n: 'College fund · 529', s: 'Paying her tuition now', saved: 36200, target: 36200, pm: 0, months: 0, owner: 'In her name', fixed: 'Paying tuition' },
+{ id: 'mc', kid: 'Maya', k: 'maya', bg: M, type: 'college', n: 'College fund · 529', s: 'Paying her tuition now', saved: 36250, target: 36250, pm: 0, months: 0, owner: 'In her name', fixed: 'Paying tuition' },
 { id: 'mh', kid: 'Maya', k: 'maya', bg: M, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 16500, target: 20000, pm: 100, months: 49, owner: 'Trust' },
 { id: 'mg', kid: 'Maya', k: 'maya', bg: M, type: 'rules', n: 'Graduation fund', s: 'Opens when she graduates in 2027', saved: 5000, target: 5000, pm: 0, months: 0, owner: 'Gift with rules', fixed: 'Opens soon' }
 ];
@@ -311,8 +311,8 @@ const cards = POTS.map(potCard);
 const pm = (id) => POTS.find((p) => p.id === id).pm;
 const OWN = { jordan: 184, leo: 1489, maya: 4142 };
 const COSTS = [
-{ kid: 'Jordan', col: J, items: [['Pocket money', 30, 'allow'], ['College fund', pm('jc'), 'college'], ['House deposit', pm('jh'), 'house'], ['Basketball lessons', pm('jb'), 'hobby']] },
-{ kid: 'Leo', col: L, items: [['Allowance', 108, 'allow'], ['College fund', pm('lc'), 'college'], ['House deposit', pm('lh'), 'house'], ['First car fund', pm('lf'), 'hobby']] },
+{ kid: 'Jordan', col: J, items: [['Pocket money', 22, 'allow'], ['College fund', pm('jc'), 'college'], ['House deposit', pm('jh'), 'house'], ['Basketball lessons', pm('jb'), 'hobby']] },
+{ kid: 'Leo', col: L, items: [['Allowance', 108, 'allow'], ['Lunch and bus money', 60, 'allow'], ['College fund', pm('lc'), 'college'], ['House deposit', pm('lh'), 'house'], ['First car fund', pm('lf'), 'hobby']] },
 { kid: 'Maya', col: M, items: [['Monthly support', 400, 'allow'], ['House deposit', pm('mh'), 'house']] },
 { kid: 'Family pot', col: '#451314', items: [['Your family tax', TAX, 'tax']] }
 ];
@@ -351,7 +351,7 @@ checkStyle: wi[w.id] ? LIME : 'border: 1.5px solid #FFFFFF', check: wi[w.id] ? '
 toggle: () => self.setState({ wi: { ...wi, [w.id]: !wi[w.id] } }) }));
 // Crunch points
 const Y = [
-{ yr: '2026', label: 'Now', j: 320, l: 508, m: 500, x: 100, note: 'All three are costing you something. Maya’s support is the biggest single line.' },
+{ yr: '2026', label: 'Now', j: 317, l: 568, m: 500, x: 100, note: 'All three are costing you something. Maya’s support is the biggest single line.' },
 { yr: '2028', label: '2028', j: 340, l: 690, m: 420, x: 100, note: 'Leo learns to drive and buys a first car while Maya’s support is still tapering.' },
 { yr: '2029', label: '2029', j: 350, l: 860, m: 380, x: 100, note: 'The tight one: Leo starts college in September while you are still supporting Maya.' },
 { yr: '2032', label: '2032', j: 420, l: 520, m: 100, x: 100, note: 'Breathing room. Maya is on her own and Leo is nearly through college.' },
