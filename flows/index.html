@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Set up for life · Flows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+<style>
+:root{--ink:#451314;--bg:#E9E5DD;--dur:380ms}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+.top{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;padding-top:env(safe-area-inset-top);z-index:5}
+.nav{width:44px;height:44px;border-radius:999px;border:0;background:#FFFFFF;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;box-shadow:0 1px 3px rgba(69,19,20,.12);flex:none}
+.nav:disabled{opacity:.35;cursor:default}
+.pick{position:relative;flex:0 1 420px;min-width:0}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;height:44px;border:0;border-radius:999px;background:#FFFFFF;color:var(--ink);font:inherit;font-size:15px;padding:0 40px 0 18px;box-shadow:0 1px 3px rgba(69,19,20,.12);cursor:pointer;text-overflow:ellipsis}
+.pick::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:1.8px solid var(--ink);border-bottom:1.8px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.stage{position:fixed;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.phone{position:relative;width:390px;height:844px;transform-origin:top center;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(69,19,20,.18),0 0 0 1px rgba(69,19,20,.08);background:#F5F3EE}
+.phone iframe{position:absolute;inset:0;width:390px;height:844px;border:0;display:block}
+.tap{position:absolute;top:0;bottom:0;z-index:2;cursor:pointer;background:transparent;border:0;padding:0}
+.tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
+.ov{position:relative;width:min(390px,calc(100vw - 16px));margin-top:8px;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(17,18,22,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#FFFFFF;font-size:13px;line-height:18px;pointer-events:none;transition:opacity .2s}
+.ov b{font-weight:600;flex:none}
+.ov .t{flex:1 1 auto;min-width:0}
+.ov .dots{display:flex;gap:4px;flex:none}
+.ov .dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.35)}
+.ov .dots i.on{background:#FFFFFF;width:16px}
+.ov button{pointer-events:auto;flex:none;height:28px;border:0;border-radius:999px;padding:0 10px;font:inherit;font-size:12px;background:rgba(255,255,255,.16);color:#FFFFFF;cursor:pointer}
+.ov.hide{opacity:0}
+</style></head><body>
+<div class="top">
+<button class="nav" id="prev" aria-label="Previous flow">‹</button>
+<div class="pick"><select id="sel" aria-label="Choose a flow"></select></div>
+<button class="nav" id="next" aria-label="Next flow">›</button>
+</div>
+<div class="stage"><div class="phone" id="phone">
+<iframe id="fr" title="Flow screen"></iframe>
+<button class="tap l" id="back" aria-label="Previous screen"></button>
+<button class="tap r" id="fwd" aria-label="Next screen"></button>
+</div>
+<div class="ov" id="ov"><b id="num"></b><span class="t" id="cap"></span><span class="dots" id="dots"></span><button id="spd" aria-label="Animation speed">1×</button></div>
+</div>
+<script>
+const FLOWS = [{"id": "1", "board": 1, "cols": [0, 1, 2, 3, 4], "title": "Break the glass", "steps": ["Maya breaks the glass", "Maya picks a reason", "Maya’s money lands", "Parent alert", "Parent sees what happened"]}, {"id": "2", "board": 2, "cols": [0, 1, 2, 3], "title": "Gift from Grandma Jo", "steps": ["Parent invites Grandma Jo", "Grandma Jo opens the link", "Gift sent", "Maya’s thank-you reaches Grandma"]}, {"id": "3A", "board": 3, "cols": [0, 1], "title": "Gifts with rules · Approve before paying", "steps": ["Maya buys books", "Approve before paying"]}, {"id": "3B", "board": 3, "cols": [2, 3, 4], "title": "Gifts with rules · Maya asks first", "steps": ["Maya asks her parents", "Parent decides", "Not this time, with a note"]}, {"id": "4", "board": 4, "cols": [0, 1, 2, 3], "title": "Monthly amount and SOS refill", "steps": ["Set up a monthly amount", "Confirm", "Done", "Refill SOS"]}, {"id": "5", "board": 5, "cols": [0, 1, 2], "title": "One-off top-up", "steps": ["Pick an amount", "Confirm", "Done"]}, {"id": "6", "board": 6, "cols": [0, 1, 2, 3], "title": "Hidden pot reveal", "steps": ["Parent sets up the pot", "Maya’s 18th birthday", "The reveal", "Maya agrees the rules"]}, {"id": "7", "board": 7, "cols": [0, 1, 2, 3, 4], "title": "Jobs", "steps": ["Parent posts a job", "Maya takes it on her Home", "Maya marks it done", "Parent approves", "Maya gets paid"]}, {"id": "8", "board": 8, "cols": [0, 1, 2, 3, 4], "title": "Leo agrees the rules", "steps": ["Parent sets up Leo’s fund", "Leo gets it", "Leo agrees the rules", "It’s Leo’s", "Parent sees he agreed"]}, {"id": "9", "board": 9, "cols": [0, 1, 2, 3, 4], "title": "Family vote result", "steps": ["Parent sees the result", "Maya gets the result", "Jordan gets the result", "Leo gets the result", "Alex gets the result"]}, {"id": "10", "board": 10, "cols": [0, 1, 2, 3], "title": "Pausing a monthly amount", "steps": ["Parent opens it on Plan", "Choose how long", "Paused", "Leo gets the note"]}, {"id": "11", "board": 11, "cols": [0, 1], "title": "When a monthly payment fails", "steps": ["A payment doesn’t go through", "Parent sorts it"]}, {"id": "12", "board": 12, "cols": [0, 1, 2], "title": "Changing a family tax share", "steps": ["Parent taps Jordan", "Parent changes his share", "Jordan gets the note"]}, {"id": "13", "board": 13, "cols": [0, 1, 2], "title": "Going over a spending limit", "steps": ["Leo hits his limit", "Parent decides", "Leo’s good to go"]}];
+const SPEEDS=[['0.5×',760],['1×',380],['2×',190]];
+let fi=0, si=0, sp=1, loaded=null;
+const $=id=>document.getElementById(id);
+const sel=$('sel'), fr=$('fr'), phone=$('phone');
+FLOWS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.id+' · '+f.title;sel.appendChild(o);});
+function fit(){const vw=innerWidth, vh=innerHeight-64-56; const s=Math.min(vw/390,vh/844,1.25); phone.style.transform='scale('+s+')'; phone.style.marginBottom=(844*s-844)+'px'; phone.style.borderRadius=(vw<=430?'0px':'36px'); $('ov').style.width=Math.min(390*s,vw-16)+'px';}
+addEventListener('resize',fit);
+function doc(){try{return fr.contentDocument}catch(e){return null}}
+function prep(){const d=doc(); if(!d) return; const st=d.createElement('style'); st.textContent=`html,body{margin:0!important;overflow:hidden!important;background:#F5F3EE!important;width:390px;height:844px}
+body>*:not(.wrap){display:none!important}
+.wrap{position:relative!important;display:block!important;width:390px!important;height:844px!important;padding:0!important;margin:0!important;gap:0!important;overflow:hidden}
+.wrap>*:not(.col){display:none!important}
+.col{position:absolute!important;inset:0!important;margin:0!important;display:block!important;transform:translateX(100%);transition:transform var(--dur,380ms) cubic-bezier(.2,.8,.2,1),filter var(--dur,380ms);will-change:transform}
+.col.cur{transform:translateX(0);z-index:2;box-shadow:-12px 0 32px rgba(0,0,0,.12)}
+.col.past{transform:translateX(-28%);filter:brightness(.82);z-index:1}
+.col:not(.cur){visibility:hidden;transition:transform var(--dur,380ms) cubic-bezier(.2,.8,.2,1),filter var(--dur,380ms),visibility 0s linear var(--dur,380ms)}
+.col.cur{visibility:visible;transition:transform var(--dur,380ms) cubic-bezier(.2,.8,.2,1),filter var(--dur,380ms),visibility 0s}
+.col.gone{display:none!important}
+.col>.cap{display:none!important}
+.col>.ph{border-radius:0!important;margin:0!important}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms');}
+function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')];
+ cols.forEach((c,k)=>{const pos=f.cols.indexOf(k); c.classList.remove('cur','past','gone'); if(pos<0){c.classList.add('gone');return;} if(!anim) c.style.transition='none'; if(pos<si) c.classList.add('past'); else if(pos===si) c.classList.add('cur'); if(!anim){void c.offsetWidth; c.style.transition='';}});
+ $('num').textContent=f.id==='3A'||f.id==='3B'? (f.id[1]==='A'?['1A','2A'][si]:['1B','2B','3B'][si]) : String(si+1);
+ $('cap').textContent=f.steps[si];
+ $('dots').innerHTML=f.steps.map((_,k)=>'<i class="'+(k===si?'on':'')+'"></i>').join('');
+ $('prev').disabled=fi===0; $('next').disabled=fi===FLOWS.length-1; sel.value=fi;
+ history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1));}
+function loadFlow(i,step){fi=i; si=step||0; const f=FLOWS[fi]; const src='boards/flow-'+f.board+'.html';
+ if(loaded===src){render(false);return;}
+ fr.onload=()=>{loaded=src; prep(); render(false);}; fr.src=src;}
+function go(d){const f=FLOWS[fi]; const n=si+d; if(n<0){ if(fi>0) loadFlow(fi-1,FLOWS[fi-1].steps.length-1); return;} if(n>=f.steps.length){ if(fi<FLOWS.length-1) loadFlow(fi+1,0); return;} si=n; render(true);}
+$('fwd').onclick=()=>go(1); $('back').onclick=()=>go(-1);
+$('prev').onclick=()=>fi>0&&loadFlow(fi-1,0); $('next').onclick=()=>fi<FLOWS.length-1&&loadFlow(fi+1,0);
+sel.onchange=()=>loadFlow(+sel.value,0);
+$('spd').onclick=(e)=>{e.stopPropagation(); sp=(sp+1)%SPEEDS.length; $('spd').textContent=SPEEDS[sp][0]; const d=doc(); if(d) d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms');};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); if(e.key==='ArrowUp')$('prev').click(); if(e.key==='ArrowDown')$('next').click();});
+let sx=null; phone.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true}); phone.addEventListener('touchend',e=>{if(sx==null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){go(dx<0?1:-1); e.preventDefault();} sx=null;});
+fit(); addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)).split('/'); const i=FLOWS.findIndex(f=>f.id===h[0]); if(i>=0&&(i!==fi||(+h[1]||1)-1!==si)) loadFlow(i,Math.max(0,(+h[1]||1)-1));});
+const h=decodeURIComponent(location.hash.slice(1)).split('/'); const start=Math.max(0,FLOWS.findIndex(f=>f.id===h[0])); loadFlow(start, Math.max(0,(+h[1]||1)-1));
+</script>
+</body></html>
