@@ -13,7 +13,7 @@ html:has([aria-modal="true"]),html:has([aria-modal="true"]) body{overflow:hidden
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap">
 <style>
 body{margin:0}
-.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E5CBE4;--L:#CAD8FD;--M:#E3E896;--mute:#7C2838;--hair:rgba(69,19,20,.1);
+.ph{--paper:#F5F3EE;--ink:#451314;--ink2:#313131;--on:#FFF7EE;--stone:#FFFFFF;--mist:#E5CBE4;--amber:#F88566;--fam:#7C2838;--sos:#E86F52;--J:#E3E896;--L:#CAD8FD;--M:#E5CBE4;--mute:#7C2838;--hair:rgba(69,19,20,.1);
 width:390px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink)}
 .ph *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
@@ -282,7 +282,7 @@ class Component extends DCLogic {
 renderVals() {
 const self = this;
 const st = this.state || {};
-const J = '#E5CBE4', L = '#CAD8FD', M = '#E3E896';
+const J = '#E3E896', L = '#CAD8FD', M = '#E5CBE4';
 const LIME = 'background: #F5F3EE; color: #451314', CORAL = 'background: #F88566; color: #451314', DARK = 'background: #451314; color: #FFFFFF', WHITE = 'background: #FFFFFF; color: #451314';
 const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
 const budget = st.budget != null ? st.budget : 1400;
