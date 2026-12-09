@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,
 .pick::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:1.8px solid var(--ink);border-bottom:1.8px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .stage{position:fixed;left:0;right:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .phone{position:relative;width:390px;height:844px;transform-origin:top center;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(69,19,20,.18),0 0 0 1px rgba(69,19,20,.08);background:#F5F3EE}
-.phone iframe{position:absolute;inset:0;width:390px;height:844px;border:0;display:block}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;display:block}
 .tap{position:absolute;top:0;bottom:0;z-index:2;cursor:pointer;background:transparent;border:0;padding:0}
 .tap.l{left:0;width:30%}.tap.r{right:0;width:70%}
 .ov{position:relative;width:min(390px,calc(100vw - 16px));margin-top:8px;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(17,18,22,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#FFFFFF;font-size:13px;line-height:18px;pointer-events:none;transition:opacity .2s}
@@ -27,6 +27,8 @@ html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,
 .ov .dots i.on{background:#FFFFFF;width:16px}
 .ov button{pointer-events:auto;flex:none;height:28px;border:0;border-radius:999px;padding:0 10px;font:inherit;font-size:12px;background:rgba(255,255,255,.16);color:#FFFFFF;cursor:pointer}
 .ov.hide{opacity:0}
+body.mob .phone{box-shadow:none}
+body.mob .ov{width:calc(100vw - 16px)}
 </style></head><body>
 <div class="top">
 <button class="nav" id="prev" aria-label="Previous flow">‹</button>
@@ -47,12 +49,13 @@ let fi=0, si=0, sp=1, loaded=null;
 const $=id=>document.getElementById(id);
 const sel=$('sel'), fr=$('fr'), phone=$('phone');
 FLOWS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.id+' · '+f.title;sel.appendChild(o);});
-function fit(){const vw=innerWidth, vh=innerHeight-64-56; const s=Math.min(vw/390,vh/844,1.25); phone.style.transform='scale('+s+')'; phone.style.marginBottom=(844*s-844)+'px'; phone.style.borderRadius=(vw<=430?'0px':'36px'); $('ov').style.width=Math.min(390*s,vw-16)+'px';}
+let PH=844;
+function fit(){const vw=innerWidth, mob=vw<=600; document.body.classList.toggle('mob',mob); let sc; if(mob){sc=vw/390; PH=Math.round((innerHeight-64-56)/sc);}else{PH=844; sc=Math.min(vw/390,(innerHeight-64-56)/844,1.25);} phone.style.height=PH+'px'; fr.style.height=PH+'px'; phone.style.transform='scale('+sc+')'; phone.style.marginBottom=(PH*sc-PH)+'px'; phone.style.borderRadius=mob?'0px':'36px'; $('ov').style.width=mob?'':Math.min(390*sc,vw-16)+'px'; const d=doc(); if(d&&d.documentElement) d.documentElement.style.setProperty('--h',PH+'px');}
 addEventListener('resize',fit);
 function doc(){try{return fr.contentDocument}catch(e){return null}}
-function prep(){const d=doc(); if(!d) return; const st=d.createElement('style'); st.textContent=`html,body{margin:0!important;overflow:hidden!important;background:#F5F3EE!important;width:390px;height:844px}
+function prep(){const d=doc(); if(!d) return; const st=d.createElement('style'); st.textContent=`html,body{margin:0!important;overflow:hidden!important;background:#F5F3EE!important;width:390px;height:var(--h,844px)}
 body>*:not(.wrap){display:none!important}
-.wrap{position:relative!important;display:block!important;width:390px!important;height:844px!important;padding:0!important;margin:0!important;gap:0!important;overflow:hidden}
+.wrap{position:relative!important;display:block!important;width:390px!important;height:var(--h,844px)!important;padding:0!important;margin:0!important;gap:0!important;overflow:hidden}
 .wrap>*:not(.col){display:none!important}
 .col{position:absolute!important;inset:0!important;margin:0!important;display:block!important;transform:translateX(100%);transition:transform var(--dur,380ms) cubic-bezier(.2,.8,.2,1),filter var(--dur,380ms);will-change:transform}
 .col.cur{transform:translateX(0);z-index:2;box-shadow:-12px 0 32px rgba(0,0,0,.12)}
@@ -61,7 +64,8 @@ body>*:not(.wrap){display:none!important}
 .col.cur{visibility:visible;transition:transform var(--dur,380ms) cubic-bezier(.2,.8,.2,1),filter var(--dur,380ms),visibility 0s}
 .col.gone{display:none!important}
 .col>.cap{display:none!important}
-.col>.ph{border-radius:0!important;margin:0!important}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms');}
+.col>.ph{border-radius:0!important;margin:0!important;height:var(--h,844px)!important}
+.col>.ph>*{flex-shrink:0}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px');}
 function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')];
  cols.forEach((c,k)=>{const pos=f.cols.indexOf(k); c.classList.remove('cur','past','gone'); if(pos<0){c.classList.add('gone');return;} if(!anim) c.style.transition='none'; if(pos<si) c.classList.add('past'); else if(pos===si) c.classList.add('cur'); if(!anim){void c.offsetWidth; c.style.transition='';}});
  $('num').textContent=f.id==='3A'||f.id==='3B'? (f.id[1]==='A'?['1A','2A'][si]:['1B','2B','3B'][si]) : String(si+1);
