@@ -150,7 +150,7 @@ button{font-family:inherit;color:inherit}
 .ltl{display:flex;align-items:center;margin:0 16px 16px;position:relative}
 .ltl:before{content:"";position:absolute;left:16px;right:16px;top:50%;height:2px;background:rgba(69,19,20,.2)}
 .ltn{position:relative;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-right:auto}.ltn:last-child{margin-right:0}
-.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 16px 8px}
+.lgrid{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;margin:0 0 8px;scroll-padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}.lgrid::-webkit-scrollbar{display:none}.lgrid .lgt{flex:none;width:240px;min-height:320px;scroll-snap-align:start}
 .lgt{border:0;border-radius:16px;padding:20px 16px;min-height:200px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;font:inherit;color:#451314;cursor:pointer}
 .lgic{display:block;width:64px;height:64px;background:#451314;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .stov{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:390px;transform:translateX(-50%);z-index:60;background:rgba(49,49,49,.6);display:flex;align-items:center;justify-content:center;padding:16px 16px 112px;box-sizing:border-box;overscroll-behavior:contain}
