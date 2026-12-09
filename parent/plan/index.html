@@ -141,7 +141,7 @@ button{font-family:inherit;color:inherit}
 .mcol>.xs{animation:mfade .4s ease-out both}
 .mbar{width:100%;max-width:40px;border-radius:999px;transform-origin:bottom;animation:mgrow .7s cubic-bezier(.2,.7,.2,1) both}
 .mic{display:block;width:32px;height:32px;flex:none;background:#451314;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.mrow{animation:mline .6s ease-out both}
+.mrow{animation:mline .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes mgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes mfade{from{opacity:0}to{opacity:1}}
 @keyframes mline{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
@@ -417,7 +417,7 @@ const cur = folders.find((f) => f.name.toLowerCase() === open) || folders[0];
 const fin = (id) => { const c = cards.find((x) => x.id === id); return c.months ? c.final : c.saved; };
 const jT = fin('jc') + fin('jh') + 4800, lT = fin('lc') + fin('lh') + fin('lf') + 1440, mT = 36200 + 5000 + fin('mh') + 3000 + 899;
 const fHi = Math.max(jT, lT, mT), fLo = Math.min(jT, lT, mT), spread = Math.round((fHi - fLo) / fHi * 100);
-const INF = 1.03; const YRS = { Jordan: [13, '2039'], Leo: [5, '2031'], Maya: [1, '2027'] };
+const INF = 1.03; const YRS = { Jordan: [13, '2039'], Leo: [5, '2031'], Maya: [4, '2030'] };
 const nomMax = Math.max(...[['Jordan', jT], ['Leo', lT], ['Maya', mT]].map(([n, v]) => v * Math.pow(INF, YRS[n][0])));
 const fair = [['Jordan', jT, J], ['Leo', lT, L], ['Maya', mT, M]].map(([name, v, col]) => { const nom = v * Math.pow(INF, YRS[name][0]); return { name, col: name === 'Maya' ? M : col, when: YRS[name][1], hb: (v / nomMax * 200).toFixed(0) + 'px', hi: ((nom - v) / nomMax * 200).toFixed(0) + 'px', w2: (v / Math.max(jT, lT, mT) * 100).toFixed(1) + '%', w: (v / nomMax * 100).toFixed(1) + '%', wi: ((nom - v) / nomMax * 100).toFixed(1) + '%', v: '$' + (v / 1000).toFixed(1) + 'k', nomT: '$' + (nom / 1000).toFixed(1) + 'k' }; });
 const fairNote = 'Same plan, but Jordan’s help lands in 2039, so it costs about ' + Math.round((Math.pow(INF, 13) - 1) * 100) + '% more with inflation.';
@@ -434,7 +434,7 @@ const wfMake = () => { const wfK = st.wf || null; const wvS = st.wv || {}; const
 const WF = [
 { id: 'gift', n: 'Grandparents chip in', hint: 'A monthly gift to college', c: '#FFFFFF', ink: '#451314', icon: MI[1], p: [['amt', 'They give each month', 25, 300, 25, 150, (v) => money(v)]], out: (v) => { const h = v.amt / 2; const j0 = monthsTo('jc', 0), j1 = monthsTo('jc', h), l0 = monthsTo('lc', 0), l1 = monthsTo('lc', h); return { rows: [['Jordan’s college', whenM(j1)], ['Leo’s college', whenM(l1)], ['In a year', money(v.amt * 12)]], note: 'Split between both college funds. Jordan’s is ready ' + dur(j0 - j1) + ' sooner, Leo’s ' + dur(l0 - l1) + ' sooner.' }; } },
 { id: 'job', n: 'Leo gets a job', hint: 'Part-time, after school', c: '#E3E896', ink: '#451314', icon: MI[3], p: [['pay', 'He earns a week', 25, 300, 25, 100, (v) => money(v)], ['keep', 'He saves', 0, 90, 10, 50, (v) => v + '%']], out: (v) => { const mo = v.pay * 52 / 12; const tax = mo * 0.1; const save = (mo - tax) * v.keep / 100; const f0 = monthsTo('lf', 0), f1 = monthsTo('lf', save); return { rows: [['Each month', money(mo)], ['To his car', money(save)], ['Family tax', money(tax)]], note: 'His first car fund is ready by ' + whenM(f1) + ', ' + dur(f0 - f1) + ' sooner.' }; } },
-{ id: 'maya', n: 'Maya’s support ends sooner', hint: 'She’s 21 now', c: '#E5CBE4', ink: '#451314', icon: MI[2], p: [['age', 'Support ends at', 22, 24, 1, 23, (v) => v]], out: (v) => { const yrsL = 24 - v.age; return { rows: [['Last year', String(2027 + (v.age - 22))], ['Each month', money(400)], ['You keep', money(yrsL * 12 * 400)]], note: yrsL ? 'Ending at ' + v.age + ' instead of 24 frees up ' + money(400) + ' a month for ' + yrsL + ' year' + (yrsL > 1 ? 's' : '') + '.' : 'This is the plan today.' }; } },
+{ id: 'maya', n: 'Maya’s support ends sooner', hint: 'She’s 18 now', c: '#E5CBE4', ink: '#451314', icon: MI[2], p: [['age', 'Support ends at', 22, 24, 1, 23, (v) => v]], out: (v) => { const yrsL = 24 - v.age; return { rows: [['Last year', String(2026 + (v.age - 18))], ['Each month', money(400)], ['You keep', money(yrsL * 12 * 400)]], note: yrsL ? 'Ending at ' + v.age + ' instead of 24 frees up ' + money(400) + ' a month for ' + yrsL + ' year' + (yrsL > 1 ? 's' : '') + '.' : 'This is the plan today.' }; } },
 { id: 'boost', n: 'We add to a saving', hint: 'Jordan’s basketball', c: '#F88566', ink: '#451314', icon: MI[0], p: [['e', 'Extra each month', 5, 100, 5, 20, (v) => '+' + money(v)]], out: (v) => { const b0 = monthsTo('jb', 0), b1 = monthsTo('jb', v.e); return { rows: [['Done by', whenM(b1)], ['Sooner by', dur(b0 - b1)], ['You add', money(v.e * b1)]], note: 'Basketball lessons was due ' + whenM(b0) + '.' }; } }
 ];
 const wfC = WF.find((w) => w.id === wfK) || null; const wfV = wfC ? Object.fromEntries(wfC.p.map((q) => [q[0], (wvS[wfC.id] || {})[q[0]] != null ? wvS[wfC.id][q[0]] : q[5]])) : {}; const wfR = wfC ? wfC.out(wfV) : { rows: [], note: '' };
@@ -477,7 +477,7 @@ donutSegs: (() => { let o = 0; return _rows.map((r) => { const mid = (o + r.pctN
 ...o1Vals, ...wfMake(), ...carMake(),
 fair, fairNote, fairText: spread <= 15 ? 'Within ' + spread + '%' : spread + '% apart', fairStyle: spread <= 15 ? LIME : CORAL,
 costSeg: segs(cv, 'cv'), saveSeg: segs(sv, 'sv'),
-costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal).map((r, i) => ({ ...r, d: (0.35 + i * 0.3) + 's', icon: MICF()[i] })),
+costTotal: money(costTotal), costRows: asRows(cv === 'type' ? costByType : costByKid, costTotal).map((r, i) => ({ ...r, d: (i * 0.3) + 's', icon: MICF()[i] })),
 ...(() => { const rows = cv === 'type' ? costByType : costByKid; const mx = Math.max(...rows.map((r) => r.v));
 return { mBars: rows.map((r, i) => ({ t: r.t, icon: MICF()[i], col: r.col, amt: money(r.v), h: Math.max(56, Math.round(r.v / mx * 176)) + 'px', d: (i * 0.3) + 's', dl: (i * 0.3 + 0.3) + 's' })) }; })(),
 saveTotal: money(saveTotal), saveRows: [],
