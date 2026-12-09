@@ -232,8 +232,9 @@ button{font-family:inherit;color:inherit}
 </div>
 
 <div class="sh"><h2>Crunch points</h2><span class="eye">Tap a year</span></div>
+<p class="sm" style="margin: -4px 16px 12px">What your plan costs each month, year by year. The peaks are the years to save ahead for.</p>
 <div class="cd wh">
-<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="sm mute">Tightest year</span><div class="num" style="font-size: 40px; line-height: 48px">{{ peakText }}</div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="sm mute">Most expensive year: {{ peakYrT }}</span><div class="num" style="font-size: 40px; line-height: 48px">{{ peakText }}<span style="font-size: 16px; letter-spacing: 0"> a month</span></div></div></div>
 <div style="position: relative; margin-top: 16px"><div class="chit"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><button onClick="{{ b.pick }}" aria-label="{{ b.yr }}"></button></sc-for></div><svg viewBox="0 0 310 190" style="width: 100%; height: auto; display: block; overflow: visible" aria-label="Monthly cost by year" role="img">
 <path d="{{ ch.line }}" fill="none" stroke="#451314" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
 <sc-for list="{{ ch.pts }}" as="q" hint-placeholder-count="6"><circle cx="{{ q.x }}" cy="{{ q.y }}" r="{{ q.r }}" fill="{{ q.f }}" stroke="#451314" stroke-width="2"></circle><text x="{{ q.x }}" y="{{ q.ly }}" text-anchor="{{ q.a }}" font-size="12" font-weight="{{ q.fw }}" fill="#451314">{{ q.t }}</text></sc-for>
@@ -396,8 +397,8 @@ headStyle: spare < 0 ? CORAL : LIME, canFill: spare >= 25 && behindN > 0, fill,
 gapLine: needTotal > afford ? 'To get every saving on track you would need ' + money(needTotal + ALLOW + TAX) + ' a month in total, ' + money(needTotal - afford) + ' more than now.' : 'You can afford to get every saving on track.',
 whatifs, reset: () => self.setState({ plan: {}, budget: 1400, wi: { maya: false, gift: false } }),
 bars, linePct: Math.min(95, Math.round(budget / 2200 * 100)) + '%',
-peakText: money(peak), peakChip: peak > budget ? peakYr + ' · ' + money(peak - budget) + ' over' : peakYr + ' · covered', peakChipStyle: peak > budget ? CORAL : LIME,
-detailHead: sy.yr + ' · ' + money(sy.total) + ' a month', detailBar: sy.crunch ? '#F88566' : '#451314',
+peakText: money(peak), peakYrT: peakYr, peakChip: peak > budget ? peakYr + ' · ' + money(peak - budget) + ' over' : peakYr + ' · covered', peakChipStyle: peak > budget ? CORAL : LIME,
+detailHead: 'In ' + sy.yr + ', ' + money(sy.total) + ' a month goes to', detailBar: sy.crunch ? '#F88566' : '#451314',
 detailChip: sy.crunch ? money(sy.total - budget) + ' over budget' : 'Within budget', detailChipStyle: sy.crunch ? CORAL : LIME, detailNote: sy.note,
 overText: costTotal > budget ? money(costTotal - budget) + ' over budget' : money(budget - costTotal) + ' under budget', overStyle: costTotal > budget ? CORAL : LIME
 };
