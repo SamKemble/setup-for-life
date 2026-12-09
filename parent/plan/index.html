@@ -230,7 +230,7 @@ button{font-family:inherit;color:inherit}
 <div class="sh" style="padding-top: 24px!important"><span class="sm" style="font-weight: 600">{{ n.k }}</span></div>
 <sc-if value="{{ n.hasTab }}" hint-placeholder-val="{{ false }}"><span style="display: flex; width: fit-content; align-self: flex-start; align-items: center; height: 36px; padding: 0 18px; margin: 0 16px; border-radius: 12px 12px 0 0; background: {{ n.tabBg }}; font-size: 16px; color: #451314">{{ n.tab }}</span></sc-if>
 <div class="cd icard2" style="background: {{ n.bg }}; border-radius: {{ n.rad }}">
-<span style="font-size: 24px; line-height: 32px; font-weight: 300">{{ n.h }}</span>
+<span style="font-size: 24px; line-height: 32px; font-weight: 300; white-space: pre-line">{{ n.h }}</span>
 <span style="font-size: 16px; line-height: 24px">{{ n.b }}</span>
 <button onClick="{{ n.act }}" class="btn" style="align-self: flex-start; {{ n.st }}">{{ n.cta }}</button>
 </div>
@@ -435,7 +435,7 @@ const ringVals = { seg3: [['type', 'By type'], ['kid', 'By kid']].map(([id, t]) 
 const fwd = (() => { const ahead = yrs.slice(1); const base = yrs[0].total; const crunch = ahead.filter((y) => y.total > base); if (!crunch.length) return { fwdBg: '#E3E896', fwdKicker: 'Insight', fwdHead: 'Costs stay at today’s level or lower', fwdBody: 'Nothing to save up for in advance.' }; const buffer = crunch.reduce((a, y) => a + (y.total - base) * 12, 0); const monthsTo = 13; const per = Math.ceil(buffer / monthsTo / 5) * 5; const last = crunch[crunch.length - 1]; const after = ahead[ahead.indexOf(last) + 1]; const yrsT = crunch.length > 1 ? crunch[0].yr + ' to ' + last.yr : last.yr; return { fwdBg: '#E3E896', fwdKicker: 'Insight · save ahead', fwdHead: yrsT + ' is the tight stretch. After that, costs drop' + (after ? ' to ' + money(after.total) + ' a month by ' + after.yr : '') + '.', fwdBody: 'It is a bump, not a new normal. Put an extra ' + money(per) + ' a month aside from now until the end of 2027 and the ' + money(buffer) + ' extra is covered, with no saving cut. After ' + last.yr + ' you can drop back.' }; })();
 const insSt = st.insDone || {};
 const INS = [
-{ k: 'Save ahead', h: fwd.fwdHead.split('.')[0], b: (() => { const m = fwd.fwdBody.match(/extra (\$[\d,]+) a month/); return m ? 'Put ' + m[1] + ' a month aside until the end of 2027 and it’s covered.' : fwd.fwdBody.split('.')[0] + '.'; })(), cta: 'Set up a savings rule', bg: '#E3E896' },
+{ k: 'Save ahead', h: fwd.fwdHead.split('.')[0].replace(' is the tight stretch', '\nis the tight stretch'), b: (() => { const m = fwd.fwdBody.match(/extra (\$[\d,]+) a month/); return m ? 'Put ' + m[1] + ' a month aside until the end of 2027 and it’s covered.' : fwd.fwdBody.split('.')[0] + '.'; })(), cta: 'Set up a savings rule', bg: '#E3E896' },
 { k: 'Goals that need a look', tab: 'Leo', tabBg: '#CAD8FD', h: 'First car fund is behind', b: 'Adding $25 a month gets it there by his 18th.', cta: 'See the plan', go: 'pots', bg: '#FFFFFF' }
 ];
 const ins = INS.map((n, i) => { const d = !n.go && !!insSt[i]; return { ...n, hasTab: !!n.tab, tab: n.tab || '', tabBg: n.tabBg || '', rad: n.tab ? '0 8px 8px 8px' : '8px', cta: d ? 'Done ✓' : n.cta, st: d ? 'background: rgba(69,19,20,.1); color: #451314' : 'background: #451314; color: #FFFFFF', act: () => { if (n.go) { const el = document.getElementById(n.go); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; } self.setState({ insDone: { ...insSt, [i]: !d } }); } }; });

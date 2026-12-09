@@ -151,8 +151,8 @@ button{font-family:inherit;color:inherit}
 .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 16px 8px}
 .lgt{border:0;border-radius:16px;padding:20px 16px;min-height:200px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;font:inherit;color:#451314;cursor:pointer}
 .lgic{display:block;width:64px;height:64px;background:#451314;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.stov{position:absolute;inset:0;z-index:20;background:rgba(49,49,49,.6)}
-.stc{position:absolute;left:16px;right:16px;height:720px;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;color:#451314}
+.stov{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:390px;transform:translateX(-50%);z-index:60;background:rgba(49,49,49,.6);display:flex;align-items:center;justify-content:center;padding:16px 16px 112px;box-sizing:border-box;overscroll-behavior:contain}
+.stc{position:relative;width:100%;min-height:min(560px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;color:#451314}
 .stbars{display:flex;gap:4px}.stbars i{flex:1 1 0;height:4px;border-radius:2px}
 .stx{width:40px;height:40px;border:0;border-radius:50%;background:rgba(69,19,20,.1);color:#451314;font-size:16px;cursor:pointer}
 .stic{display:block;width:160px;height:160px;margin:24px auto 16px;background:#451314;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:stbob 2.4s ease-in-out infinite}
@@ -281,7 +281,7 @@ button{font-family:inherit;color:inherit}
 </div>
 <sc-if value="{{ story.on }}" hint-placeholder-val="{{ false }}">
 <div class="stov">
-<div class="stc" style="background: {{ story.bg }}; top: {{ story.top }}" role="dialog" aria-label="{{ story.t }}">
+<div class="stc" style="background: {{ story.bg }}" role="dialog" aria-modal="true" aria-label="{{ story.t }}">
 <div class="stbars"><sc-for list="{{ story.bars }}" as="sb" hint-placeholder-count="3"><i style="{{ sb.st }}"></i></sc-for></div>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px"><span class="xs" style="font-weight: 600">{{ story.no }} · {{ story.min }}</span><button onClick="{{ story.close }}" aria-label="Close" class="stx">✕</button></div>
 <span class="stic" aria-hidden="true" style="-webkit-mask-image: {{ story.icon }}; mask-image: {{ story.icon }}"></span>
@@ -350,7 +350,7 @@ l6: [['The idea', 'Hand over one thing at a time', 'Start with spending, then sa
 };
 const lessonsSorted = lessons.map((l) => ({ ...l, icon: ICN[LIC[l.id]], bg: LBG[l.id], fade: '1', doneT: l.done ? 'Read ✓' : '', openIt: (e) => { let top = 0; try { const ph = e.currentTarget.closest('.ph'); const sec = e.currentTarget.closest('.lgrid'); top = Math.max(16, sec.getBoundingClientRect().top - ph.getBoundingClientRect().top - 120); } catch (x) {} this.setState({ story: { id: l.id, i: 0, top } }); } })).filter((l) => !l.done || (this.state || {}).prevOpen); const prevN = lessons.filter((l) => l.done).length; const prevOpen = !!(this.state || {}).prevOpen; const prevText = prevOpen ? 'Hide previous reads' : 'See previous reads (' + prevN + ')'; const prevRot = prevOpen ? '180deg' : '0deg'; const togglePrev = () => this.setState({ prevOpen: !prevOpen });
 const lessonsTl = lessons.map((l) => ({ ...l, tlSt: l.done ? 'background: #451314; color: #FFFFFF' : 'background: #FFFFFF; color: #451314; box-shadow: inset 0 0 0 1.5px rgba(69,19,20,.35)' }));
-const sst = st.story; const story = (() => { if (!sst) return { on: false }; const l = lessons.find((x) => x.id === sst.id); const sl = SLIDES[l.id]; const i = sst.i; const last = i === sl.length - 1;
+const sst = st.story; const story = (() => { try { document.documentElement.style.overflow = sst ? 'hidden' : ''; document.body.style.overflow = sst ? 'hidden' : ''; } catch (x) {} if (!sst) return { on: false }; const l = lessons.find((x) => x.id === sst.id); const sl = SLIDES[l.id]; const i = sst.i; const last = i === sl.length - 1;
 return { on: true, top: (sst.top || 16) + 'px', t: l.t, no: l.no, min: l.min, icon: ICN[LIC[l.id]], bg: LBG[l.id], k: sl[i][0], h: sl[i][1], b: sl[i][2], bars: sl.map((_, j) => ({ st: j <= i ? 'background: #451314' : 'background: rgba(69,19,20,.2)' })), close: () => this.setState({ story: null }), prev: () => this.setState({ story: { ...sst, i: Math.max(0, i - 1) } }), prevSt: i === 0 ? 'visibility: hidden' : '', nextT: last ? 'Mark as read' : 'Next', next: () => last ? this.setState({ story: null, done: { ...doneMap, [l.id]: true } }) : this.setState({ story: { ...sst, i: i + 1 } }) }; })();
 const doneN = lessons.filter((l) => l.done).length;
 const age = st.age || 'young';
