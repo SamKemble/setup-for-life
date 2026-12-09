@@ -178,7 +178,7 @@ cur() {
   return Object.assign({
     bm: [true, true, false, false], taken: [false, false], vote: -1, job: -1, goal: 0, tab: 0,
     gold: 4, green: 1,
-    car: 1240, boots: 85, phone: 20, family: 46, card: 12,
+    car: 1240, boots: 85, phone: 20, family: 123, card: 12,
     st: { car: 0, boots: 0, phone: 0, family: 0, card: 0 },
     plus: { car: 0, boots: 0, phone: 0, family: 0, card: 0 },
     picked: null, msg: "", flying: false, landed: false, done: false, glass: "idle", sos: false, amt: 25, son: { car: true, boots: true, phone: false, card: true }, spct: { car: 40, boots: 20, phone: 0, card: 20 }, sphase: "split", splus: null
@@ -355,7 +355,7 @@ renderVals() {
     { id: "phone", name: "New phone", goal: 400, by: "by June 2027", bg: "#DFF53F" }
   ];
   const bigPots = bigDef.map((b) => { const p = Math.min(100, Math.round(s[b.id] / b.goal * 100)); return { name: b.name, sub: p + "% there · " + b.by, amt: fmt(s[b.id]), of: "of " + fmt(b.goal), w: p + "%", bg: b.bg }; });
-  const vb = [{ n: "Pizza night", c: 1 }, { n: "Zoo trip", c: 1 }, { n: "Keep saving", c: 0 }];
+  const vb = [{ n: "Pizza night", c: 2 }, { n: "Summer trip", c: 0 }, { n: "Charity", c: 1 }];
   const votes = vb.map((v, i) => { const c = v.c + (s.vote === i ? 1 : 0); const on = s.vote === i; return { n: v.n, c: c + (c === 1 ? " vote" : " votes"), pick: () => this.setState({ vote: i }), st: "font: inherit; border: 0; min-height: 76px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: #111216; background: " + (on ? "#DFF53F; box-shadow: 0 0 0 3px #FFFFFF" : "#FFFFFF") }; });
   const gs = (s.plus.car + s.plus.boots + s.plus.phone) * 5;
   const parts = [];
