@@ -120,6 +120,7 @@ button{font-family:inherit;color:inherit}
 .prow:first-of-type{margin-top:12px}
 .yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:8px}
 .yrs button{min-height:40px;border:0;border-radius:999px;font:inherit;font-size:12px;cursor:pointer}
+.cbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px;align-items:end}.cbar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:220px;padding:0;border:0;background:none;font:inherit;color:#451314;cursor:pointer}.cval{font-size:12px;line-height:16px;padding:2px 6px;border-radius:999px;white-space:nowrap}.cstk{display:flex;flex-direction:column;width:100%;border-radius:8px;overflow:hidden;gap:2px}.cstk i{display:block;min-height:0}.cyr{font-size:12px;line-height:16px}.clg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px;font-size:12px;line-height:16px;color:#7C2838}.clg span{display:inline-flex;align-items:center;gap:6px}.clg i{width:10px;height:10px;border-radius:3px;display:block}
 .ydet{margin-top:16px;padding-top:16px;border-top:1px solid rgba(69,19,20,.12)}
 .ykids{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;font-size:14px}
 .ykids span{display:flex;align-items:center;gap:8px}.ykids i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(69,19,20,.3)}.ykids b{margin-left:auto;font-weight:600}
@@ -232,14 +233,11 @@ button{font-family:inherit;color:inherit}
 </div>
 
 <div class="sh"><h2>Crunch points</h2><span class="eye">Tap a year</span></div>
-<p class="sm" style="margin: -4px 16px 12px">What your plan costs each month, year by year. The peaks are the years to save ahead for.</p>
+<p class="sm" style="margin: -4px 16px 12px">What you pay each month for the kids, year by year. The tallest bars are the years to save ahead for.</p>
 <div class="cd wh">
 <div style="display: flex; justify-content: space-between; align-items: center"><div><span class="sm mute">Most expensive year: {{ peakYrT }}</span><div class="num" style="font-size: 40px; line-height: 48px">{{ peakText }}<span style="font-size: 16px; letter-spacing: 0"> a month</span></div></div></div>
-<div style="position: relative; margin-top: 16px"><div class="chit"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><button onClick="{{ b.pick }}" aria-label="{{ b.yr }}"></button></sc-for></div><svg viewBox="0 0 310 190" style="width: 100%; height: auto; display: block; overflow: visible" aria-label="Monthly cost by year" role="img">
-<path d="{{ ch.line }}" fill="none" stroke="#451314" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-<sc-for list="{{ ch.pts }}" as="q" hint-placeholder-count="6"><circle cx="{{ q.x }}" cy="{{ q.y }}" r="{{ q.r }}" fill="{{ q.f }}" stroke="#451314" stroke-width="2"></circle><text x="{{ q.x }}" y="{{ q.ly }}" text-anchor="{{ q.a }}" font-size="12" font-weight="{{ q.fw }}" fill="#451314">{{ q.t }}</text></sc-for>
-</svg></div>
-<div class="yrl"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><span style="{{ b.lblSt }}">{{ b.label }}</span></sc-for></div>
+<div class="cbars"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="6"><button class="cbar" onClick="{{ b.pick }}" aria-label="{{ b.aria }}"><span class="cval" style="{{ b.amtStyle }}">{{ b.amt }}</span><span class="cstk" style="height: {{ b.h }}; {{ b.outline }}"><i style="flex: {{ b.x }} 0 0; background: #451314"></i><i style="flex: {{ b.m }} 0 0; background: #E5CBE4"></i><i style="flex: {{ b.l }} 0 0; background: #CAD8FD"></i><i style="flex: {{ b.j }} 0 0; background: #E3E896"></i></span><span class="cyr" style="{{ b.lblSt }}">{{ b.label }}</span></button></sc-for></div>
+<div class="clg"><span><i style="background: #E3E896"></i>Jordan</span><span><i style="background: #CAD8FD"></i>Leo</span><span><i style="background: #E5CBE4"></i>Maya</span><span><i style="background: #451314"></i>Family tax</span><span><i style="background: #F88566; border-radius: 999px"></i>More than today</span></div>
 <div class="ydet">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 20px; line-height: 28px">{{ detailHead }}</span></div>
 <div class="ktiles"><sc-for list="{{ ch.kids }}" as="k" hint-placeholder-count="4"><div style="background: {{ k.c }}; color: {{ k.fg }}"><span class="sm">{{ k.n }}</span><span class="num" style="font-size: 24px; line-height: 32px">{{ k.v }}</span></div></sc-for></div>
@@ -383,8 +381,8 @@ if (total > peak) { peak = total; peakYr = y.yr; }
 return { ...y, j, l, m, total };
 }).map((y, i, a) => ({ ...y, crunch: i > 0 && y.total > a[0].total }));
 const bars = yrs.map((y, i) => ({ yr: y.yr, label: y.label, j: y.j, l: y.l, m: y.m, x: y.x,
-amt: '$' + (y.total / 1000).toFixed(1) + 'k', amtStyle: y.crunch ? 'background: #F88566; font-weight: 600' : 'color: #7C2838',
-h: Math.max(8, Math.round(y.total / 2200 * 100)) + '%', outline: i === sel ? 'outline: 2px solid #451314; outline-offset: 3px' : '',
+amt: '$' + (y.total / 1000).toFixed(1) + 'k', aria: y.label + ', ' + money(y.total) + ' a month', amtStyle: y.crunch ? 'background: #F88566; color: #451314; font-weight: 600' : 'color: #7C2838',
+h: Math.max(8, Math.round(y.total / 1800 * 170)) + 'px', outline: i === sel ? 'outline: 2px solid #451314; outline-offset: 2px' : '',
 labelStyle: i === sel ? 'font-weight: 600' : 'color: #7C2838', on: i === sel, lblSt: i === sel ? 'font-weight: 600; color: #451314' : 'color: #7C2838', yrSt: i === sel ? 'background: #451314; color: #FFFFFF' : (y.crunch ? 'background: #F88566; color: #451314' : 'background: rgba(69,19,20,.06); color: #451314'), pick: () => self.setState({ sel: i }) }));
 const CH = (() => { const W = 310, H = 150, top = 26, mx = 2200; const X = (i) => 8 + i * ((W - 16) / (yrs.length - 1)); const Yv = (v) => top + H - Math.min(v, mx) / mx * H; const pts = yrs.map((y, i) => ({ x: X(i).toFixed(1), y: Yv(y.total).toFixed(1), r: i === sel ? 7 : 5, f: i === sel ? '#451314' : (y.crunch ? '#F88566' : '#FFFFFF'), ly: (Yv(y.total) - 14).toFixed(1), t: '$' + (y.total / 1000).toFixed(1) + 'k', a: i === 0 ? 'start' : (i === yrs.length - 1 ? 'end' : 'middle'), fw: i === sel ? '600' : '400' })); const line = 'M' + pts.map((p) => p.x + ' ' + p.y).join(' L'); const area = line + ' L' + pts[pts.length - 1].x + ' ' + (top + H) + ' L' + pts[0].x + ' ' + (top + H) + ' Z'; const by = Yv(budget).toFixed(1); const sy0 = yrs[sel]; return { pts, line, area, by, bty: (Yv(budget) - 6).toFixed(1), kids: [['Jordan', sy0.j, J], ['Leo', sy0.l, L], ['Maya', sy0.m, M], ['Family tax', sy0.x, '#451314']].map(([n, v, c]) => ({ n, v: money(v), c, fg: c === '#451314' ? '#F5F3EE' : '#451314' })) }; })();
 const sy = yrs[sel];
