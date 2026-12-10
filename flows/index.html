@@ -71,13 +71,14 @@ body>*:not(.wrap){display:none!important}
 .col>.ph>*{flex-shrink:0}
 .col>.ph{position:relative}
 [data-hs]{cursor:pointer}
+*{-webkit-tap-highlight-color:transparent}
 .mrow2,.acc,.chip,.gt,.seg>div,.sw,.step{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mrow2,.acc,.chip,.gt,.seg>div{transition:box-shadow .15s,background-color .15s,color .15s}
 .sw,.sw i{transition:background-color .2s,left .2s}
 .sw.off{background:rgba(69,19,20,.2)!important}
 .sw.off i{left:3px!important}
-@keyframes cfall{0%{transform:translateY(var(--fy)) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(0) rotate(var(--fr));opacity:.95}}
-.cfrun i{animation:cfall var(--fd) cubic-bezier(.2,.6,.3,1) var(--fdl) both}
+@keyframes cburst{0%{transform:translate(var(--sx),var(--sy)) rotate(0) scale(.6);opacity:1;animation-timing-function:cubic-bezier(.05,.9,.25,1)}22%{transform:translate(0,0) rotate(calc(var(--fr) * .3)) scale(1);opacity:1;animation-timing-function:cubic-bezier(.45,0,.9,.6)}35%{opacity:1}100%{transform:translate(var(--dx2),var(--dy2)) rotate(var(--fr)) scale(1);opacity:0}}
+.cfrun i{animation:cburst 1.5s linear var(--fdl) both}
 .ph>.hsbox{position:absolute!important;z-index:50!important;border-radius:12px}
 .hsflash{outline:3px solid rgba(24,119,242,.9)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(24,119,242,.25)!important;transition:none}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px'); d.querySelectorAll('.wrap>.col').forEach(c=>{c.dataset.orig=c.innerHTML;});}
 function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')];
@@ -152,7 +153,7 @@ function doSync(){const f=FLOWS[fi]; const fn=SYNC[f.id]; const d=doc(); if(!fn|
  cols.forEach((c,k)=>{if(k<=curCol||!f.cols.includes(k)) return; let h=c.dataset.orig; (R[k]||[]).forEach(([a,b])=>{h=a instanceof RegExp?h.replace(a,b):h.split(a).join(b);}); if(c.innerHTML!==h) c.innerHTML=h;});}
 function setSlider(sl,clientX){const r=sl.getBoundingClientRect(); let p=Math.round(Math.min(1,Math.max(0,(clientX-r.left)/r.width))*20)*5; const ph=sl.closest('.ph');
  sl.querySelector('.sl12f').style.width=p+'%'; sl.querySelector('.sl12k').style.left=p+'%'; const pc=ph.querySelector('.pct12'); if(pc) pc.textContent=p+'%'; const pl=ph.querySelector('.pot12l'); if(pl) pl.textContent='To the pot at '+p+'%'; const v=10*p/100; const pv=ph.querySelector('.pot12v'); if(pv) pv.textContent='$'+(Number.isInteger(v)?v:v.toFixed(2));}
-function confetti(){const d=doc(); if(!d) return; const c=d.querySelector('.wrap>.col.cur'); if(!c) return; c.querySelectorAll('.ph>[aria-hidden="true"]').forEach(box=>{const is=box.querySelectorAll('i'); if(is.length<8) return; box.classList.remove('cfrun'); is.forEach(i=>{const top=parseFloat(i.style.top)||0; i.style.setProperty('--fy',(-top-60-Math.random()*120)+'px'); i.style.setProperty('--fr',(Math.random()*720-360)+'deg'); i.style.setProperty('--fd',(900+Math.random()*900)+'ms'); i.style.setProperty('--fdl',(Math.random()*450)+'ms');}); void box.offsetWidth; box.classList.add('cfrun');});}
+function confetti(){const d=doc(); if(!d) return; const c=d.querySelector('.wrap>.col.cur'); if(!c) return; c.querySelectorAll('.ph>[aria-hidden="true"]').forEach(box=>{const is=box.querySelectorAll('i'); if(is.length<8) return; box.classList.remove('cfrun'); const ph=box.closest('.ph'); const cx=195, cy=(ph.offsetHeight||844)/2; is.forEach(i=>{const L=parseFloat(i.style.left)||0, T=parseFloat(i.style.top)||0; i.style.setProperty('--sx',(cx-L)+'px'); i.style.setProperty('--sy',(cy-T)+'px'); i.style.setProperty('--dx2',(Math.random()*80-40)+'px'); i.style.setProperty('--dy2',(200+Math.random()*80)+'px'); i.style.setProperty('--fr',(Math.random()*1440-720)+'deg'); i.style.setProperty('--fdl',(Math.random()*120)+'ms');}); void box.offsetWidth; box.classList.add('cfrun');});}
 function liveSpec(){const L=FLOWS[fi].live; return L?L[String(si)]:null;}
 let liveTimer=null;
 function startLive(sp){clearInterval(liveTimer); let started=false, finished=false, t0=Date.now();
