@@ -76,8 +76,10 @@ body>*:not(.wrap){display:none!important}
 .sw,.sw i{transition:background-color .2s,left .2s}
 .sw.off{background:rgba(69,19,20,.2)!important}
 .sw.off i{left:3px!important}
+@keyframes cfall{0%{transform:translateY(var(--fy)) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(0) rotate(var(--fr));opacity:.95}}
+.cfrun i{animation:cfall var(--fd) cubic-bezier(.2,.6,.3,1) var(--fdl) both}
 .ph>.hsbox{position:absolute!important;z-index:50!important;border-radius:12px}
-.hsflash{outline:3px solid rgba(24,119,242,.9)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(24,119,242,.25)!important;transition:none}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px');}
+.hsflash{outline:3px solid rgba(24,119,242,.9)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(24,119,242,.25)!important;transition:none}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px'); d.querySelectorAll('.wrap>.col').forEach(c=>{c.dataset.orig=c.innerHTML;});}
 function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')];
  cols.forEach((c,k)=>{const pos=f.cols.indexOf(k); c.classList.remove('cur','past','gone'); if(pos<0){c.classList.add('gone');return;} if(!anim) c.style.transition='none'; if(pos<si) c.classList.add('past'); else if(pos===si) c.classList.add('cur'); if(!anim){void c.offsetWidth; c.style.transition='';}});
  $('num').textContent=f.id==='3A'||f.id==='3B'? (f.id[1]==='A'?['1A','2A'][si]:['1B','2B','3B'][si]) : String(si+1);
@@ -86,7 +88,7 @@ function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const col
  $('cap').innerHTML= lead ? '<span class="who" style="color:'+col+'">'+esc(st.slice(0,lead.length).replace(/^Parent$/,'Parent'))+'</span>'+esc(st.slice(lead.length)) : '<span class="who" style="color:'+col+'">'+esc(who)+'</span> · '+esc(st);
  $('dots').innerHTML=f.steps.map((_,k)=>'<i class="'+(k===si?'on':'')+'"></i>').join('');
  $('prev').disabled=fi===0; $('next').disabled=fi===FLOWS.length-1; sel.value=fi;
- history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1)); fitCols(); markHS();}
+ history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1)); fitCols(); markHS(); confetti();}
 
 function fitCols(){const d=doc(); if(!d) return; d.querySelectorAll('.wrap>.col>.ph').forEach(ph=>{ph.style.zoom=''; ph.style.removeProperty('height'); ph.style.removeProperty('margin-left'); const need=ph.scrollHeight; if(need>PH+1){const z=PH/need; ph.style.zoom=z; ph.style.setProperty('height',(PH/z)+'px','important'); ph.style.setProperty('margin-left',((390-390*z)/2/z)+'px','important');}});}
 function curPh(){const d=doc(); if(!d) return null; const c=d.querySelector('.wrap>.col.cur'); return c?c.querySelector('.ph'):null;}
@@ -98,7 +100,8 @@ function markHS(){const d=doc(); if(!d) return; d.querySelectorAll('[data-hs]').
 function flash(){const d=doc(); if(!d) return; const t=d.querySelector('[data-hs]'); if(!t||t.classList.contains('ph')) return; t.classList.add('hsflash'); setTimeout(()=>t.classList.remove('hsflash'),650);}
 let wired=null;
 function wire(){const d=doc(); if(!d||wired===d) return; wired=d; d.addEventListener('click',e=>{const t=e.target; if(!t.closest('.col.cur')) return;
- const opt=t.closest('.mrow2,.acc,.chip,.gt,.seg>div'); if(opt){const key=opt.parentElement.matches('.seg')?null:[...opt.classList].find(c=>['mrow2','acc','chip','gt'].includes(c)); [...opt.parentElement.children].forEach(s=>{if(!key||s.classList.contains(key)) s.classList.remove('on');}); opt.classList.add('on'); return;}
+ const opt=t.closest('.mrow2,.acc,.chip,.gt,.seg>div'); if(opt){const key=opt.parentElement.matches('.seg')?null:[...opt.classList].find(c=>['mrow2','acc','chip','gt'].includes(c)); [...opt.parentElement.children].forEach(s=>{if(!key||s.classList.contains(key)) s.classList.remove('on');}); opt.classList.add('on'); const tk=opt.parentElement.querySelector('.tk'); if(tk&&!opt.contains(tk)) opt.insertBefore(tk,opt.firstChild);
+ const cr=CARRY[FLOWS[fi].id]; if(cr&&si===cr.from&&opt.matches(cr.pick)){const cols=[...d.querySelectorAll('.wrap>.col')]; cr.apply(d,cols,opt); markHS();} return;}
  const sw=t.closest('.sw'); if(sw){sw.classList.toggle('off'); return;}
  if(t.closest('.step')) return;
  const hs=t.closest('[data-hs]'); if(hs) go(1); else flash();},true);}
@@ -111,6 +114,13 @@ function showCard(nfi,nsi,then){const f=FLOWS[nfi]; const COL={Maya:'#F2B8EE',Pa
  $('cardT').innerHTML= lead ? '<span class="who" style="color:'+COL[who]+'">'+esc(st.slice(0,lead.length))+'</span>'+esc(st.slice(lead.length)) : '<span class="who" style="color:'+COL[who]+'">'+esc(who)+'</span> · '+esc(st);
  const c=$('card'); let done=false; const end=()=>{if(done) return; done=true; clearTimeout(cardTimer); c.onclick=null; then(); setTimeout(()=>c.classList.remove('on'),120);};
  c.classList.add('on'); c.onclick=end; cardTimer=setTimeout(end,1600);}
+
+const CARRY={'2':{from:0,pick:'.gt',apply:(d,cols,el)=>{const lab=[...el.querySelectorAll('span')].filter(x=>!x.classList.contains('tk')&&!x.classList.contains('ico')).pop(); const lines=(lab?lab.innerText||lab.textContent:'').replace(/\n/g,' ').trim(); const kid=['Maya','Leo','Jordan'].find(k=>lines.startsWith(k)); if(!kid) return; const goal=lines.slice(kid.length).trim()||'goal'; const ic=el.querySelector('.ico'); const icc=ic?[...ic.classList].find(c=>c!=='ico'):'grad';
+  cols.forEach((c,k)=>{if(k===0) return; let h=c.dataset.orig; h=h.split('Maya’s College fund').join(kid+'’s '+goal).split('gift/maya').join('gift/'+kid.toLowerCase()).split('Maya’s spring semester starts in January. Anything towards books helps.').join('Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.').split('ico grad').join('ico '+icc);
+   if(kid!=='Maya'){h=h.split('It’s going on my books.').join('It’s going towards my '+goal.toLowerCase()+'.').split('from her app, on the app she picks').join('from his app, on the app he picks').replace(/Maya/g,kid).replace(/>M</g,'>'+kid[0]+'<');} c.innerHTML=h;});
+  const F2=FLOWS[fi]; F2.steps0=F2.steps0||F2.steps.slice(); F2.steps=F2.steps0.map((t,k)=>k===0?t:t.replace(/Maya/g,kid));
+  const n=cols[0].querySelector('.ph'); if(n){[...n.querySelectorAll('span')].forEach(sp=>{if(sp.textContent.startsWith('Maya’s spring semester')||sp.textContent.startsWith('Anything towards')) sp.textContent='Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.';});}}}};
+function confetti(){const d=doc(); if(!d) return; const c=d.querySelector('.wrap>.col.cur'); if(!c) return; c.querySelectorAll('.ph>[aria-hidden="true"]').forEach(box=>{const is=box.querySelectorAll('i'); if(is.length<8) return; box.classList.remove('cfrun'); is.forEach(i=>{const top=parseFloat(i.style.top)||0; i.style.setProperty('--fy',(-top-60-Math.random()*120)+'px'); i.style.setProperty('--fr',(Math.random()*720-360)+'deg'); i.style.setProperty('--fd',(900+Math.random()*900)+'ms'); i.style.setProperty('--fdl',(Math.random()*450)+'ms');}); void box.offsetWidth; box.classList.add('cfrun');});}
 function liveSpec(){const L=FLOWS[fi].live; return L?L[String(si)]:null;}
 let liveTimer=null;
 function startLive(sp){clearInterval(liveTimer); let started=false, finished=false, t0=Date.now();
