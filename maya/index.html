@@ -485,7 +485,7 @@ renderVals() {
     sosCancel: () => this.setState({ sosStep: "idle" }),
     sosGo: () => this.setState({ sosStep: "done" })
   };
-  const own = ["car", "trip"], tagP = (p) => ({ ...p, avOwn: own.includes(p.id), avLock: p.id === "col" || p.id === "inv", avPar: p.id === "home", when: ({ col: "In your name · Jun 2027", inv: "In your name · Jun 2027", home: "From Mum and Dad · 2030" })[p.id] || p.when });
+  const own = ["car", "trip"], tagP = (p) => ({ ...p, avOwn: own.includes(p.id), avLock: p.id === "col" || p.id === "inv" || p.id === "home", avPar: false, when: ({ col: "In your name · Jun 2027", inv: "In your name · Jun 2027", home: "In your name · 2030" })[p.id] || p.when });
   R.ownPots = R.nearPots.filter((p) => own.includes(p.id)).map(tagP);
   R.forPots = R.nearPots.filter((p) => !own.includes(p.id)).concat(R.longPots).map(tagP);
   return R;
