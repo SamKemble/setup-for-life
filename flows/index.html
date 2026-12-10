@@ -76,7 +76,7 @@ function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const col
  $('dots').innerHTML=f.steps.map((_,k)=>'<i class="'+(k===si?'on':'')+'"></i>').join('');
  $('prev').disabled=fi===0; $('next').disabled=fi===FLOWS.length-1; sel.value=fi;
  history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1));}
-function loadFlow(i,step){fi=i; si=step||0; const f=FLOWS[fi]; const src='boards/flow-'+f.board+'.html';
+function loadFlow(i,step){fi=i; si=step||0; const f=FLOWS[fi]; const src='/flows/boards/flow-'+f.board+'.html';
  if(loaded===src){render(false);return;}
  fr.onload=()=>{loaded=src; prep(); render(false);}; fr.src=src;}
 function go(d){const f=FLOWS[fi]; const n=si+d; if(n<0){ if(fi>0) loadFlow(fi-1,FLOWS[fi-1].steps.length-1); return;} if(n>=f.steps.length){ if(fi<FLOWS.length-1) loadFlow(fi+1,0); return;} si=n; render(true);}
