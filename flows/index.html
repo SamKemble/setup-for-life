@@ -88,7 +88,7 @@ function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const col
  $('cap').innerHTML= lead ? '<span class="who" style="color:'+col+'">'+esc(st.slice(0,lead.length).replace(/^Parent$/,'Parent'))+'</span>'+esc(st.slice(lead.length)) : '<span class="who" style="color:'+col+'">'+esc(who)+'</span> · '+esc(st);
  $('dots').innerHTML=f.steps.map((_,k)=>'<i class="'+(k===si?'on':'')+'"></i>').join('');
  $('prev').disabled=fi===0; $('next').disabled=fi===FLOWS.length-1; sel.value=fi;
- history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1)); fitCols(); markHS(); confetti();}
+ history.replaceState(null,'','#'+encodeURIComponent(f.id)+'/'+(si+1)); doSync(); fitCols(); markHS(); confetti(); setBar();}
 
 function fitCols(){const d=doc(); if(!d) return; d.querySelectorAll('.wrap>.col>.ph').forEach(ph=>{ph.style.zoom=''; ph.style.removeProperty('height'); ph.style.removeProperty('margin-left'); const need=ph.scrollHeight; if(need>PH+1){const z=PH/need; ph.style.zoom=z; ph.style.setProperty('height',(PH/z)+'px','important'); ph.style.setProperty('margin-left',((390-390*z)/2/z)+'px','important');}});}
 function curPh(){const d=doc(); if(!d) return null; const c=d.querySelector('.wrap>.col.cur'); return c?c.querySelector('.ph'):null;}
@@ -99,11 +99,15 @@ function markHS(){const d=doc(); if(!d) return; d.querySelectorAll('[data-hs]').
  const els=[...ph.querySelectorAll('*')].filter(e=>e.textContent.trim()===h.t); const leaf=els.find(e=>![...e.children].some(c=>c.textContent.trim()===h.t))||els[0]; let t=els.find(e=>/(^|\s)(cta|mcta|lcta|jcta)(\s|$)/.test(e.className))||leaf; if(t) t.setAttribute('data-hs','1');}
 function flash(){const d=doc(); if(!d) return; const t=d.querySelector('[data-hs]'); if(!t||t.classList.contains('ph')) return; t.classList.add('hsflash'); setTimeout(()=>t.classList.remove('hsflash'),650);}
 let wired=null;
-function wire(){const d=doc(); if(!d||wired===d) return; wired=d; d.addEventListener('click',e=>{const t=e.target; if(!t.closest('.col.cur')) return;
- const opt=t.closest('.mrow2,.acc,.chip,.gt,.seg>div'); if(opt){const key=opt.parentElement.matches('.seg')?null:[...opt.classList].find(c=>['mrow2','acc','chip','gt'].includes(c)); [...opt.parentElement.children].forEach(s=>{if(!key||s.classList.contains(key)) s.classList.remove('on');}); opt.classList.add('on'); const tk=opt.parentElement.querySelector('.tk'); if(tk&&!opt.contains(tk)) opt.insertBefore(tk,opt.firstChild);
- const cr=CARRY[FLOWS[fi].id]; if(cr&&si===cr.from&&opt.matches(cr.pick)){const cols=[...d.querySelectorAll('.wrap>.col')]; cr.apply(d,cols,opt); markHS();} return;}
+function wire(){const d=doc(); if(!d||wired===d) return; wired=d; let drag=null; d.addEventListener('pointerdown',e=>{const sl=e.target.closest('.sl12'); if(sl&&sl.closest('.col.cur')){drag=sl; setSlider(sl,e.clientX); e.preventDefault();}},true); d.addEventListener('pointermove',e=>{if(drag) setSlider(drag,e.clientX);},true); d.addEventListener('pointerup',()=>{drag=null;},true);
+ d.addEventListener('click',e=>{const t=e.target; if(!t.closest('.col.cur')) return;
+ const opt=t.closest('.mrow2,.acc,.acc13,.chip,.gt,.seg>div'); if(opt){const key=opt.parentElement.matches('.seg')?null:[...opt.classList].find(c=>['mrow2','acc','acc13','chip','gt'].includes(c)); [...opt.parentElement.children].forEach(s=>{if(!key||s.classList.contains(key)) s.classList.remove('on');}); opt.classList.add('on'); const tk=opt.parentElement.querySelector('.tk'); if(tk&&!opt.contains(tk)) opt.insertBefore(tk,opt.firstChild);
+ if(opt.classList.contains('chip')&&/^\$\d+$/.test(opt.textContent.trim())){const big=opt.closest('.ph').querySelector('.big'); if(big&&big.firstChild) big.firstChild.nodeValue=opt.textContent.trim();}
+ doSync(); setBar(); return;}
+ const stp=t.closest('.step'); if(stp){const big=stp.parentElement.querySelector('.big'); if(big&&big.firstChild){let v=parseInt(big.firstChild.nodeValue.replace(/\D/g,''))||0; v=Math.max(5,v+(stp.textContent.includes('+')?5:-5)); big.firstChild.nodeValue='$'+v; const ph=stp.closest('.ph'); ph.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent.trim()==='$'+v));} doSync(); return;}
+ if(t.closest('.sl12')) return;
  const sw=t.closest('.sw'); if(sw){sw.classList.toggle('off'); return;}
- if(t.closest('.step')) return;
+
  const hs=t.closest('[data-hs]'); if(hs) go(1); else flash();},true);}
 
 
@@ -115,11 +119,39 @@ function showCard(nfi,nsi,then){const f=FLOWS[nfi]; const COL={Maya:'#F2B8EE',Pa
  const c=$('card'); let done=false; const end=()=>{if(done) return; done=true; clearTimeout(cardTimer); c.onclick=null; then(); setTimeout(()=>c.classList.remove('on'),120);};
  c.classList.add('on'); c.onclick=end; cardTimer=setTimeout(end,1600);}
 
-const CARRY={'2':{from:0,pick:'.gt',apply:(d,cols,el)=>{const lab=[...el.querySelectorAll('span')].filter(x=>!x.classList.contains('tk')&&!x.classList.contains('ico')).pop(); const lines=(lab?lab.innerText||lab.textContent:'').replace(/\n/g,' ').trim(); const kid=['Maya','Leo','Jordan'].find(k=>lines.startsWith(k)); if(!kid) return; const goal=lines.slice(kid.length).trim()||'goal'; const ic=el.querySelector('.ico'); const icc=ic?[...ic.classList].find(c=>c!=='ico'):'grad';
-  cols.forEach((c,k)=>{if(k===0) return; let h=c.dataset.orig; h=h.split('Maya’s College fund').join(kid+'’s '+goal).split('gift/maya').join('gift/'+kid.toLowerCase()).split('Maya’s spring semester starts in January. Anything towards books helps.').join('Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.').split('ico grad').join('ico '+icc);
-   if(kid!=='Maya'){h=h.split('It’s going on my books.').join('It’s going towards my '+goal.toLowerCase()+'.').split('from her app, on the app she picks').join('from his app, on the app he picks').replace(/Maya/g,kid).replace(/>M</g,'>'+kid[0]+'<');} c.innerHTML=h;});
-  const F2=FLOWS[fi]; F2.steps0=F2.steps0||F2.steps.slice(); F2.steps=F2.steps0.map((t,k)=>k===0?t:t.replace(/Maya/g,kid));
-  const n=cols[0].querySelector('.ph'); if(n){[...n.querySelectorAll('span')].forEach(sp=>{if(sp.textContent.startsWith('Maya’s spring semester')||sp.textContent.startsWith('Anything towards')) sp.textContent='Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.';});}}}};
+
+const T=(el)=>el?el.textContent.trim():'';
+const SYNC={
+ '1':(cols)=>{const r=T(cols[1].querySelector('.mrow2.on'))||'Getting home safe'; const M={'Getting home safe':['getting home safe','Mum and Dad know you’re getting home. Text them when you’re back.','Uber home'],'Food or water':['food or water','Mum and Dad know you needed food. Text them when you’re sorted.','Grocery store'],'Phone or charger':['a phone or charger','Mum and Dad know your phone needed sorting. Text them when you can.','Phone charger'],'Health':['her health','Mum and Dad know it’s about your health. Call them when you can.','Pharmacy'],'Something else':['an emergency','Mum and Dad know you needed help. Text them when you can.','Card payment']}; const v=M[r]||M['Getting home safe'];
+  return {2:[['Mum and Dad know you’re getting home. Text them when you’re back.',v[1]]],3:[['for getting home safe','for '+v[0]]],4:[['Getting home safe',r],['Uber home',v[2]]]};},
+ '2':(cols,f)=>{const g=cols[0].querySelector('.gt.on'); const lab=g?[...g.querySelectorAll('span')].filter(x=>!x.classList.contains('tk')&&!x.classList.contains('ico')).pop():null; const line=lab?(lab.innerText||lab.textContent).replace(/\n/g,' ').trim():'Maya College fund';
+  let kid=['Maya','Leo','Jordan'].find(k=>line.startsWith(k)); let goal=kid?line.slice(kid.length).trim():'College fund'; if(!kid){kid='Maya';goal='College fund';} const ic=g&&g.querySelector('.ico')?[...g.querySelector('.ico').classList].find(c=>c!=='ico'):'grad';
+  const amt=T(cols[1].querySelector('.chip.on'))||'$50'; const am=/^\$\d+$/.test(amt)?amt:'$50';
+  const note=kid==='Maya'&&goal==='College fund'?'Maya’s spring semester starts in January. Anything towards books helps.':'Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.';
+  cols[0].querySelectorAll('span').forEach(sp=>{if(sp.textContent.startsWith('Maya’s spring semester')||sp.textContent.startsWith('Anything towards')) sp.textContent=note;});
+  const base=[['Maya’s College fund',kid+'’s '+goal],['gift/maya','gift/'+kid.toLowerCase()],['Maya’s spring semester starts in January. Anything towards books helps.',note],['ico grad','ico '+ic]];
+  const who=kid==='Maya'?[]:[['It’s going on my books.','It’s going towards my '+goal.toLowerCase()+'.'],['from her app, on the app she picks','from his app, on the app he picks'],[/Maya/g,kid],['>M<','>'+kid[0]+'<']];
+  f.steps0=f.steps0||f.steps.slice(); f.steps=f.steps0.map((t,k)=>k===0||kid==='Maya'?t:t.replace(/Maya/g,kid));
+  return {1:base.concat(who),2:base.concat([['$50 is on its way','$'+am.slice(1)+' is on its way']],who),3:base.concat(who)};},
+ '4':(cols)=>{const A=parseInt(T(cols[0].querySelector('.big')).replace(/\D/g,''))||25; const acc=T(cols[0].querySelector('.acc.on .rad')?.parentElement)||'Joint account';
+  const months=Math.max(1,Math.round(19*25/A)); const dt=new Date(2027,0+months,1); const lab=dt.toLocaleString('en-GB',{month:'short'}).slice(0,3)+' '+dt.getFullYear();
+  cols[0].querySelectorAll('.lbl').forEach(l=>{if(l.textContent.trim()==='Reaches $3,000'){const n=l.nextElementSibling; if(n) n.textContent=lab;}});
+  return {1:[['$25','$'+A],['Joint account',acc]],2:[['$25','$'+A],['Aug 2028',lab]]};},
+ '5':(cols)=>{const A=parseInt(T(cols[0].querySelector('.big')).replace(/\D/g,''))||10; const acc=T(cols[0].querySelector('.acc.on .rad')?.parentElement)||'Joint account';
+  return {1:[['$10','$'+A],['Joint account',acc]],2:[['$10 is in','$'+A+' is in']]};},
+ '6':(cols,f)=>{const c=T(cols[0].querySelector('.chip.on')); const age=c==='Her 21st'?'21st':'18th';
+  cols[0].querySelectorAll('span').forEach(sp=>{if(/Happy (18|21)st|Happy 18th/.test(sp.textContent)&&sp.children.length===0) sp.textContent=sp.textContent.replace(/Happy (18th|21st)/,'Happy '+age);});
+  f.steps0=f.steps0||f.steps.slice(); f.steps=f.steps0.map(t=>t.replace('18th',age));
+  return {1:[['Happy 18th',`Happy ${age}`]],2:[['Happy 18th',`Happy ${age}`]]};},
+ '10':(cols)=>{const c=T(cols[1].querySelector('.chip.on'))||'3 months'; const M={'1 month':['Paused until 1 March','No payment in February. It starts again on its own.','Sep 2028','Paused until March'],'3 months':['Paused until 1 May','No payments in February, March or April. It starts again on its own.','Nov 2028','Paused until May'],'Until I restart':['Paused','No payments until you restart it.','Later','Paused for now']}; const v=M[c]||M['3 months'];
+  cols[1].querySelectorAll('.lbl').forEach(l=>{if(l.textContent.trim()==='Now reaches it'){const n=l.nextElementSibling; if(n) n.textContent=v[2];}});
+  return {2:[['Paused until 1 May',v[0]],['No payments in February, March or April. It starts again on its own.',v[1]],['Nov 2028',v[2]]],3:[['Paused until May',v[3]]]};},
+ '13':(cols)=>{const r=T(cols[1].querySelector('.acc13.on')); return r.startsWith('Raise')?{2:[['$4 more, just for this week.','Your limit is now $55 a week.']]}:{};}
+};
+function doSync(){const f=FLOWS[fi]; const fn=SYNC[f.id]; const d=doc(); if(!fn||!d) return; const cols=[...d.querySelectorAll('.wrap>.col')]; if(!cols.length||!cols[0].dataset.orig) return; const R=fn(cols,f)||{}; const curCol=f.cols[si];
+ cols.forEach((c,k)=>{if(k<=curCol||!f.cols.includes(k)) return; let h=c.dataset.orig; (R[k]||[]).forEach(([a,b])=>{h=a instanceof RegExp?h.replace(a,b):h.split(a).join(b);}); if(c.innerHTML!==h) c.innerHTML=h;});}
+function setSlider(sl,clientX){const r=sl.getBoundingClientRect(); let p=Math.round(Math.min(1,Math.max(0,(clientX-r.left)/r.width))*20)*5; const ph=sl.closest('.ph');
+ sl.querySelector('.sl12f').style.width=p+'%'; sl.querySelector('.sl12k').style.left=p+'%'; const pc=ph.querySelector('.pct12'); if(pc) pc.textContent=p+'%'; const pl=ph.querySelector('.pot12l'); if(pl) pl.textContent='To the pot at '+p+'%'; const v=10*p/100; const pv=ph.querySelector('.pot12v'); if(pv) pv.textContent='$'+(Number.isInteger(v)?v:v.toFixed(2));}
 function confetti(){const d=doc(); if(!d) return; const c=d.querySelector('.wrap>.col.cur'); if(!c) return; c.querySelectorAll('.ph>[aria-hidden="true"]').forEach(box=>{const is=box.querySelectorAll('i'); if(is.length<8) return; box.classList.remove('cfrun'); is.forEach(i=>{const top=parseFloat(i.style.top)||0; i.style.setProperty('--fy',(-top-60-Math.random()*120)+'px'); i.style.setProperty('--fr',(Math.random()*720-360)+'deg'); i.style.setProperty('--fd',(900+Math.random()*900)+'ms'); i.style.setProperty('--fdl',(Math.random()*450)+'ms');}); void box.offsetWidth; box.classList.add('cfrun');});}
 function liveSpec(){const L=FLOWS[fi].live; return L?L[String(si)]:null;}
 let liveTimer=null;
