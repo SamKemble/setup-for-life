@@ -60,7 +60,7 @@ function fit(){const vw=innerWidth, mob=vw<=600; document.body.classList.toggle(
 addEventListener('resize',fit);
 function doc(){try{return fr.contentDocument}catch(e){return null}}
 function prep(){const d=doc(); if(!d) return; const st=d.createElement('style'); st.textContent=`html,body{margin:0!important;overflow:hidden!important;background:#F5F3EE!important;width:390px;height:var(--h,844px)}
-body>*:not(.wrap){display:none!important}
+body>*:not(.wrap):not(.ddsh){display:none!important}
 .wrap{position:relative!important;display:block!important;width:390px!important;height:var(--h,844px)!important;padding:0!important;margin:0!important;gap:0!important;overflow:hidden}
 .wrap>*:not(.col){display:none!important}
 .col{position:absolute!important;inset:0!important;margin:0!important;display:block!important;visibility:hidden;transition:none!important}
@@ -72,6 +72,14 @@ body>*:not(.wrap){display:none!important}
 .col>.ph{position:relative}
 [data-hs]{cursor:pointer}
 *{-webkit-tap-highlight-color:transparent}
+.ddsh{position:fixed;inset:0;z-index:999;font-family:Inter,system-ui,sans-serif}
+.ddbg{position:absolute;inset:0;background:rgba(17,18,22,.35);opacity:0;transition:opacity .2s}
+.ddp{position:absolute;left:8px;right:8px;bottom:8px;background:#FFFFFF;border-radius:20px;padding:16px 8px 8px;display:flex;flex-direction:column;gap:4px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ddsh.open .ddbg{opacity:1}.ddsh.open .ddp{transform:none}
+.ddt{font-size:13px;color:#7C2838;padding:0 12px 8px}
+.ddo{border:0;background:transparent;text-align:left;font:inherit;font-size:16px;color:#451314;padding:14px 12px;border-radius:12px;cursor:pointer}
+.ddo.on{background:#F5F3EE;font-weight:600}
+[data-ed]:focus{background:rgba(24,119,242,.08);border-radius:4px}
 .mrow2,.acc,.chip,.gt,.seg>div,.sw,.step{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mrow2,.acc,.chip,.gt,.seg>div{transition:box-shadow .15s,background-color .15s,color .15s}
 .sw,.sw i{transition:background-color .2s,left .2s}
@@ -80,7 +88,7 @@ body>*:not(.wrap){display:none!important}
 @keyframes cburst{0%{transform:translate(var(--sx),var(--sy)) rotate(0) scale(.6);opacity:1;animation-timing-function:cubic-bezier(.05,.9,.25,1)}22%{transform:translate(0,0) rotate(calc(var(--fr) * .3)) scale(1);opacity:1;animation-timing-function:cubic-bezier(.45,0,.9,.6)}35%{opacity:1}100%{transform:translate(var(--dx2),var(--dy2)) rotate(var(--fr)) scale(1);opacity:0}}
 .cfrun i{animation:cburst 1.5s linear var(--fdl) both}
 .ph>.hsbox{position:absolute!important;z-index:50!important;border-radius:12px}
-.hsflash{outline:3px solid rgba(24,119,242,.9)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(24,119,242,.25)!important;transition:none}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px'); d.querySelectorAll('.wrap>.col').forEach(c=>{c.dataset.orig=c.innerHTML;});}
+.hsflash{outline:3px solid rgba(24,119,242,.9)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(24,119,242,.25)!important;transition:none}`; d.head.appendChild(st); d.documentElement.style.setProperty('--dur',SPEEDS[sp][1]+'ms'); d.documentElement.style.setProperty('--h',PH+'px'); d.querySelectorAll('.wrap>.col').forEach(c=>{c.dataset.orig=c.innerHTML; c.dataset.last=c.innerHTML; markEditables(c);});}
 function render(anim){const f=FLOWS[fi]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')];
  cols.forEach((c,k)=>{const pos=f.cols.indexOf(k); c.classList.remove('cur','past','gone'); if(pos<0){c.classList.add('gone');return;} if(!anim) c.style.transition='none'; if(pos<si) c.classList.add('past'); else if(pos===si) c.classList.add('cur'); if(!anim){void c.offsetWidth; c.style.transition='';}});
  $('num').textContent=f.id==='3A'||f.id==='3B'? (f.id[1]==='A'?['1A','2A'][si]:['1B','2B','3B'][si]) : String(si+1);
@@ -102,10 +110,12 @@ function flash(){const d=doc(); if(!d) return; const t=d.querySelector('[data-hs
 let wired=null;
 function wire(){const d=doc(); if(!d||wired===d) return; wired=d; let drag=null; d.addEventListener('pointerdown',e=>{const sl=e.target.closest('.sl12'); if(sl&&sl.closest('.col.cur')){drag=sl; setSlider(sl,e.clientX); e.preventDefault();}},true); d.addEventListener('pointermove',e=>{if(drag) setSlider(drag,e.clientX);},true); d.addEventListener('pointerup',()=>{drag=null;},true);
  d.addEventListener('click',e=>{const t=e.target; if(!t.closest('.col.cur')) return;
+ const ddel=t.closest('[data-dd]')||(t.closest('.line')&&t.closest('.line').querySelector('[data-dd]')); if(ddel){openDD(ddel); return;}
+ const edel=t.closest('[data-ed]')||(t.closest('.line')&&t.closest('.line').querySelector('[data-ed]'))||(t.closest('div')&&t.closest('div').querySelector(':scope>[data-ed="note"]')); if(edel){const row=edel.closest('.acc13'); if(row&&!row.classList.contains('on')){row.parentElement.querySelectorAll('.acc13').forEach(x=>x.classList.remove('on')); row.classList.add('on');} startEdit(edel); return;}
  const opt=t.closest('.mrow2,.acc,.acc13,.chip,.gt,.seg>div'); if(opt){const key=opt.parentElement.matches('.seg')?null:[...opt.classList].find(c=>['mrow2','acc','acc13','chip','gt'].includes(c)); [...opt.parentElement.children].forEach(s=>{if(!key||s.classList.contains(key)) s.classList.remove('on');}); opt.classList.add('on'); const tk=opt.parentElement.querySelector('.tk'); if(tk&&!opt.contains(tk)) opt.insertBefore(tk,opt.firstChild);
- if(opt.classList.contains('chip')&&/^\$\d+$/.test(opt.textContent.trim())){const big=opt.closest('.ph').querySelector('.big'); if(big&&big.firstChild) big.firstChild.nodeValue=opt.textContent.trim();}
+ if(opt.classList.contains('chip')&&/^\$\d+$/.test(opt.textContent.trim())){const big=opt.closest('.ph').querySelector('.big'); const bv=big&&(big.querySelector('.bigv')||big.firstChild); if(bv) bv.textContent=opt.textContent.trim();}
  doSync(); setBar(); return;}
- const stp=t.closest('.step'); if(stp){const big=stp.parentElement.querySelector('.big'); if(big&&big.firstChild){let v=parseInt(big.firstChild.nodeValue.replace(/\D/g,''))||0; v=Math.max(5,v+(stp.textContent.includes('+')?5:-5)); big.firstChild.nodeValue='$'+v; const ph=stp.closest('.ph'); ph.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent.trim()==='$'+v));} doSync(); return;}
+ const stp=t.closest('.step'); if(stp){const big=stp.parentElement.querySelector('.big'); const bv=big&&(big.querySelector('.bigv')||big.firstChild); if(bv){let v=parseInt(bv.textContent.replace(/\D/g,''))||0; v=Math.max(5,v+(stp.textContent.includes('+')?5:-5)); bv.textContent='$'+v; const ph=stp.closest('.ph'); ph.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent.trim()==='$'+v));} doSync(); return;}
  if(t.closest('.sl12')) return;
  const sw=t.closest('.sw'); if(sw){sw.classList.toggle('off'); return;}
 
@@ -129,7 +139,7 @@ const SYNC={
   let kid=['Maya','Leo','Jordan'].find(k=>line.startsWith(k)); let goal=kid?line.slice(kid.length).trim():'College fund'; if(!kid){kid='Maya';goal='College fund';} const ic=g&&g.querySelector('.ico')?[...g.querySelector('.ico').classList].find(c=>c!=='ico'):'grad';
   const amt=T(cols[1].querySelector('.chip.on'))||'$50'; const am=/^\$\d+$/.test(amt)?amt:'$50';
   const note=kid==='Maya'&&goal==='College fund'?'Maya’s spring semester starts in January. Anything towards books helps.':'Anything towards '+kid+'’s '+goal.toLowerCase()+' helps.';
-  cols[0].querySelectorAll('span').forEach(sp=>{if(sp.textContent.startsWith('Maya’s spring semester')||sp.textContent.startsWith('Anything towards')) sp.textContent=note;});
+  cols[0].querySelectorAll('span').forEach(sp=>{if(!sp.hasAttribute('data-touched')&&(sp.textContent.startsWith('Maya’s spring semester')||sp.textContent.startsWith('Anything towards'))) sp.textContent=note;});
   const base=[['Maya’s College fund',kid+'’s '+goal],['gift/maya','gift/'+kid.toLowerCase()],['Maya’s spring semester starts in January. Anything towards books helps.',note],['ico grad','ico '+ic]];
   const who=kid==='Maya'?[]:[['It’s going on my books.','It’s going towards my '+goal.toLowerCase()+'.'],['from her app, on the app she picks','from his app, on the app he picks'],[/Maya/g,kid],['>M<','>'+kid[0]+'<']];
   f.steps0=f.steps0||f.steps.slice(); f.steps=f.steps0.map((t,k)=>k===0||kid==='Maya'?t:t.replace(/Maya/g,kid));
@@ -147,13 +157,42 @@ const SYNC={
  '10':(cols)=>{const c=T(cols[1].querySelector('.chip.on'))||'3 months'; const M={'1 month':['Paused until 1 March','No payment in February. It starts again on its own.','Sep 2028','Paused until March'],'3 months':['Paused until 1 May','No payments in February, March or April. It starts again on its own.','Nov 2028','Paused until May'],'Until I restart':['Paused','No payments until you restart it.','Later','Paused for now']}; const v=M[c]||M['3 months'];
   cols[1].querySelectorAll('.lbl').forEach(l=>{if(l.textContent.trim()==='Now reaches it'){const n=l.nextElementSibling; if(n) n.textContent=v[2];}});
   return {2:[['Paused until 1 May',v[0]],['No payments in February, March or April. It starts again on its own.',v[1]],['Nov 2028',v[2]]],3:[['Paused until May',v[3]]]};},
- '13':(cols)=>{const r=T(cols[1].querySelector('.acc13.on')); return r.startsWith('Raise')?{2:[['$4 more, just for this week.','Your limit is now $55 a week.']]}:{};}
+ '13':(cols)=>{const r=T(cols[1].querySelector('.acc13.on')); const inp=cols[1].querySelector('.acc13 [data-ed]'); let v=inp?inp.textContent.trim():''; if(!/\d/.test(v)) v='$55'; return r.startsWith('Raise')?{2:[['$4 more, just for this week.','Your limit is now '+v+' a week.']]}:{};}
 };
-function doSync(){const f=FLOWS[fi]; const fn=SYNC[f.id]; const d=doc(); if(!fn||!d) return; const cols=[...d.querySelectorAll('.wrap>.col')]; if(!cols.length||!cols[0].dataset.orig) return; const R=fn(cols,f)||{}; const curCol=f.cols[si];
- cols.forEach((c,k)=>{if(k<=curCol||!f.cols.includes(k)) return; let h=c.dataset.orig; (R[k]||[]).forEach(([a,b])=>{h=a instanceof RegExp?h.replace(a,b):h.split(a).join(b);}); if(c.innerHTML!==h) c.innerHTML=h;});}
+function doSync(){const f=FLOWS[fi]; const fn=SYNC[f.id]; const d=doc(); if(!d) return; const cols=[...d.querySelectorAll('.wrap>.col')]; if(!cols.length||!cols[0].dataset.orig) return; const R=fn?(fn(cols,f)||{}):{}; const E=EDITS[f.id]||{}; const curCol=f.cols[si];
+ const er=[]; Object.entries(E).forEach(([o,n])=>{if(o.startsWith('DD|')) n.forEach(x=>er.push(x)); else if(o!==n) edReps(o,n).forEach(x=>er.push(x));});
+ cols.forEach((c,k)=>{if(k<=curCol||!f.cols.includes(k)) return; let h=c.dataset.orig; er.concat(R[k]||[]).forEach(([a,b])=>{h=a instanceof RegExp?h.replace(a,b):h.split(a).join(b);}); if(c.dataset.last!==h){c.innerHTML=h; c.dataset.last=h; markEditables(c);}});}
 function setSlider(sl,clientX){const r=sl.getBoundingClientRect(); let p=Math.round(Math.min(1,Math.max(0,(clientX-r.left)/r.width))*20)*5; const ph=sl.closest('.ph');
  sl.querySelector('.sl12f').style.width=p+'%'; sl.querySelector('.sl12k').style.left=p+'%'; const pc=ph.querySelector('.pct12'); if(pc) pc.textContent=p+'%'; const pl=ph.querySelector('.pot12l'); if(pl) pl.textContent='To the pot at '+p+'%'; const v=10*p/100; const pv=ph.querySelector('.pot12v'); if(pv) pv.textContent='$'+(Number.isInteger(v)?v:v.toFixed(2));}
 function confetti(){const d=doc(); if(!d) return; const c=d.querySelector('.wrap>.col.cur'); if(!c) return; c.querySelectorAll('.ph>[aria-hidden="true"]').forEach(box=>{const is=box.querySelectorAll('i'); if(is.length<8) return; box.classList.remove('cfrun'); const ph=box.closest('.ph'); const cx=195, cy=(ph.offsetHeight||844)/2; is.forEach(i=>{const L=parseFloat(i.style.left)||0, T=parseFloat(i.style.top)||0; i.style.setProperty('--sx',(cx-L)+'px'); i.style.setProperty('--sy',(cy-T)+'px'); i.style.setProperty('--dx2',(Math.random()*80-40)+'px'); i.style.setProperty('--dy2',(200+Math.random()*80)+'px'); i.style.setProperty('--fr',(Math.random()*1440-720)+'deg'); i.style.setProperty('--fdl',(Math.random()*120)+'ms');}); void box.offsetWidth; box.classList.add('cfrun');});}
+
+const PEN='M10.5 2.5l3 3L6 13H3v-3z', CHEV='M4 6l4 4 4-4';
+const lf=t=>t?t[0].toLowerCase()+t.slice(1):t;
+const DD={
+ '6|Only for':[['A deposit on a first home',[]],['University costs',[['a deposit on your first home','university costs'],['A deposit on a first home','University costs']]],['Anything she chooses',[['a deposit on your first home','anything you choose'],['A deposit on a first home','Anything she chooses']]]],
+ '6|Opens':['18','21','25','30'].map(n=>['At '+n,[['At 25','At '+n],['from 25','from '+n],['Age 25','Age '+n]]]),
+ '7|Done by':['Over winter break','This weekend','By Friday','No rush'].map(v=>[v,[['Over winter break',v]]]),
+ '8|Only for':['Driving lessons and the test','Driving lessons only','A first car'].map(v=>[v,[['Driving lessons and the test',v],['driving lessons and the test',lf(v)]]]),
+ '8|Leo can use it':['16','17','18'].map(n=>['From '+n,[['From 16','From '+n],['from 16','from '+n],['>16<','>'+n+'<']]])
+};
+const EDITS={};
+function edReps(o,n){if(o.replace(/[^\w]/g,'').length<2) return []; const r=[[o,n]]; if(o.includes(' ')) r.push([lf(o).replace(/ /g,'<br>'),lf(n)]); if(lf(o)!==o) r.push([lf(o),lf(n)]); const sig=/\s+(Mum|Dad|Love, Mum and Dad)$/; if(sig.test(o)) r.push([o.replace(sig,''),n.replace(sig,'')]);
+ const mo=o.match(/^\$[\d,]+/), mn=n.match(/^\$[\d,]+/); if(mo&&mn&&mo[0]!==mn[0]) r.push([new RegExp(mo[0].replace(/\$/,'\\$')+'(?![\\d,])','g'),mn[0]]); return r;}
+function markEditables(c){if(!c) return; const fid=FLOWS[fi].id;
+ c.querySelectorAll('.line').forEach(line=>{const path=line.querySelector('svg path'); if(!path) return; const d=path.getAttribute('d'); const val=line.children[1]; if(!val) return;
+  let tgt=[...val.children].find(x=>x.tagName==='SPAN'); if(!tgt){const tn=[...val.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim()); if(!tn) return; tgt=document.createElement('span'); tgt.textContent=tn.nodeValue; val.replaceChild(tgt,tn);} 
+  if(d===PEN){tgt.setAttribute('data-ed','1'); line.style.cursor='pointer';}
+  else if(d===CHEV){const key=fid+'|'+line.children[0].textContent.trim(); if(DD[key]){tgt.setAttribute('data-dd',key); line.style.cursor='pointer';}}});
+ c.querySelectorAll('.lbl').forEach(l=>{if(/^(Add a note|A note|Note for|Your note|Anything to add)/.test(l.textContent.trim())){const v=l.nextElementSibling; if(v&&v.tagName==='SPAN'){v.setAttribute('data-ed','note'); v.parentElement.style.cursor='text';}}});
+ c.querySelectorAll('span[style*="border-bottom:1.5px solid"]').forEach(u=>{if(u.closest('[data-ed]')||u.querySelector('[data-ed]')) return; const tn=[...u.childNodes].find(x=>x.nodeType===3); if(tn&&u.childElementCount){const w=document.createElement('span'); w.textContent=tn.nodeValue; u.replaceChild(w,tn); w.setAttribute('data-ed','amt'); if(u.classList.contains('big')) w.classList.add('bigv');} else u.setAttribute('data-ed','amt'); u.style.cursor='text';});
+ c.querySelectorAll('.big').forEach(b=>{const tn=b.firstChild; if(tn&&tn.nodeType===3){const w=document.createElement('span'); w.textContent=tn.nodeValue; b.replaceChild(w,tn); w.setAttribute('data-ed','amt'); w.classList.add('bigv');}});}
+function startEdit(el){const d=doc(); if(el.isContentEditable) return; if(!el.dataset.o0) el.dataset.o0=el.textContent; el.contentEditable='true'; el.style.outline='none'; el.focus(); const r=d.createRange(); r.selectNodeContents(el); const sel=d.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+ const done=()=>{el.contentEditable='false'; el.removeEventListener('blur',done); let v=el.textContent.replace(/\s+/g,' ').trim(); const o=el.dataset.o0; if(el.dataset.ed==='amt'||/^\$/.test(o)){const num=(v.match(/[\d][\d,.]*/)||[''])[0]; v=num?'$'+num+o.replace(/^\$[\d,.]*/,''):o;} if(!v) v=o; el.textContent=v; const fid=FLOWS[fi].id; (EDITS[fid]=EDITS[fid]||{})[o]=v; if(el.classList.contains('bigv')) el.closest('.ph').querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('on',ch.textContent.trim()===v)); el.setAttribute('data-touched','1'); doSync();};
+ el.addEventListener('blur',done); el.addEventListener('keydown',e=>{if(e.key==='Enter'&&el.dataset.ed!=='note'){e.preventDefault(); el.blur();}});}
+function openDD(el){const d=doc(); const key=el.getAttribute('data-dd'); const opts=DD[key]; d.querySelectorAll('.ddsh').forEach(x=>x.remove()); const sh=d.createElement('div'); sh.className='ddsh';
+ sh.innerHTML='<div class="ddbg"></div><div class="ddp"><div class="ddt">'+key.split('|')[1]+'</div>'+opts.map((o,k)=>'<button class="ddo'+(o[0]===el.textContent.trim()?' on':'')+'" data-k="'+k+'">'+o[0]+'</button>').join('')+'</div>';
+ d.body.appendChild(sh); requestAnimationFrame(()=>sh.classList.add('open'));
+ sh.addEventListener('click',e=>{e.stopPropagation(); const b=e.target.closest('.ddo'); if(b){const o=opts[+b.dataset.k]; if(!el.dataset.o0) el.dataset.o0=el.textContent.trim(); el.textContent=o[0]; const fid=FLOWS[fi].id; (EDITS[fid]=EDITS[fid]||{})['DD|'+key]=o[1]; doSync();} sh.classList.remove('open'); setTimeout(()=>sh.remove(),200);},true);}
 function liveSpec(){const L=FLOWS[fi].live; return L?L[String(si)]:null;}
 let liveTimer=null;
 function startLive(sp){clearInterval(liveTimer); let started=false, finished=false, t0=Date.now();
