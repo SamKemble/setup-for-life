@@ -182,8 +182,8 @@ cur() {
     bm: [true, true, false, false], taken: [false, true], vote: -1, job: -1, goal: 0, tab: 0,
     gold: 4, green: 1,
     car: 1240, col: 28400, boots: 85, phone: 20, family: 123, card: 12,
-    st: { car: 0, boots: 0, phone: 0, family: 0, card: 0 },
-    plus: { car: 0, boots: 0, phone: 0, family: 0, card: 0 },
+    st: { col: 0, boots: 0, phone: 0, family: 0, card: 0 },
+    plus: { col: 0, boots: 0, phone: 0, family: 0, card: 0 },
     picked: null, msg: "", flying: false, landed: false, done: false, glass: "idle", sos: false, amt: 25, son: { col: true, boots: true, phone: false, card: true }, spct: { col: 40, boots: 20, phone: 0, card: 20 }, sphase: "split", splus: null
   }, this.state || {});
 }
@@ -211,12 +211,12 @@ put(kind, target) {
 }
 confirm() {
   const s0 = this.cur();
-  const total = s0.st.car + s0.st.boots + s0.st.phone + s0.st.family + s0.st.card;
+  const total = s0.st.col + s0.st.boots + s0.st.phone + s0.st.family + s0.st.card;
   this.setState({ flying: true, picked: null });
   setTimeout(() => {
     const s = this.cur();
-    const up = { flying: false, landed: true, plus: Object.assign({}, s.st), st: { car: 0, boots: 0, phone: 0, family: 0, card: 0 } };
-    for (const k of ["car", "boots", "phone", "family", "card"]) up[k] = s[k] + s.st[k] * 5;
+    const up = { flying: false, landed: true, plus: Object.assign({}, s.st), st: { col: 0, boots: 0, phone: 0, family: 0, card: 0 } };
+    for (const k of ["col", "boots", "phone", "family", "card"]) up[k] = s[k] + s.st[k] * 5;
     this.setState(up);
     setTimeout(() => this.setState({ landed: false, done: true }), 3800);
   }, Math.max(0, total - 1) * 450 + 1150);
@@ -343,7 +343,7 @@ renderVals() {
 
   const goldList = [];
   for (let i = 0; i < s.gold; i++) goldList.push({ start: start("gold"), pick: () => this.setState({ picked: "gold", msg: "Now tap where it goes" }), ring: s.picked === "gold" && i === 0 ? ring : "none" });
-  const potsDef = [{ id: "car", name: "First car", bg: "#DFF53F" }, { id: "boots", name: "Boots", bg: "#DFF53F" }, { id: "phone", name: "Phone", bg: "#DFF53F" }];
+  const potsDef = [{ id: "col", name: "College fund", bg: "#DFF53F" }, { id: "boots", name: "Boots", bg: "#DFF53F" }, { id: "phone", name: "Phone", bg: "#DFF53F" }];
   const pots = potsDef.map((p) => ({
     name: p.name, bg: p.bg, label: fmt(s[p.id]), aria: p.name + " saving",
     cls: "jar" + (s.landed && s.plus[p.id] ? " jarbump" : ""),
@@ -366,7 +366,7 @@ renderVals() {
   const voteBtnT = !vPicked ? "Pick one to vote" : (vSaved ? "Vote saved · " + vb[s.vote].n : "Save my vote");
   const voteBtnSt = "font: inherit; font-size: 17px; height: 56px; border: 0; border-radius: 999px; margin-top: 4px; cursor: " + (vPicked && !vSaved ? "pointer; background: #111216; color: #FFFFFF" : "default; background: rgba(17,18,22,.2); color: rgba(17,18,22,.6)");
   const voteSave = () => { if (vPicked && !vSaved) this.setState({ voteSaved: s.vote }); };
-  const gs = (s.plus.car + s.plus.boots + s.plus.phone) * 5;
+  const gs = (s.plus.col + s.plus.boots + s.plus.phone) * 5;
   const parts = [];
   if (gs) parts.push("saved $" + gs + " in your savings");
   if (s.plus.card) parts.push("put $" + s.plus.card * 5 + " on your card");
