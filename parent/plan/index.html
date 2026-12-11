@@ -298,8 +298,8 @@ const POTS0 = [
 { id: 'lf', kid: 'Leo', k: 'leo', bg: L, type: 'rules', n: 'First car fund', s: 'For Aug 2028 · opens at 17, test passed', saved: 1240, target: 3000, pm: 50, months: 20, owner: 'Your savings' },
 { id: 'lh', kid: 'Leo', k: 'leo', bg: L, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 9800, target: 20000, pm: 150, months: 120, owner: 'Protected gift' },
 { id: 'mc', kid: 'Maya', k: 'maya', bg: M, type: 'college', n: 'College fund', s: 'Paying her tuition to Jun 2027', saved: 36250, target: 36250, pm: 0, months: 0, owner: 'Protected gift', fixed: 'Paying tuition' },
-{ id: 'mh', kid: 'Maya', k: 'maya', bg: M, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30', saved: 16500, target: 20000, pm: 100, months: 49, owner: 'Protected gift' },
-{ id: 'mf', kid: 'Maya', k: 'maya', bg: M, type: 'rules', n: 'First car fund', s: 'For Aug 2027 · you match what she puts in', saved: 1500, target: 5000, pm: 130, months: 20, owner: 'Your savings' },
+{ id: 'mh', kid: 'Maya', k: 'maya', bg: M, type: 'house', n: 'House deposit', s: 'Opens between 25 and 30 · you match what she puts in', saved: 16500, target: 20000, pm: 100, months: 49, owner: 'Protected gift' },
+{ id: 'mf', kid: 'Maya', k: 'maya', bg: M, type: 'rules', n: 'First car fund', s: 'For Aug 2027 · opens once she passes her test', saved: 1500, target: 5000, pm: 130, months: 20, owner: 'Your savings' },
 { id: 'mg', kid: 'Maya', k: 'maya', bg: M, type: 'rules', n: 'Graduation fund', s: 'Opens when she graduates in 2030', saved: 5000, target: 5000, pm: 0, months: 0, owner: 'Your savings', fixed: 'Opens soon' }
 ];
 const setPlan = (id, v) => self.setState({ plan: { ...plan, [id]: Math.max(0, v) } });
