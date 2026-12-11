@@ -1,33 +1,226 @@
 {
   "_about": "The family's shared facts, as each page shows them when it first opens (Leo's and Maya's family tax only appear after their jobs or split, so they are not checked). Every page must show these. Change a number here first, then on the pages, then run: python3 tools/check_consistency.py",
   "pages": {
-    "jordan": "/", "leo": "/leo/", "maya": "/maya/",
-    "parent": "/parent/", "kids-jordan": "/parent/kids/#jordan", "kids-leo": "/parent/kids/#leo", "kids-maya": "/parent/kids/#maya",
-    "plan": "/parent/plan/", "vision": "/parent/hub/"
+    "jordan": "/",
+    "leo": "/leo/",
+    "maya": "/maya/",
+    "parent": "/parent/",
+    "kids-jordan": "/parent/kids/#jordan",
+    "kids-leo": "/parent/kids/#leo",
+    "kids-maya": "/parent/kids/#maya",
+    "plan": "/parent/plan/",
+    "vision": "/parent/hub/"
   },
   "checks": [
-    { "what": "Today's date", "pages": ["jordan", "leo"], "has": ["Saturday 5 Dec"] },
-    { "what": "Today's date", "pages": ["parent"], "has": ["Saturday 5 December"] },
-    { "what": "Family pot this month", "pages": ["jordan", "parent"], "has": ["$123"] },
-    { "what": "Family tax rate", "pages": ["jordan", "vision"], "has": ["20%"] },
-    { "what": "Family vote options", "pages": ["jordan", "parent"], "has": ["Pizza night", "Summer trip", "Charity"] },
-
-    { "what": "Jordan's own savings", "pages": ["parent", "kids-jordan"], "has": ["$60"] },
-    { "what": "Jordan's savings held for him", "pages": ["parent", "kids-jordan"], "has": ["$15,980", "$12,000", "$3,200", "$600", "$180"] },
-    { "what": "Jordan's pots in his app", "pages": ["jordan"], "has": ["Lego set", "Bike helmet", "Basketball lessons", "$180", "$600"] },
-
-    { "what": "Leo's own savings", "pages": ["parent", "kids-leo"], "has": ["$105"] },
-    { "what": "Leo's savings held for him", "pages": ["parent", "kids-leo"], "has": ["$39,440", "$28,400", "$9,800", "$1,240"] },
-    { "what": "Leo's funds in his app", "pages": ["leo"], "has": ["$28,400", "$1,240"] },
-
-    { "what": "Maya's own savings", "pages": ["parent", "kids-maya"], "has": ["$6,650"] },
-    { "what": "Maya's savings held for her", "pages": ["parent", "kids-maya"], "has": ["$59,250", "$36,250", "$16,500", "$1,500", "$5,000"] },
-    { "what": "Maya's funds in her app", "pages": ["maya"], "has": ["$36,250", "$16,500", "$1,500", "$5,450"] },
-
-    { "what": "Plan total", "pages": ["plan"], "has": ["$114,670"] }
+    {
+      "what": "Today's date",
+      "pages": [
+        "jordan",
+        "leo"
+      ],
+      "has": [
+        "Saturday 5 Dec"
+      ]
+    },
+    {
+      "what": "Today's date",
+      "pages": [
+        "parent"
+      ],
+      "has": [
+        "Saturday 5 December"
+      ]
+    },
+    {
+      "what": "Family pot this month",
+      "pages": [
+        "jordan",
+        "parent"
+      ],
+      "has": [
+        "$123"
+      ]
+    },
+    {
+      "what": "Family tax rate",
+      "pages": [
+        "jordan",
+        "vision"
+      ],
+      "has": [
+        "20%"
+      ]
+    },
+    {
+      "what": "Family vote options",
+      "pages": [
+        "jordan",
+        "parent"
+      ],
+      "has": [
+        "Pizza night",
+        "Summer trip",
+        "Charity"
+      ]
+    },
+    {
+      "what": "Jordan's own savings",
+      "pages": [
+        "parent",
+        "kids-jordan"
+      ],
+      "has": [
+        "$60"
+      ]
+    },
+    {
+      "what": "Jordan's pots in his app",
+      "pages": [
+        "jordan"
+      ],
+      "has": [
+        "Lego set",
+        "Bike helmet",
+        "Basketball lessons",
+        "$180",
+        "$600"
+      ]
+    },
+    {
+      "what": "Leo's own savings",
+      "pages": [
+        "parent",
+        "kids-leo"
+      ],
+      "has": [
+        "$105"
+      ]
+    },
+    {
+      "what": "Leo's funds in his app",
+      "pages": [
+        "leo"
+      ],
+      "has": [
+        "$28,400",
+        "$1,240"
+      ]
+    },
+    {
+      "what": "Maya's own savings",
+      "pages": [
+        "parent",
+        "kids-maya"
+      ],
+      "has": [
+        "$6,650"
+      ]
+    },
+    {
+      "what": "Maya's funds in her app",
+      "pages": [
+        "maya"
+      ],
+      "has": [
+        "$36,250",
+        "$16,500",
+        "$1,500",
+        "$5,450"
+      ]
+    },
+    {
+      "what": "Plan total",
+      "pages": [
+        "plan"
+      ],
+      "has": [
+        "$114,670"
+      ]
+    },
+    {
+      "what": "Jordan's savings (own plus protected gifts)",
+      "pages": [
+        "parent",
+        "kids-jordan"
+      ],
+      "has": [
+        "$15,440",
+        "$12,000",
+        "$3,200",
+        "$180"
+      ]
+    },
+    {
+      "what": "Saving for Jordan (parents' savings)",
+      "pages": [
+        "parent",
+        "kids-jordan"
+      ],
+      "has": [
+        "$600"
+      ]
+    },
+    {
+      "what": "Leo's savings (own plus protected gifts)",
+      "pages": [
+        "parent",
+        "kids-leo"
+      ],
+      "has": [
+        "$38,305",
+        "$28,400",
+        "$9,800"
+      ]
+    },
+    {
+      "what": "Saving for Leo (parents' savings)",
+      "pages": [
+        "parent",
+        "kids-leo"
+      ],
+      "has": [
+        "$1,240"
+      ]
+    },
+    {
+      "what": "Maya's savings (own plus protected gifts)",
+      "pages": [
+        "parent",
+        "kids-maya"
+      ],
+      "has": [
+        "$59,400",
+        "$36,250",
+        "$16,500"
+      ]
+    },
+    {
+      "what": "Saving for Maya (parents' savings)",
+      "pages": [
+        "parent",
+        "kids-maya"
+      ],
+      "has": [
+        "$6,500",
+        "$1,500",
+        "$5,000"
+      ]
+    }
   ],
   "never": {
     "_about": "Words or characters no page may show.",
-    "all": ["!", "Trust ·", "Family taxes", "family taxes", "Emergency fund", "Financial education"]
+    "all": [
+      "!",
+      "Trust ·",
+      "Family taxes",
+      "family taxes",
+      "Emergency fund",
+      "Financial education",
+      "Mum",
+      "pocket money",
+      "Pocket money",
+      "Football",
+      "Savings pot"
+    ]
   }
 }

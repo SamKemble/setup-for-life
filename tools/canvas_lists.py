@@ -14,9 +14,8 @@ ROOT = __file__.rsplit('/tools/', 1)[0] + '/'
 PAGES = {  # page: (url, hashes to evaluate, lists to unroll)
     'maya/index.html': ('/maya/', [''], ['ownPots', 'forPots', 'mRows']),
     'leo/index.html': ('/leo/', [''], ['rows']),
-    'parent/index.html': ('/parent/', [''], ['kidCards', 'kidCards__0.stats', 'kidCards__1.stats', 'kidCards__2.stats',
-                                             'kidCards__0.ltRows', 'kidCards__1.ltRows', 'kidCards__2.ltRows']),
-    'parent/kids/index.html': ('/parent/kids/', ['#jordan', '#leo', '#maya'], ['kid.fpots', 'ownPots']),
+    'parent/index.html': ('/parent/', [''], ['kidCards'] + [f'kidCards__{i}.{l}' for l in ('stats', 'mineRows', 'parRows') for i in range(3)]),
+    'parent/kids/index.html': ('/parent/kids/', ['#jordan', '#leo', '#maya'], ['kid.mpots', 'kid.ppots', 'ownPots']),
 }
 MARK = '/* canvas-lists */'
 
