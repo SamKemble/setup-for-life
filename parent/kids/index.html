@@ -406,7 +406,7 @@ const base = [
 { age: '0 to 11', label: 'Kid', items: [{ t: 'Pocket money', a: '$5 / wk', s: 'Paid every Saturday' }] },
 { age: '12 to 17', label: 'Teen', items: [{ t: 'Allowance', a: '$25 / wk', s: 'From 12' }, { t: 'College fund', a: '$200 / mo', s: 'Until 18' }] },
 { age: '18 to 24', label: 'Young adult', items: [{ t: 'Monthly support', a: '$400 / mo', s: 'Tapers to 24' }, { t: 'Tuition paid direct', a: 'From the 529', s: 'While studying' }] },
-{ age: '25 to 30', label: 'Big gifts', items: [{ t: 'House deposit', a: '$20,000', s: 'Protected gift, opens 25 to 30' }] }
+{ age: '25 to 30', label: 'Big gifts', items: [{ t: 'House deposit', a: '$20,000', s: 'Protected gift, opens 25 to 30' }, { t: 'Saving for a wedding', a: '', s: 'Amount to decide', dotted: true }] }
 ];
 return base.map((st, i) => ({
 age: st.age, label: st.label, now: i === pl.now, x: ([0, 12, 18, 25][i] / 30 * 100) + '%', sel: i === pl.now,
