@@ -140,6 +140,9 @@ a.sqt{text-decoration:none}
 .sosx{overflow:hidden;transition:max-height .7s cubic-bezier(.4,0,.6,1),opacity .55s ease}
 .hsq .doodw{transition:max-height .7s cubic-bezier(.4,0,.6,1),opacity .4s ease;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.sosx{transition:none}}
+/* tap-placed pop-ups */
+.ph{position:relative}
+.ph .hsheet{position:absolute!important;top:var(--tapTop,0px)!important;bottom:auto!important;height:844px!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;transform:none!important}
 </style>
 </helmet>
 <div class="ph" style="height: 3120px">
@@ -281,7 +284,7 @@ a.sqt{text-decoration:none}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3120}}'>
 class Component extends DCLogic {
-  renderVals() { /* canvas-lists */ const r = this.__rv(); for (const p of ["kidCards", "kidCards__0.stats", "kidCards__1.stats", "kidCards__2.stats", "kidCards__0.mineRows", "kidCards__1.mineRows", "kidCards__2.mineRows", "kidCards__0.parRows", "kidCards__1.parRows", "kidCards__2.parRows"]) { let v = r; for (const k of p.split(".")) v = v == null ? undefined : (/__\d+$/.test(k) ? r[k] : v[k]); const key = p.replace(/\./g, "_"); (Array.isArray(v) ? v : []).forEach((x, i) => { r[key + "__" + i] = x; }); } return r; }
+  renderVals() { if (!this.__tapOn && typeof document !== "undefined") { this.__tapOn = true; document.addEventListener("pointerdown", (e) => { if (e.target && e.target.closest && e.target.closest("[role=dialog]")) return; const ph = document.querySelector(".ph"); if (!ph) return; const y = e.clientY - ph.getBoundingClientRect().top; const top = Math.max(0, Math.min(y - 422, ph.scrollHeight - 844)); document.documentElement.style.setProperty("--tapTop", Math.round(top) + "px"); }, true); }  /* canvas-lists */ const r = this.__rv(); for (const p of ["kidCards", "kidCards__0.stats", "kidCards__1.stats", "kidCards__2.stats", "kidCards__0.mineRows", "kidCards__1.mineRows", "kidCards__2.mineRows", "kidCards__0.parRows", "kidCards__1.parRows", "kidCards__2.parRows"]) { let v = r; for (const k of p.split(".")) v = v == null ? undefined : (/__\d+$/.test(k) ? r[k] : v[k]); const key = p.replace(/\./g, "_"); (Array.isArray(v) ? v : []).forEach((x, i) => { r[key + "__" + i] = x; }); } return r; }
   
 __rv() {
 const NYS = (this.state || {}).ny || {}; const nyStyle = (k) => NYS[k] === 'out' ? 'transform: translateX(-115%); opacity: 0' : NYS[k] === 'gone' ? 'transform: translateX(-115%); opacity: 0; width: 0; min-width: 0; min-height: 0; max-height: 0; align-self: flex-start; margin-right: -8px; border: 0' : ''; const nyGo = (k) => () => { if (NYS[k]) return; const set = (v) => { const cur = (this.state || {}).ny || {}; this.setState({ ny: { ...cur, [k]: v } }); }; set('tick'); setTimeout(() => set('out'), 550); setTimeout(() => set('gone'), 900); }; const nyLabel = (k, t) => NYS[k] ? '✓ Done' : t; const nyLeft = 4 - Object.values(NYS).filter((v) => v === 'out' || v === 'gone').length; const ny = { c1: nyStyle('c1'), c2: nyStyle('c2'), c3: '', c4: '', ok1: nyGo('c1'), ok2: nyGo('c2'), bt1: nyLabel('c1', 'Approve'), bt2: nyLabel('c2', 'Refill SOS'), bs1: NYS.c1 ? 'background: #E3E896; color: #451314' : '', bs2: NYS.c2 ? 'background: #E3E896; color: #451314' : '', left: nyLeft === 0 ? 'All done' : nyLeft + ' to do' };
