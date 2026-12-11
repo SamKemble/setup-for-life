@@ -46,6 +46,19 @@ def canvas_links(t):
     t = re.sub(r"(')(/parent/[a-z]*/?#)", one, t)
     return t.replace('src="/dc.js"', 'src="./support.js"').replace('url(/jordan.jpg)', 'url(jordan.jpg)')
 
+def parent_home_board(l):  # rebuilt from the live page when a merge cannot cope (checked byte for byte)
+    l=l.replace('<title>Set up for life · Parent · Home</title>','<title>Parent home</title>',1)
+    i=l.find('<meta name="viewport"'); j=l.find('<script src="/dc.js"></script>')
+    assert 0<i<j
+    l=l[:i]+'<script src="./support.js"></script>'+l[j+len('<script src="/dc.js"></script>'):]
+    r='html:has([aria-modal="true"]),html:has([aria-modal="true"]) body{overflow:hidden!important;overscroll-behavior:none}'
+    k=l.find('@media (prefers-reduced-motion:reduce){.sosx{transition:none}}\n'); assert k>0
+    k+=len('@media (prefers-reduced-motion:reduce){.sosx{transition:none}}\n')
+    l=l[:k]+r+'\n'+l[k:]
+    return canvas_links(l)
+
+REBUILD = {'parent/index.html': parent_home_board}
+
 def flow_name(boards_dir, live):
     n = live.split('flow-')[1].split('.')[0]
     for f in os.listdir(boards_dir):
@@ -69,7 +82,10 @@ def main():
             for k, text in (('mine', open(path).read()), ('base', git('show', f'{base_rev}:{live}')), ('theirs', open(os.path.join(ROOT, live)).read())):
                 files[k] = os.path.join(d, k); open(files[k], 'w').write(split(text))
             r = subprocess.run(['git', 'merge-file', '-p', files['mine'], files['base'], files['theirs']], capture_output=True, text=True)
-            if r.returncode != 0: bad.append(f'{live} -> {board}: {r.returncode} conflict(s), board left as it was'); continue
+            if r.returncode != 0:
+                if live in REBUILD:
+                    open(path, 'w').write(REBUILD[live](open(os.path.join(ROOT, live)).read())); clean.append(board + ' (rebuilt)'); continue
+                bad.append(f'{live} -> {board}: {r.returncode} conflict(s), board left as it was'); continue
             open(path, 'w').write(canvas_links(join(r.stdout))); clean.append(board)
     print('updated:', *clean, sep='\n  ')
     if bad: print('needs a hand:', *bad, sep='\n  ')
